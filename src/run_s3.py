@@ -81,7 +81,7 @@ def main():
     cfg = SystemConfig(seed=a.seed, replay_cap=a.replay_cap, slice_order=a.slice_order, retrain_gate=bool(a.retrain_gate),
                        deletion_likelihood=lik, num_shards=a.shards, placement=a.placement)
     pool = Pool(C.load_split("repo"))
-    store = Store(C.ROOT / "checkpoints" / f"{variant.replace('S4', 'S3')}_seed{a.seed}")
+    store = Store(C.ROOT / "checkpoints" / f"{variant.replace('S4', 'S3') + ('' if a.retrain_gate else a.slice_order[:3])}_seed{a.seed}")  # S4 reuses the S3 store
     cfgname = f"K{a.shards}{a.placement[:3]}_cap{int(a.replay_cap*1000)}_{a.slice_order}"
     log = lambda s: print(s, flush=True)
 
