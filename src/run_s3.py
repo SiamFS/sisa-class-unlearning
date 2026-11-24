@@ -6,7 +6,7 @@ Resumable and idempotent: specialist/gate checkpoints live in a persistent linea
 A deletion rebuild reuses all stored components whose lineage excludes the class -> exact by construction
 (bitwise proof: src/exactness_proof.py on CPU).
 
-Usage: .venv/bin/python -m src.run_s3 --seed 0 [--replay-cap 0.875] [--slice-order natural] [--classes all]
+Usage: .venv/bin/python -m src.run_s3 --seed 0 [--replay-cap 0.875] [--slice-order natural|by_deletion_likelihood] [--classes all]
 """
 import argparse
 import time
@@ -54,6 +54,15 @@ def mia_scores(sys_, pool, c, n=1000):
     return {"members": score(pool.train, mem), "nonmembers": score(pool.test, non)}
 
 
+def deletion_likelihood(kind="zipf"):
+    """Assumed, known-in-advance class-deletion request distribution (ARCANE's 'erasure probability'): Zipf(1) over a
+    fixed seeded ranking of the classes. The SAME distribution weights the expected TTC of both slice orders."""
+    from src.system import derive_seed
+    rank = np.random.default_rng(derive_seed("deletion-likelihood", kind) % 2**32).permutation(10)
+    w = 1.0 / (np.arange(10) + 1.0)
+    return {int(c): float(w[i] / w.sum()) for i, c in enumerate(rank)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
@@ -61,9 +70,12 @@ def main():
     ap.add_argument("--slice-order", default="natural")
     ap.add_argument("--classes", default="all")
     ap.add_argument("--retrain-gate", type=int, default=1)
+    ap.add_argument("--likelihood", default="zipf", help="deletion-request distribution for --slice-order by_deletion_likelihood")
     a = ap.parse_args()
+    lik = deletion_likelihood(a.likelihood) if a.slice_order == "by_deletion_likelihood" else None
     variant = f"S3cap{int(a.replay_cap*1000)}{a.slice_order[:3]}" if a.retrain_gate else f"S4cap{int(a.replay_cap*1000)}"
-    cfg = SystemConfig(seed=a.seed, replay_cap=a.replay_cap, slice_order=a.slice_order, retrain_gate=bool(a.retrain_gate))
+    cfg = SystemConfig(seed=a.seed, replay_cap=a.replay_cap, slice_order=a.slice_order, retrain_gate=bool(a.retrain_gate),
+                       deletion_likelihood=lik)
     pool = Pool(C.load_split("repo"))
     store = Store(C.ROOT / "checkpoints" / f"{variant.replace('S4', 'S3')}_seed{a.seed}")
     cfgname = f"K2sem_cap{int(a.replay_cap*1000)}_{a.slice_order}"
