@@ -1,0 +1,47 @@
+\section{Requirements and System Model}\label{sec:req}
+
+\subsection{Stakeholders and request model}
+We consider an image-classification service trained on a labelled corpus $D=\bigcup_{c\in\mathcal{C}} D_c$.
+Three stakeholders constrain it. \emph{Data subjects and regulators} require that a deletion request is honoured
+completely, in the spirit of the GDPR's right to erasure (Art.~17). The \emph{service owner} cares about accuracy on
+what remains, compute and storage cost, and how long the service is out of compliance. \emph{Clients} care about
+inference latency and availability. A \emph{class-deletion request} $\mathrm{del}(c)$ asks that every sample of class $c$
+be forgotten, for example because a data provider withdraws a whole category or a label turns out to be unlawful.
+Requests arrive one at a time, either as a short sequence or as a stream. The class taxonomy (the class
+\emph{names}) is known before training; the image data of a class is never used to decide where it is placed.
+
+\subsection{Requirements}
+Table~\ref{tab:req} lists the requirements with their verification methods. The thresholds were fixed before
+any experiment of the main study was run and are stated relative to S0, the monolithic model retrained from scratch
+without $c$ (the gold standard).
+
+\begin{table}[t]
+\centering
+\caption{Requirements, thresholds (pre-registered) and verification methods.}\label{tab:req}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.3cm}p{3.3cm}p{3.4cm}@{}}
+\toprule
+ID & Requirement and threshold & Verification \\
+\midrule
+\mbox{\tiny R-ERASE} & After $\mathrm{del}(c)$ no deployed trained component depends on $D_c$ & lineage audit; bitwise equality with a scratch build (CPU); scratch-equivalence test (MPS) \\
+\mbox{\tiny R-FORGET} & Forget accuracy $=0$; MIA AUC within $\pm0.05$ of S0 & test images of $c$; confidence-based MIA \\
+\mbox{\tiny R-UTIL} & Retain accuracy $\geq$ S0 $-3$ points & test set without $c$; agreement with S0 \\
+\mbox{\tiny R-TTC} & Time-to-compliance $\leq 0.5\times$ S0 retrain time & end-to-end timer; samples processed \\
+\mbox{\tiny R-STORE} & Checkpoints + buffers + registry $\leq 25$\,MB & size of the component store \\
+\mbox{\tiny R-LAT} & Batch-1 latency $\leq 2\times$ S0; throughput $\geq 0.5\times$ S0 & timed inference on the target device \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What ``exact'' means}
+A deployed system is \emph{exact} for $\mathrm{del}(c)$ if (i) every trained component that is deployed after the
+request (models, router, aggregator, any learned selection step) has a training-data lineage that excludes $D_c$, and
+(ii) the deletion procedure computes the same function of $D\setminus D_c$ that a from-scratch build would compute.
+Condition (i) is a property of the architecture and is checked by auditing the metadata registry. Condition (ii) is
+a property of the implementation: on deterministic kernels it can be tested as bitwise equality; on a
+non-deterministic accelerator it is tested statistically, by requiring that the unlearned system is no further from a
+scratch build than two scratch builds are from each other. A system that fails (i) for some component $X$ is reported
+as ``exact except $X$'', i.e.\ approximate. This definition follows the argument that unlearning can only be audited
+at the level of the training procedure, not from the final model's behaviour~\cite{thudi2022auditable}; our
+reproduction confirms it empirically (Section~\ref{sec:res-gate}).
