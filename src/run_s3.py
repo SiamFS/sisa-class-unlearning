@@ -70,15 +70,19 @@ def main():
     ap.add_argument("--slice-order", default="natural")
     ap.add_argument("--classes", default="all")
     ap.add_argument("--retrain-gate", type=int, default=1)
+    ap.add_argument("--shards", type=int, default=2)
+    ap.add_argument("--placement", default="semantic", choices=["semantic", "balanced"])
     ap.add_argument("--likelihood", default="zipf", help="deletion-request distribution for --slice-order by_deletion_likelihood")
     a = ap.parse_args()
     lik = deletion_likelihood(a.likelihood) if a.slice_order == "by_deletion_likelihood" else None
     variant = f"S3cap{int(a.replay_cap*1000)}{a.slice_order[:3]}" if a.retrain_gate else f"S4cap{int(a.replay_cap*1000)}"
+    if a.shards != 2 or a.placement != "semantic":  # design-space variants (default ids unchanged)
+        variant += f"K{a.shards}{a.placement[:3]}"
     cfg = SystemConfig(seed=a.seed, replay_cap=a.replay_cap, slice_order=a.slice_order, retrain_gate=bool(a.retrain_gate),
-                       deletion_likelihood=lik)
+                       deletion_likelihood=lik, num_shards=a.shards, placement=a.placement)
     pool = Pool(C.load_split("repo"))
     store = Store(C.ROOT / "checkpoints" / f"{variant.replace('S4', 'S3')}_seed{a.seed}")
-    cfgname = f"K2sem_cap{int(a.replay_cap*1000)}_{a.slice_order}"
+    cfgname = f"K{a.shards}{a.placement[:3]}_cap{int(a.replay_cap*1000)}_{a.slice_order}"
     log = lambda s: print(s, flush=True)
 
     base_id = C.exp_id("cifar10", variant, cfgname, None, a.seed)
