@@ -1,0 +1,65 @@
+{
+  "exp_id": "p1a__f8b5c9f__K2R5__gate-audit-dog__s0",
+  "git_commit": "328ef6ab2868f074b350bcd88ec5ab0bb64e7642",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T00:19:46+0600",
+  "config": {
+    "K": 2,
+    "R": 5,
+    "deleted": "dog",
+    "former_owner_shard": 2,
+    "shard_classes": [
+      [
+        0,
+        2,
+        4,
+        6,
+        8
+      ],
+      [
+        1,
+        3,
+        7,
+        9
+      ]
+    ]
+  },
+  "stale_gate": {
+    "deleted_routed_to_former_owner": 0.7866666666666666,
+    "deleted_route_hist": [
+      256,
+      944
+    ],
+    "retain_routing_acc": 0.8578703703703704,
+    "retain_acc_no_rejection": 0.734537037037037,
+    "all_acc_no_rejection": 0.6610833333333334,
+    "deleted_class_acc": 0.0,
+    "rejected_frac": 0.10416666666666663,
+    "all_acc_accepted_only": 0.6888372093023256,
+    "n_accepted": 10750
+  },
+  "gate_retrain_seconds_wall": 63.64718845799871,
+  "retrained_gate": {
+    "deleted_routed_to_former_owner": 0.84,
+    "deleted_route_hist": [
+      192,
+      1008
+    ],
+    "retain_routing_acc": 0.8702777777777778,
+    "retain_acc_no_rejection": 0.7506481481481482,
+    "all_acc_no_rejection": 0.6755833333333333,
+    "deleted_class_acc": 0.0,
+    "rejected_frac": 0.055333333333333345,
+    "all_acc_accepted_only": 0.6940719830628087,
+    "n_accepted": 11336
+  },
+  "note": "A gate trained without class c has no target for c, so it routes c images by similarity to the remaining classes; 'deleted_routed_to_former_owner' for the stale gate measures how much it still encodes the deleted class->shard mapping."
+}

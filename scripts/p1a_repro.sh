@@ -3,12 +3,12 @@
 # Patches ONLY: device -> mps (+ torch seed 0, the original sets none) and NUM_SHARDS / NUM_SLICES_PER_SHARD.
 # Each config runs in its own copy work/p1a_<K>x<R>/ (outputs go to its projects/); stages are marked done so a
 # re-run after a PAUSE resumes at the next unfinished stage (a stage interrupted mid-way restarts from its beginning).
-# Usage: scripts/p1a_repro.sh 2 5 dog
+# Usage: scripts/p1a_repro.sh 2 5 dog [solo]
 set -euo pipefail
-K=${1:-2}; R=${2:-5}; CLS=${3:-dog}
+K=${1:-2}; R=${2:-5}; CLS=${3:-dog}; TAG=${4:-}  # TAG: separate copy, e.g. "solo" for a timing rerun alone on the GPU
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/work/repro_f8b5c9f"; DST="$ROOT/work/p1a_${K}x${R}"
-PY="$ROOT/.venv/bin/python"; LOG="$ROOT/logs/p1a_${K}x${R}"
+SRC="$ROOT/work/repro_f8b5c9f"; DST="$ROOT/work/p1a_${K}x${R}${TAG:+_$TAG}"
+PY="$ROOT/.venv/bin/python"; LOG="$ROOT/logs/p1a_${K}x${R}${TAG:+_$TAG}"
 export PYTORCH_ENABLE_MPS_FALLBACK=1
 mkdir -p "$DST"
 if [ ! -f "$DST/.patched" ]; then
