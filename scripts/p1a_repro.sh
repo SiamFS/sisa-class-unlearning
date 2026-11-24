@@ -31,5 +31,6 @@ stage() {  # name, subdir, command...
 }
 stage data data_processing entry_data_processing.py
 stage train training entry_training.py
+ln -sfn "$DST/training/training.txt" "$DST/unlearning/training.txt"  # unlearning parses the training log from its cwd
 stage unlearn unlearning sisa_unlearning.py --class-name "$CLS"
 echo "P1A ${K}x${R} done; outputs in $DST/projects and $LOG.*.log"
