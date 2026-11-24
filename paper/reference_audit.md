@@ -1,0 +1,29 @@
+# Reference audit (P4.6) — every citation in paper/refs.bib
+
+Status: **V** = title/authors/venue/year confirmed by web search (date); **K** = canonical paper, details checked against
+the original PDF's reference or our own PDF copy. Re-check page numbers before the freeze.
+
+| Key | What it supports in the paper | Status | Source |
+|---|---|---|---|
+| bourtoule2021sisa | SISA design (shard/isolate/slice/aggregate) | K (PDF in papers/) | arXiv:1912.03817; IEEE S&P 2021 pp.141–159 |
+| yan2022arcane | ARCANE design, Eq. (1), aggregation, experiment settings | K (PDF in papers/) | doi:10.24963/ijcai.2022/556 |
+| thudi2022auditable | unlearning auditable only via the algorithm | V 24 Nov | USENIX Security 2022 pp.4007–4022 |
+| mahi2026sisa | our original system | K | arXiv:2604.27804 |
+| krizhevsky2009cifar | CIFAR-10 | K | U. Toronto tech report 2009 |
+| he2016resnet | ResNet-20 trunk | K | CVPR 2016 pp.770–778 |
+| yeom2018privacy | confidence/loss MIA recipe | K | IEEE CSF 2018 pp.268–282 |
+| shokri2017membership | membership inference | K | IEEE S&P 2017 pp.3–18 |
+| cao2015forget | first systems framing of forgetting | V 24 Nov | IEEE S&P 2015 pp.463–480 |
+| chen2022graph | GraphEraser, learned aggregation | V 24 Nov | doi:10.1145/3548606.3559352 |
+| chen2022rec | RecEraser, adaptive aggregation | V 24 Nov | doi:10.1145/3485447.3511997 |
+| su2023knot | KNOT clustered federated unlearning | V 24 Nov | doi:10.1109/INFOCOM53939.2023.10229075 |
+| schelter2021hedgecut | low-latency unlearning as a system requirement | V 24 Nov | doi:10.1145/3448016.3457239 |
+| schelter2020amnesia | decremental updates for fast forgetting | V 25 Nov | https://www.cidrdb.org/cidr2020/papers/p32-schelter-cidr20.pdf |
+| shastri2020gdpr | GDPR → system capabilities, overhead | V 24 Nov | doi:10.14778/3384345.3384354 |
+| chen2021jeopardize | unlearning can leak via before/after comparison | V 24 Nov | doi:10.1145/3460120.3484756 |
+| graves2021amnesiac | approximate unlearning (amnesiac) | V 25 Nov | doi:10.1609/aaai.v35i13.17371 |
+| kurmanji2023scrub | SCRUB | V 25 Nov | NeurIPS 2023; arXiv:2302.09880 |
+| fan2024salun | SalUn (correct name; the original paper miscited it as "GBAU") | V 25 Nov | ICLR 2024; arXiv:2310.12508 |
+| golatkar2020eternal | weight scrubbing (pages differ between sources: omitted) | V 25 Nov | CVPR 2020 open access |
+
+Not cited (unverified or unnecessary): Polyzotis et al. SIGMOD Record 2018; Clipper; sparsely-gated MoE; CheckFreq.
