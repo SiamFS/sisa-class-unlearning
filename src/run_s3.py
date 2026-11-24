@@ -27,7 +27,8 @@ def evaluate(sys_, pool, deleted=(), modes=("gate", "msp", "cosine")):
         p, P = sys_.predict(pool.test, mode)
         keep = ~torch.isin(y, torch.tensor(list(deleted), device=y.device)) if deleted else torch.ones_like(y, dtype=torch.bool)
         res = {"test_acc_all": (p == y).float().mean().item(), "retain_acc": (p[keep] == y[keep]).float().mean().item(),
-               "per_class_acc": [(p[y == c] == c).float().mean().item() for c in range(10)]}
+               "per_class_acc": [(p[y == c] == c).float().mean().item() for c in range(10)],
+               "pred": p.cpu().tolist()}  # test-set predictions: agreement with S0 / scratch references
         if mode == "gate":
             route = torch.cat([sys_.gate(xb).argmax(1) for xb, _ in pool.test.batches(1000, False, False)])
             shard_of = torch.tensor([next(s for s, g in enumerate(sys_.plan()) if c in g) if c not in deleted else -1
