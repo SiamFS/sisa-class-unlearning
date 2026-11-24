@@ -59,3 +59,19 @@ F12. **Old cost accounting overstated the saving ~5×.** Original 2×5 system (s
 (11.5× vs Model 1's 106.2 s full retrain), end-to-end incl. the gate retraining needed for exactness 48.6 s (2.2×).
 Model 1 keeps 85.2% retain accuracy vs 74.6% for the old sharded Model 4. Source: `raw/p1a__*solo*`,
 `raw/p1a__model1__*`, `repro_report.md` d. Contradicts the original paper; supports end-to-end TTC.
+
+## Group S4, availability, replay cap 0.5 (seed 0; 25 Nov, Shift 1)
+F13. **Replay cap is the main cost lever and is cheap in accuracy.** Cap 0.875 → 0.5: mean TTC 337 → 225 s
+(speed-up vs S0 1.60× → 2.40×, now passing R-TTC) for −0.9 points retain accuracy (86.0 → 85.1%). R-UTIL (−3 vs S0)
+still fails (−5.3). Source: `summary_systems.csv` (S3cap500nat). Supports the C2 trade-off framing. Cap 0.3 running.
+
+F14. **Retraining the gate buys exactness, not accuracy.** S4 (stale gate) retain 85.99% vs S3 86.03%; the gate retrain
+is 31–62 s of S3's TTC. Source: `summary_systems.csv` (S4cap875; seed-0 S4 specialists were an independent build,
+see DECISIONS 25 Nov). Supports the paper's point that the stale router is invisible to accuracy checks (F3).
+
+F15. **Degraded mode during a rebuild keeps part of the service compliant.** Serving only the shard that never held
+c keeps 4/9 (c in the animal shard) or 6/9 (c in the vehicle shard) of the remaining classes available at 95.2% /
+87.6% accuracy on those classes (retain accuracy over all remaining classes 42.3% / 58.4%). Adding the affected
+shard's last compliant checkpoint under max-softmax routing does NOT help (it often hurts: a one-class checkpoint
+outputs probability 1 and wins every query, 11.1% retain accuracy). Source: `raw/cifar10__availability__S3cap875nat__del-all__s0.json`.
+Negative result for naive prefix serving; a router over available components would be needed.

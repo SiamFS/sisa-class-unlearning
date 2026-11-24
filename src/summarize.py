@@ -70,7 +70,7 @@ def deletion_rows(R):
             s0_pred[(seed, dele)] = np.asarray(d["eval"]["gate"].get("pred", []))
     for eid, d in R.items():
         system, cfg, dele, seed = parse_id(eid)
-        if dele == "none" or system.endswith("scratch") or system.startswith("seq"):
+        if dele not in CLASSES or system.endswith("scratch") or system.startswith("seq"):
             continue
         c = CLASSES.index(dele)
         dep = d.get("deletion", {})
