@@ -74,11 +74,15 @@ def main():
     a = ap.parse_args()
     pool = Pool(C.load_split("repo")); r = Recipe(); log = lambda s: print(s, flush=True)
     base = C.exp_id("cifar10", "S0", "resnet20mono", None, a.seed)
-    if not C.result_exists(base):
+    ck = C.CKPT_DIR / f"S0_seed{a.seed}" / "base.pt"  # kept for the approximate baseline S6 (fine-tune on retain data)
+    if not C.result_exists(base) or not ck.exists():
         m, st = train_mono(pool, list(range(10)), a.seed, r, log)
-        C.write_result(base, {"recipe": r.__dict__, "train": st, "eval": evaluate(Mono(m, list(range(10))), pool),
-                              "params": C.count_params(m)})
-        log(f"wrote {base}: {st['epochs']} epochs {st['seconds']:.0f}s")
+        ck.parent.mkdir(parents=True, exist_ok=True)
+        torch.save({"state": {k: v.detach().cpu() for k, v in m.state_dict().items()}, "order": list(m.head.order)}, ck)
+        if not C.result_exists(base):
+            C.write_result(base, {"recipe": r.__dict__, "train": st, "eval": evaluate(Mono(m, list(range(10))), pool),
+                                  "params": C.count_params(m)})
+            log(f"wrote {base}: {st['epochs']} epochs {st['seconds']:.0f}s")
     for c in (range(10) if a.classes == "all" else [int(x) for x in a.classes.split(",")]):
         eid = C.exp_id("cifar10", "S0", "resnet20mono", C.CIFAR10_CLASSES[c], a.seed)
         if C.result_exists(eid):
