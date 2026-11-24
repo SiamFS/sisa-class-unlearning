@@ -40,3 +40,22 @@ retain accuracy; cosine-prototype routing 38.1%. S2 saves only the gate retrain 
 F8. **MIA on deleted-class training images is at chance for S3** (mean AUC 0.500, range 0.477–0.543, seed 0).
 Expected: the deployed system has no row for the class, so deleted images get confidence spread over other classes
 alike for members and non-members. Target = S0 AUC (pending). Source: `summary_deletions.csv`.
+
+## Group S0 seed 0 + inference benchmark + P1A cost audit (25 Nov, Shift 1)
+F9. **At the default replay cap (0.875) S3 fails both pre-registered efficiency/utility thresholds against S0.**
+S0 (monolithic ResNet-20 retrained without c): retain 90.4%, mean TTC 538 s (439–692 s). S3: retain 86.0% (−4.4 points;
+R-UTIL needs ≥ −3), TTC 337 s = 1.60× faster (R-TTC needs ≥ 2×). Seed 0 only. Source: `summary_systems.csv`.
+**Contradicts** the original paper's 4–7× claim; motivates the replay-cap and slice-order experiments (queued).
+
+F10. **MIA target met trivially:** S0 AUC 0.496 vs S3 0.500 (seed 0); both systems have no output for c.
+Source: `summary_systems.csv`. Supports R-FORGET for S3 (not discriminative between exact systems).
+
+F11. **Inference: the gate keeps S3 close to a single model; ARCANE does not.** Batch-1 latency S0 1.80 ms,
+S3 2.65 ms (1.47×), S1/S2 4.0 ms (2.2×: every shard evaluated), S5 16.1 ms (8.9×: ten models); throughput at batch
+1000: S0 36.7k, S3 31.1k, S1/S2 18.1k, S5 3.7k img/s. Deployed model size 1.05 / 2.39 / 2.09 / 10.45 MB.
+Source: `raw/bench__inference.json`. Supports S3 for R-LAT (pass); S1/S2 marginally fail, S5 fails.
+
+F12. **Old cost accounting overstated the saving ~5×.** Original 2×5 system (solo timings): per-slice average 9.2 s
+(11.5× vs Model 1's 106.2 s full retrain), end-to-end incl. the gate retraining needed for exactness 48.6 s (2.2×).
+Model 1 keeps 85.2% retain accuracy vs 74.6% for the old sharded Model 4. Source: `raw/p1a__*solo*`,
+`raw/p1a__model1__*`, `repro_report.md` d. Contradicts the original paper; supports end-to-end TTC.
