@@ -6,9 +6,9 @@ and one symlink so the unlearning script finds `training.txt` (`scripts/p1a_repr
 All numbers below are read from `results/raw/p1a__*.json` (parsed from the original pipeline's own output by
 `src/p1a_collect.py`, or computed by `src/p1a_gate_audit.py` / `src/p1a_aggregation.py`). Table: `results/p1a_table.md`.
 
-**Timing caveat.** The first P1A runs shared the GPU with the main S3 job, so their wall-clock times are inflated
-(train 166–168 s on the M5 vs 93–96 s on the 4070). Solo timing reruns are queued (`p1a_2x{3,5}solo`); the timing
-statements in (d) will be updated from them. Accuracies are unaffected by sharing.
+**Timing caveat.** The first P1A runs shared the GPU with the main S3 job, so their wall-clock times are inflated.
+All timings quoted below come from the solo reruns (`p1a_2x{3,5}solo`). The solo runs also give a second accuracy
+sample: 70.97% (2×3) and 71.89% (2×5) before deletion (MPS non-determinism), consistent with (a).
 
 ## a) Does the reproduction match?
 Model 4 (gated), dog deleted:
@@ -53,15 +53,21 @@ on) plus equivalence with a from-scratch build — the V&V procedure adopted in 
 Retraining the gate costs little and slightly improves retain accuracy, so S3 retrains it on every deletion.
 
 ## d) Cost-accounting audit (R3.3)
-2×5, dog: the original deletion retrains shard 2 slices 3–4 (dog's slice and the one after; slice 2's model is
-removed): **27.82 s pure retraining** (`retrain_s_pure`). The paper's 16.10 s "average retraining time" is a
-**per-slice average**, compared against Model 1's **full** retrain (69.86 s), giving the claimed ~4× saving.
-Honest end-to-end time-to-compliance must also include gate retraining (needed for exactness, (c)):
-27.82 s + 63.6 s ≈ 91 s here, i.e. no saving at all against a full retrain of a single small CNN — the gate costs
-more than the slices. Pending the solo timing reruns and the Model 1 retrain on the M5 (`p1a__model1__*`, queued),
-the three accountings are: (1) per-slice average (paper) — misleading; (2) end-to-end request → servable compliant
-system incl. gate retraining — **the honest metric, used everywhere in the main study (`ttc_seconds`)**;
-(3) hardware-independent samples processed — reported alongside (2).
+Solo timings (alone on the GPU): `p1a__f8b5c9f__K2R{3,5}solo__del-dog__s0.json`; Model 1 (baseline CNN, reimplemented,
+same network/hyperparameters, paper split): `p1a__model1__sisanet__del-dog__s0.json` (82.41% vs paper 81.67%).
+2×5, dog: the original deletion retrains dog's slice and the one after it (shard 2 slices 3–4; slice 2's model is
+removed). Three accountings of the same deletion on the M5 Pro:
+
+| Accounting | Ours (M5 Pro, solo) | vs Model 1 full retrain (106.24 s) | Paper |
+|---|---|---|---|
+| (1) per-slice average (paper's "A.RT") | 18.49 s / 2 slices = 9.2 s | 11.5× | 16.10 s vs 69.86 s = 4.3× |
+| (2) end-to-end, slices + gate retrain (needed for exactness, (c)) | 18.49 + 30.09 = 48.6 s | 2.2× | not reported |
+| (3) end-to-end, original Model 4 as run (stale gate, not exact) | 18.49 s | 5.7× | — |
+
+(2) is the honest number and the one used in the main study (`ttc_seconds`, all steps, plus samples processed).
+The per-slice average overstates the saving about 5× relative to (2). Model 1 is also far more accurate after the
+deletion (85.19% retain accuracy vs 74.62% for Model 4 at 2×5): the original sharded design bought its speed with
+~10 points of accuracy. Gate training (30 s) costs more than the retrained slices (18 s).
 
 ## e) Aggregation rule
 `p1a__f8b5c9f__K2R{3,5}__aggregation-dog__s0.json`, post-unlearning shard models, all 12k test images:

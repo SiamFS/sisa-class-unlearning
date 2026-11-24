@@ -79,8 +79,8 @@ def deletion_rows(R):
             name = system
             if system.startswith("S3") and mode in ("msp", "cosine"):
                 name = f"S2-{mode}" + system[2:]
-            elif system.startswith("S4") and mode != "gate":
-                continue
+            elif (system.startswith("S4") or system in ("S0", "S6")) and mode != "gate":
+                continue  # S0/S6 have no router: one mode only
             elif system.startswith("S5") and mode == "cal":
                 name = system + "-cal"
             ttc = dep.get("ttc_seconds", np.nan)

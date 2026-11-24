@@ -1,0 +1,6 @@
+.venv/bin/python -m src.run_s3 --seed 0
+.venv/bin/python -m src.run_s0 --seed 0
+.venv/bin/python -m src.bench_inference
+bash scripts/p1a_repro.sh 2 5 dog solo
+bash scripts/p1a_repro.sh 2 3 dog solo
+.venv/bin/python -m src.p1a_model1 dog
