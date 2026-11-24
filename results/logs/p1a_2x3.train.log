@@ -1,0 +1,506 @@
+Loaded dynamic normalization stats from metadata.
+Enhanced SISA Training with Balance-Based Augmentation
+======================================================================
+
+============================================================
+TRAINING GATING NETWORK FIRST FOR INTELLIGENT VALIDATION ROUTING
+============================================================
+   - Built class-to-shard map: {0: 0, 2: 0, 4: 0, 6: 0, 8: 0, 1: 1, 3: 1, 5: 1, 7: 1, 9: 1}
+   - Created 42000 labels for Gating Network training.
+   - Epoch 1/25: Train Loss=0.5438, Train Acc=0.7288, Val Loss=0.4260, Val Acc=0.8026
+   - New best validation accuracy: 0.8026
+   - Epoch 2/25: Train Loss=0.4395, Train Acc=0.7959, Val Loss=0.3938, Val Acc=0.8239
+   - New best validation accuracy: 0.8239
+   - Epoch 3/25: Train Loss=0.4166, Train Acc=0.8082, Val Loss=0.3982, Val Acc=0.8129
+   - Epoch 4/25: Train Loss=0.4028, Train Acc=0.8167, Val Loss=0.3811, Val Acc=0.8201
+   - Epoch 5/25: Train Loss=0.3877, Train Acc=0.8260, Val Loss=0.3875, Val Acc=0.8279
+   - New best validation accuracy: 0.8279
+   - Epoch 6/25: Train Loss=0.3712, Train Acc=0.8344, Val Loss=0.3662, Val Acc=0.8315
+   - New best validation accuracy: 0.8315
+   - Epoch 7/25: Train Loss=0.3694, Train Acc=0.8358, Val Loss=0.3343, Val Acc=0.8529
+   - New best validation accuracy: 0.8529
+   - Epoch 8/25: Train Loss=0.3544, Train Acc=0.8429, Val Loss=0.3403, Val Acc=0.8524
+   - Epoch 9/25: Train Loss=0.3482, Train Acc=0.8462, Val Loss=0.3328, Val Acc=0.8558
+   - New best validation accuracy: 0.8558
+   - Epoch 10/25: Train Loss=0.3404, Train Acc=0.8497, Val Loss=0.3339, Val Acc=0.8500
+   - Epoch 11/25: Train Loss=0.3348, Train Acc=0.8529, Val Loss=0.3845, Val Acc=0.8308
+   - Epoch 12/25: Train Loss=0.3298, Train Acc=0.8551, Val Loss=0.3209, Val Acc=0.8605
+   - New best validation accuracy: 0.8605
+   - Epoch 13/25: Train Loss=0.3172, Train Acc=0.8621, Val Loss=0.3415, Val Acc=0.8517
+   - Epoch 14/25: Train Loss=0.3146, Train Acc=0.8604, Val Loss=0.3250, Val Acc=0.8614
+   - Epoch 15/25: Train Loss=0.3088, Train Acc=0.8629, Val Loss=0.3062, Val Acc=0.8739
+   - New best validation accuracy: 0.8739
+   - Epoch 16/25: Train Loss=0.3012, Train Acc=0.8668, Val Loss=0.4029, Val Acc=0.8350
+   - Epoch 17/25: Train Loss=0.3021, Train Acc=0.8679, Val Loss=0.4282, Val Acc=0.8227
+   - Epoch 18/25: Train Loss=0.2953, Train Acc=0.8731, Val Loss=0.3019, Val Acc=0.8696
+   - Epoch 19/25: Train Loss=0.2911, Train Acc=0.8750, Val Loss=0.3366, Val Acc=0.8580
+   - Early stopping triggered at epoch 19 (no improvement for 4 epochs)
+   - Pure Gating Network Training Time: 36.86 seconds
+ Model saved: ../projects/cifar10_sisa_pytorch/models/gating_model.pth
+   - Saved final best Gating Network model (Val Acc: 0.8739)
+Gating Network Training Time (with I/O): 37.05 seconds
+Gating Network Training Time (pure): 36.86 seconds
+Gating Network trained. Loading for validation routing...
+============================================================
+
+==================== Training Shard 1/2 ====================
+This shard is a specialist for 5 classes.
+
+--- Checking Class Balance for Shard 1 ---
+   Total samples: 21000
+   Class distribution:
+     airplane: 4200 samples (20.0%)
+     bird: 4200 samples (20.0%)
+     deer: 4200 samples (20.0%)
+     frog: 4200 samples (20.0%)
+     ship: 4200 samples (20.0%)
+   Balance ratio: 1.000
+   Standard deviation: 0.000
+   Min/Max percentages: 20.000% / 20.000%
+   Classes are perfectly balanced - NO AUGMENTATION
+   Updated shard 1 metadata with balance information
+   - Using smart replay buffer with importance + temporal sampling
+
+--- Training Slice 1 of Shard 1 ---
+   - Slice contains 7000 samples.
+   Validation: 2 classes, 1200 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 1200 samples from 2 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   Epoch 1/80 -> Train Loss: 1.0917, Train Acc: 0.8264, Val Loss: 0.4747, Val Acc: 0.8583
+   Epoch 2/80 -> Train Loss: 0.9578, Train Acc: 0.8766, Val Loss: 0.4800, Val Acc: 0.8633
+  No improvement for 1/7 epochs
+   Epoch 3/80 -> Train Loss: 0.9272, Train Acc: 0.8929, Val Loss: 0.4542, Val Acc: 0.8858
+  val_loss decreased by 0.020500 - saving best model
+   Epoch 4/80 -> Train Loss: 0.9094, Train Acc: 0.8983, Val Loss: 0.4658, Val Acc: 0.8775
+  No improvement for 1/7 epochs
+   Epoch 5/80 -> Train Loss: 0.8913, Train Acc: 0.9129, Val Loss: 0.5769, Val Acc: 0.8142
+  No improvement for 2/7 epochs
+   Epoch 6/80 -> Train Loss: 0.8792, Train Acc: 0.9187, Val Loss: 0.4361, Val Acc: 0.9017
+  val_loss decreased by 0.018126 - saving best model
+   Epoch 7/80 -> Train Loss: 0.8722, Train Acc: 0.9184, Val Loss: 0.4376, Val Acc: 0.8967
+  No improvement for 1/7 epochs
+   Epoch 8/80 -> Train Loss: 0.8586, Train Acc: 0.9267, Val Loss: 0.4378, Val Acc: 0.9000
+  No improvement for 2/7 epochs
+   Epoch 9/80 -> Train Loss: 0.8448, Train Acc: 0.9341, Val Loss: 0.4194, Val Acc: 0.9092
+  val_loss decreased by 0.016702 - saving best model
+   Epoch 10/80 -> Train Loss: 0.8420, Train Acc: 0.9380, Val Loss: 0.4531, Val Acc: 0.8983
+  No improvement for 1/7 epochs
+   Epoch 11/80 -> Train Loss: 0.8339, Train Acc: 0.9419, Val Loss: 0.4713, Val Acc: 0.9075
+  No improvement for 2/7 epochs
+   Epoch 12/80 -> Train Loss: 0.8279, Train Acc: 0.9437, Val Loss: 0.4635, Val Acc: 0.8933
+  No improvement for 3/7 epochs
+   Epoch 13/80 -> Train Loss: 0.8193, Train Acc: 0.9479, Val Loss: 0.4782, Val Acc: 0.9083
+  No improvement for 4/7 epochs
+   Epoch 14/80 -> Train Loss: 0.8131, Train Acc: 0.9513, Val Loss: 0.4572, Val Acc: 0.9133
+  No improvement for 5/7 epochs
+   Epoch 15/80 -> Train Loss: 0.8044, Train Acc: 0.9549, Val Loss: 0.4960, Val Acc: 0.8925
+  No improvement for 6/7 epochs
+   Epoch 16/80 -> Train Loss: 0.7983, Train Acc: 0.9614, Val Loss: 0.4645, Val Acc: 0.9142
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 15
+   Best val_loss: 0.419413 at epoch 8
+   - Early stopping triggered.
+   Restored best model from epoch 8
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_1/slice_0_model_custom_cnn.pth
+   - Saved checkpoint: slice_0_model_custom_cnn.pth
+
+--- Training Slice 2 of Shard 1 ---
+   - Slice contains 7000 samples.
+   Validation: 4 classes, 2400 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 2400 samples from 4 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   - Using smart replay buffer with 7000 previous samples from 2 classes.
+   Epoch 1/80 -> Train Loss: 1.4896, Train Acc: 0.5746, Val Loss: 1.0797, Val Acc: 0.6050
+   Epoch 2/80 -> Train Loss: 1.2198, Train Acc: 0.7281, Val Loss: 0.9340, Val Acc: 0.7271
+  val_loss decreased by 0.145677 - saving best model
+   Epoch 3/80 -> Train Loss: 1.1608, Train Acc: 0.7644, Val Loss: 0.9607, Val Acc: 0.7275
+  No improvement for 1/7 epochs
+   Epoch 4/80 -> Train Loss: 1.1306, Train Acc: 0.7876, Val Loss: 0.8686, Val Acc: 0.7788
+  val_loss decreased by 0.065378 - saving best model
+   Epoch 5/80 -> Train Loss: 1.0964, Train Acc: 0.8031, Val Loss: 0.8402, Val Acc: 0.7937
+  val_loss decreased by 0.028435 - saving best model
+   Epoch 6/80 -> Train Loss: 1.0803, Train Acc: 0.8161, Val Loss: 0.8506, Val Acc: 0.7971
+  No improvement for 1/7 epochs
+   Epoch 7/80 -> Train Loss: 1.0607, Train Acc: 0.8301, Val Loss: 0.8583, Val Acc: 0.8029
+  No improvement for 2/7 epochs
+   Epoch 8/80 -> Train Loss: 1.0557, Train Acc: 0.8272, Val Loss: 0.8700, Val Acc: 0.7779
+  No improvement for 3/7 epochs
+   Epoch 9/80 -> Train Loss: 1.0394, Train Acc: 0.8370, Val Loss: 0.8418, Val Acc: 0.8067
+  No improvement for 4/7 epochs
+   Epoch 10/80 -> Train Loss: 1.0351, Train Acc: 0.8427, Val Loss: 0.8411, Val Acc: 0.8108
+  No improvement for 5/7 epochs
+   Epoch 11/80 -> Train Loss: 1.0113, Train Acc: 0.8567, Val Loss: 0.8332, Val Acc: 0.8083
+  val_loss decreased by 0.006953 - saving best model
+   Epoch 12/80 -> Train Loss: 0.9991, Train Acc: 0.8634, Val Loss: 0.8126, Val Acc: 0.8233
+  val_loss decreased by 0.020630 - saving best model
+   Epoch 13/80 -> Train Loss: 0.9940, Train Acc: 0.8648, Val Loss: 0.8480, Val Acc: 0.8071
+  No improvement for 1/7 epochs
+   Epoch 14/80 -> Train Loss: 0.9766, Train Acc: 0.8741, Val Loss: 0.8184, Val Acc: 0.8229
+  No improvement for 2/7 epochs
+   Epoch 15/80 -> Train Loss: 0.9771, Train Acc: 0.8744, Val Loss: 0.7787, Val Acc: 0.8462
+  val_loss decreased by 0.033914 - saving best model
+   Epoch 16/80 -> Train Loss: 0.9654, Train Acc: 0.8823, Val Loss: 0.8874, Val Acc: 0.7804
+  No improvement for 1/7 epochs
+   Epoch 17/80 -> Train Loss: 0.9594, Train Acc: 0.8826, Val Loss: 0.8107, Val Acc: 0.8271
+  No improvement for 2/7 epochs
+   Epoch 18/80 -> Train Loss: 0.9423, Train Acc: 0.8966, Val Loss: 0.8383, Val Acc: 0.8183
+  No improvement for 3/7 epochs
+   Epoch 19/80 -> Train Loss: 0.9405, Train Acc: 0.8952, Val Loss: 0.8493, Val Acc: 0.8167
+  No improvement for 4/7 epochs
+   Epoch 20/80 -> Train Loss: 0.9250, Train Acc: 0.9063, Val Loss: 0.7985, Val Acc: 0.8363
+  No improvement for 5/7 epochs
+   Epoch 21/80 -> Train Loss: 0.9291, Train Acc: 0.9040, Val Loss: 0.8636, Val Acc: 0.7896
+  No improvement for 6/7 epochs
+   Epoch 22/80 -> Train Loss: 0.9166, Train Acc: 0.9105, Val Loss: 0.8677, Val Acc: 0.8000
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 21
+   Best val_loss: 0.778677 at epoch 14
+   - Early stopping triggered.
+   Restored best model from epoch 14
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_1/slice_1_model_custom_cnn.pth
+   - Saved checkpoint: slice_1_model_custom_cnn.pth
+
+--- Training Slice 3 of Shard 1 ---
+   - Slice contains 7000 samples.
+   Validation: 5 classes, 3000 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 3000 samples from 5 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   - Using smart replay buffer with 10800 previous samples from 4 classes.
+   Epoch 1/80 -> Train Loss: 1.2211, Train Acc: 0.7628, Val Loss: 0.9899, Val Acc: 0.7443
+   Epoch 2/80 -> Train Loss: 1.0108, Train Acc: 0.8665, Val Loss: 0.9669, Val Acc: 0.7670
+  val_loss decreased by 0.022952 - saving best model
+   Epoch 3/80 -> Train Loss: 0.9944, Train Acc: 0.8717, Val Loss: 1.0617, Val Acc: 0.7033
+  No improvement for 1/7 epochs
+   Epoch 4/80 -> Train Loss: 0.9660, Train Acc: 0.8912, Val Loss: 0.9395, Val Acc: 0.7747
+  val_loss decreased by 0.027405 - saving best model
+   Epoch 5/80 -> Train Loss: 0.9566, Train Acc: 0.8883, Val Loss: 0.9288, Val Acc: 0.7923
+  val_loss decreased by 0.010726 - saving best model
+   Epoch 6/80 -> Train Loss: 0.9473, Train Acc: 0.8942, Val Loss: 1.0035, Val Acc: 0.7463
+  No improvement for 1/7 epochs
+   Epoch 7/80 -> Train Loss: 0.9452, Train Acc: 0.8954, Val Loss: 0.9458, Val Acc: 0.7860
+  No improvement for 2/7 epochs
+   Epoch 8/80 -> Train Loss: 0.9328, Train Acc: 0.8999, Val Loss: 0.9819, Val Acc: 0.7603
+  No improvement for 3/7 epochs
+   Epoch 9/80 -> Train Loss: 0.9265, Train Acc: 0.9050, Val Loss: 0.9462, Val Acc: 0.7820
+  No improvement for 4/7 epochs
+   Epoch 10/80 -> Train Loss: 0.9245, Train Acc: 0.9041, Val Loss: 0.9823, Val Acc: 0.7587
+  No improvement for 5/7 epochs
+   Epoch 11/80 -> Train Loss: 0.9106, Train Acc: 0.9154, Val Loss: 0.9087, Val Acc: 0.8027
+  val_loss decreased by 0.020109 - saving best model
+   Epoch 12/80 -> Train Loss: 0.9019, Train Acc: 0.9194, Val Loss: 0.9667, Val Acc: 0.7713
+  No improvement for 1/7 epochs
+   Epoch 13/80 -> Train Loss: 0.9072, Train Acc: 0.9168, Val Loss: 0.9146, Val Acc: 0.8050
+  No improvement for 2/7 epochs
+   Epoch 14/80 -> Train Loss: 0.8954, Train Acc: 0.9217, Val Loss: 0.9136, Val Acc: 0.8033
+  No improvement for 3/7 epochs
+   Epoch 15/80 -> Train Loss: 0.8900, Train Acc: 0.9248, Val Loss: 0.9172, Val Acc: 0.7980
+  No improvement for 4/7 epochs
+   Epoch 16/80 -> Train Loss: 0.8880, Train Acc: 0.9259, Val Loss: 0.9084, Val Acc: 0.8083
+  No improvement for 5/7 epochs
+   Epoch 17/80 -> Train Loss: 0.8946, Train Acc: 0.9241, Val Loss: 0.9013, Val Acc: 0.8113
+  val_loss decreased by 0.007404 - saving best model
+   Epoch 18/80 -> Train Loss: 0.8835, Train Acc: 0.9251, Val Loss: 0.9056, Val Acc: 0.8030
+  No improvement for 1/7 epochs
+   Epoch 19/80 -> Train Loss: 0.8758, Train Acc: 0.9335, Val Loss: 0.9162, Val Acc: 0.8000
+  No improvement for 2/7 epochs
+   Epoch 20/80 -> Train Loss: 0.8822, Train Acc: 0.9302, Val Loss: 0.9455, Val Acc: 0.7917
+  No improvement for 3/7 epochs
+   Epoch 21/80 -> Train Loss: 0.8669, Train Acc: 0.9365, Val Loss: 0.8891, Val Acc: 0.8160
+  val_loss decreased by 0.012196 - saving best model
+   Epoch 22/80 -> Train Loss: 0.8714, Train Acc: 0.9362, Val Loss: 0.8951, Val Acc: 0.8120
+  No improvement for 1/7 epochs
+   Epoch 23/80 -> Train Loss: 0.8714, Train Acc: 0.9362, Val Loss: 0.9111, Val Acc: 0.8110
+  No improvement for 2/7 epochs
+   Epoch 24/80 -> Train Loss: 0.8624, Train Acc: 0.9413, Val Loss: 0.9104, Val Acc: 0.8053
+  No improvement for 3/7 epochs
+   Epoch 25/80 -> Train Loss: 0.8639, Train Acc: 0.9386, Val Loss: 0.8715, Val Acc: 0.8293
+  val_loss decreased by 0.017525 - saving best model
+   Epoch 26/80 -> Train Loss: 0.8673, Train Acc: 0.9353, Val Loss: 0.9306, Val Acc: 0.7963
+  No improvement for 1/7 epochs
+   Epoch 27/80 -> Train Loss: 0.8586, Train Acc: 0.9423, Val Loss: 0.9192, Val Acc: 0.8033
+  No improvement for 2/7 epochs
+   Epoch 28/80 -> Train Loss: 0.8672, Train Acc: 0.9362, Val Loss: 0.9048, Val Acc: 0.8110
+  No improvement for 3/7 epochs
+   Epoch 29/80 -> Train Loss: 0.8597, Train Acc: 0.9403, Val Loss: 0.9300, Val Acc: 0.7977
+  No improvement for 4/7 epochs
+   Epoch 30/80 -> Train Loss: 0.8509, Train Acc: 0.9454, Val Loss: 0.9034, Val Acc: 0.8197
+  No improvement for 5/7 epochs
+   Epoch 31/80 -> Train Loss: 0.8466, Train Acc: 0.9436, Val Loss: 0.9844, Val Acc: 0.7680
+  No improvement for 6/7 epochs
+   Epoch 32/80 -> Train Loss: 0.8524, Train Acc: 0.9430, Val Loss: 0.9160, Val Acc: 0.8087
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 31
+   Best val_loss: 0.871541 at epoch 24
+   - Early stopping triggered.
+   Restored best model from epoch 24
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_1/slice_2_model_custom_cnn.pth
+   - Saved checkpoint: slice_2_model_custom_cnn.pth
+   - Generating visualizations for final slice of Shard 1...
+   - Training curves saved to: training_shard1_slice3_curves.png
+   - Shard-level confusion matrix saved to: shard_1_confusion_matrix.png
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_1/final_model_shard1_custom_cnn.pth
+--- Shard 1 training complete. Final model saved. ---
+
+==================== Training Shard 2/2 ====================
+This shard is a specialist for 5 classes.
+
+--- Checking Class Balance for Shard 2 ---
+   Total samples: 21000
+   Class distribution:
+     automobile: 4200 samples (20.0%)
+     cat: 4200 samples (20.0%)
+     dog: 4200 samples (20.0%)
+     horse: 4200 samples (20.0%)
+     truck: 4200 samples (20.0%)
+   Balance ratio: 1.000
+   Standard deviation: 0.000
+   Min/Max percentages: 20.000% / 20.000%
+   Classes are perfectly balanced - NO AUGMENTATION
+   Updated shard 2 metadata with balance information
+   - Using smart replay buffer with importance + temporal sampling
+
+--- Training Slice 1 of Shard 2 ---
+   - Slice contains 7000 samples.
+   Validation: 2 classes, 1200 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 1200 samples from 2 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   Epoch 1/80 -> Train Loss: 0.9729, Train Acc: 0.8969, Val Loss: 0.4125, Val Acc: 0.9175
+   Epoch 2/80 -> Train Loss: 0.8316, Train Acc: 0.9551, Val Loss: 0.3800, Val Acc: 0.9492
+  val_loss decreased by 0.032486 - saving best model
+   Epoch 3/80 -> Train Loss: 0.8105, Train Acc: 0.9601, Val Loss: 0.3998, Val Acc: 0.9467
+  No improvement for 1/7 epochs
+   Epoch 4/80 -> Train Loss: 0.7896, Train Acc: 0.9703, Val Loss: 0.4057, Val Acc: 0.9483
+  No improvement for 2/7 epochs
+   Epoch 5/80 -> Train Loss: 0.7835, Train Acc: 0.9710, Val Loss: 0.3658, Val Acc: 0.9700
+  val_loss decreased by 0.014262 - saving best model
+   Epoch 6/80 -> Train Loss: 0.7753, Train Acc: 0.9741, Val Loss: 0.3710, Val Acc: 0.9700
+  No improvement for 1/7 epochs
+   Epoch 7/80 -> Train Loss: 0.7646, Train Acc: 0.9801, Val Loss: 0.3843, Val Acc: 0.9525
+  No improvement for 2/7 epochs
+   Epoch 8/80 -> Train Loss: 0.7668, Train Acc: 0.9793, Val Loss: 0.3818, Val Acc: 0.9650
+  No improvement for 3/7 epochs
+   Epoch 9/80 -> Train Loss: 0.7553, Train Acc: 0.9839, Val Loss: 0.3572, Val Acc: 0.9725
+  val_loss decreased by 0.008593 - saving best model
+   Epoch 10/80 -> Train Loss: 0.7550, Train Acc: 0.9836, Val Loss: 0.3781, Val Acc: 0.9700
+  No improvement for 1/7 epochs
+   Epoch 11/80 -> Train Loss: 0.7485, Train Acc: 0.9866, Val Loss: 0.3778, Val Acc: 0.9683
+  No improvement for 2/7 epochs
+   Epoch 12/80 -> Train Loss: 0.7462, Train Acc: 0.9887, Val Loss: 0.3756, Val Acc: 0.9733
+  No improvement for 3/7 epochs
+   Epoch 13/80 -> Train Loss: 0.7438, Train Acc: 0.9891, Val Loss: 0.3715, Val Acc: 0.9692
+  No improvement for 4/7 epochs
+   Epoch 14/80 -> Train Loss: 0.7396, Train Acc: 0.9901, Val Loss: 0.3587, Val Acc: 0.9708
+  No improvement for 5/7 epochs
+   Epoch 15/80 -> Train Loss: 0.7363, Train Acc: 0.9924, Val Loss: 0.3634, Val Acc: 0.9708
+  No improvement for 6/7 epochs
+   Epoch 16/80 -> Train Loss: 0.7354, Train Acc: 0.9930, Val Loss: 0.3744, Val Acc: 0.9625
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 15
+   Best val_loss: 0.357170 at epoch 8
+   - Early stopping triggered.
+   Restored best model from epoch 8
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/slice_0_model_custom_cnn.pth
+   - Saved checkpoint: slice_0_model_custom_cnn.pth
+
+--- Training Slice 2 of Shard 2 ---
+   - Slice contains 7000 samples.
+   Validation: 4 classes, 2400 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 2400 samples from 4 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   - Using smart replay buffer with 7000 previous samples from 2 classes.
+   Epoch 1/80 -> Train Loss: 1.4788, Train Acc: 0.5652, Val Loss: 0.9692, Val Acc: 0.6808
+   Epoch 2/80 -> Train Loss: 1.2325, Train Acc: 0.6980, Val Loss: 1.1358, Val Acc: 0.6167
+  No improvement for 1/7 epochs
+   Epoch 3/80 -> Train Loss: 1.1730, Train Acc: 0.7395, Val Loss: 0.8780, Val Acc: 0.7596
+  val_loss decreased by 0.091196 - saving best model
+   Epoch 4/80 -> Train Loss: 1.1574, Train Acc: 0.7463, Val Loss: 0.8743, Val Acc: 0.7679
+  val_loss decreased by 0.003702 - saving best model
+   Epoch 5/80 -> Train Loss: 1.1326, Train Acc: 0.7675, Val Loss: 0.8719, Val Acc: 0.7679
+  val_loss decreased by 0.002375 - saving best model
+   Epoch 6/80 -> Train Loss: 1.1106, Train Acc: 0.7793, Val Loss: 0.9071, Val Acc: 0.7571
+  No improvement for 1/7 epochs
+   Epoch 7/80 -> Train Loss: 1.0988, Train Acc: 0.7850, Val Loss: 0.8610, Val Acc: 0.7762
+  val_loss decreased by 0.010910 - saving best model
+   Epoch 8/80 -> Train Loss: 1.0765, Train Acc: 0.8028, Val Loss: 0.8446, Val Acc: 0.7908
+  val_loss decreased by 0.016465 - saving best model
+   Epoch 9/80 -> Train Loss: 1.0703, Train Acc: 0.8051, Val Loss: 0.8823, Val Acc: 0.7712
+  No improvement for 1/7 epochs
+   Epoch 10/80 -> Train Loss: 1.0485, Train Acc: 0.8226, Val Loss: 0.8274, Val Acc: 0.7967
+  val_loss decreased by 0.017134 - saving best model
+   Epoch 11/80 -> Train Loss: 1.0459, Train Acc: 0.8167, Val Loss: 0.8126, Val Acc: 0.8129
+  val_loss decreased by 0.014882 - saving best model
+   Epoch 12/80 -> Train Loss: 1.0331, Train Acc: 0.8306, Val Loss: 0.8174, Val Acc: 0.8117
+  No improvement for 1/7 epochs
+   Epoch 13/80 -> Train Loss: 1.0278, Train Acc: 0.8339, Val Loss: 0.8322, Val Acc: 0.8050
+  No improvement for 2/7 epochs
+   Epoch 14/80 -> Train Loss: 1.0066, Train Acc: 0.8430, Val Loss: 0.8414, Val Acc: 0.8008
+  No improvement for 3/7 epochs
+   Epoch 15/80 -> Train Loss: 1.0062, Train Acc: 0.8470, Val Loss: 0.8231, Val Acc: 0.8146
+  No improvement for 4/7 epochs
+   Epoch 16/80 -> Train Loss: 0.9929, Train Acc: 0.8550, Val Loss: 0.8240, Val Acc: 0.8067
+  No improvement for 5/7 epochs
+   Epoch 17/80 -> Train Loss: 0.9798, Train Acc: 0.8648, Val Loss: 0.8506, Val Acc: 0.8037
+  No improvement for 6/7 epochs
+   Epoch 18/80 -> Train Loss: 0.9808, Train Acc: 0.8610, Val Loss: 0.8352, Val Acc: 0.8121
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 17
+   Best val_loss: 0.812554 at epoch 10
+   - Early stopping triggered.
+   Restored best model from epoch 10
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/slice_1_model_custom_cnn.pth
+   - Saved checkpoint: slice_1_model_custom_cnn.pth
+
+--- Training Slice 3 of Shard 2 ---
+   - Slice contains 7000 samples.
+   Validation: 5 classes, 3000 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 3000 samples from 5 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.150 (normal training)
+   - Using smart replay buffer with 10800 previous samples from 4 classes.
+   Epoch 1/80 -> Train Loss: 1.2879, Train Acc: 0.7211, Val Loss: 1.0386, Val Acc: 0.6877
+   Epoch 2/80 -> Train Loss: 1.0493, Train Acc: 0.8427, Val Loss: 1.0285, Val Acc: 0.7180
+  val_loss decreased by 0.010118 - saving best model
+   Epoch 3/80 -> Train Loss: 1.0089, Train Acc: 0.8634, Val Loss: 1.0294, Val Acc: 0.7140
+  No improvement for 1/7 epochs
+   Epoch 4/80 -> Train Loss: 0.9967, Train Acc: 0.8667, Val Loss: 0.9593, Val Acc: 0.7517
+  val_loss decreased by 0.069183 - saving best model
+   Epoch 5/80 -> Train Loss: 0.9839, Train Acc: 0.8691, Val Loss: 0.9731, Val Acc: 0.7593
+  No improvement for 1/7 epochs
+   Epoch 6/80 -> Train Loss: 0.9674, Train Acc: 0.8796, Val Loss: 0.9490, Val Acc: 0.7700
+  val_loss decreased by 0.010301 - saving best model
+   Epoch 7/80 -> Train Loss: 0.9550, Train Acc: 0.8872, Val Loss: 0.9170, Val Acc: 0.7873
+  val_loss decreased by 0.032036 - saving best model
+   Epoch 8/80 -> Train Loss: 0.9423, Train Acc: 0.8946, Val Loss: 0.9577, Val Acc: 0.7573
+  No improvement for 1/7 epochs
+   Epoch 9/80 -> Train Loss: 0.9399, Train Acc: 0.8967, Val Loss: 0.8988, Val Acc: 0.7960
+  val_loss decreased by 0.018194 - saving best model
+   Epoch 10/80 -> Train Loss: 0.9338, Train Acc: 0.9006, Val Loss: 0.9592, Val Acc: 0.7607
+  No improvement for 1/7 epochs
+   Epoch 11/80 -> Train Loss: 0.9287, Train Acc: 0.9043, Val Loss: 0.9062, Val Acc: 0.7950
+  No improvement for 2/7 epochs
+   Epoch 12/80 -> Train Loss: 0.9135, Train Acc: 0.9108, Val Loss: 0.9912, Val Acc: 0.7507
+  No improvement for 3/7 epochs
+   Epoch 13/80 -> Train Loss: 0.9092, Train Acc: 0.9152, Val Loss: 0.9705, Val Acc: 0.7640
+  No improvement for 4/7 epochs
+   Epoch 14/80 -> Train Loss: 0.9127, Train Acc: 0.9108, Val Loss: 0.9214, Val Acc: 0.7933
+  No improvement for 5/7 epochs
+   Epoch 15/80 -> Train Loss: 0.9025, Train Acc: 0.9172, Val Loss: 0.8926, Val Acc: 0.8050
+  val_loss decreased by 0.006149 - saving best model
+   Epoch 16/80 -> Train Loss: 0.8977, Train Acc: 0.9222, Val Loss: 0.9504, Val Acc: 0.7700
+  No improvement for 1/7 epochs
+   Epoch 17/80 -> Train Loss: 0.8989, Train Acc: 0.9197, Val Loss: 0.9734, Val Acc: 0.7580
+  No improvement for 2/7 epochs
+   Epoch 18/80 -> Train Loss: 0.8940, Train Acc: 0.9212, Val Loss: 0.9365, Val Acc: 0.7860
+  No improvement for 3/7 epochs
+   Epoch 19/80 -> Train Loss: 0.8910, Train Acc: 0.9239, Val Loss: 0.9023, Val Acc: 0.7960
+  No improvement for 4/7 epochs
+   Epoch 20/80 -> Train Loss: 0.8792, Train Acc: 0.9301, Val Loss: 0.9030, Val Acc: 0.8043
+  No improvement for 5/7 epochs
+   Epoch 21/80 -> Train Loss: 0.8777, Train Acc: 0.9295, Val Loss: 0.9237, Val Acc: 0.7847
+  No improvement for 6/7 epochs
+   Epoch 22/80 -> Train Loss: 0.8706, Train Acc: 0.9353, Val Loss: 0.9211, Val Acc: 0.7863
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 21
+   Best val_loss: 0.892611 at epoch 14
+   - Early stopping triggered.
+   Restored best model from epoch 14
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/slice_2_model_custom_cnn.pth
+   - Saved checkpoint: slice_2_model_custom_cnn.pth
+   - Generating visualizations for final slice of Shard 2...
+   - Training curves saved to: training_shard2_slice3_curves.png
+   - Shard-level confusion matrix saved to: shard_2_confusion_matrix.png
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/final_model_shard2_custom_cnn.pth
+--- Shard 2 training complete. Final model saved. ---
+
+==================== Final Evaluation with Pre-trained Gating Network ====================
+
+==================== Final SISA System Evaluation ====================
+
+------------------------------------------------------------
+Final Classification Report:
+------------------------------------------------------------
+Using True SISA Gating Method (specialist routing)
+              precision    recall  f1-score   support
+
+    airplane       0.80      0.75      0.77      1200
+  automobile       0.90      0.75      0.82      1200
+        bird       0.61      0.66      0.63      1200
+         cat       0.62      0.45      0.52      1200
+        deer       0.70      0.64      0.67      1200
+         dog       0.70      0.63      0.66      1200
+        frog       0.61      0.91      0.73      1200
+       horse       0.84      0.66      0.74      1200
+        ship       0.71      0.90      0.79      1200
+       truck       0.79      0.81      0.80      1200
+
+    accuracy                           0.72     12000
+   macro avg       0.73      0.72      0.71     12000
+weighted avg       0.73      0.72      0.71     12000
+
+
+Final SISA System Accuracy: 0.7172
+------------------------------------------------------------
+
+==================================================
+CREATING OVERALL SISA SYSTEM CONFUSION MATRIX
+==================================================
+   Creating overall SISA system confusion matrix (using same logic as evaluation)...
+   - Overall SISA confusion matrix saved to: overall_sisa_confusion_matrix_final_evaluation.png
+   - Normalized confusion matrix saved to: overall_sisa_confusion_matrix_normalized_final_evaluation.png
+   - Class distribution saved to: overall_sisa_distribution_final_evaluation.png
+   - Overall SISA system accuracy: 0.7172
+
+==================================================
+ANALYZING GATING ROUTING DISTRIBUTIONS
+==================================================
+   - Created privacy-preserving gating routing visualization (shard-level only)
+   - Saved to: sisa_pure_routing_analysis_final_evaluation.png
+
+==================================================
+CREATING OVERALL SISA SYSTEM ROC CURVES
+==================================================
+   Creating overall SISA system ROC curve...
+   Using 10 active classes for ROC (excluding 0 unlearned classes)
+   Active classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck']
+   - Overall SISA ROC curves saved to: overall_sisa_roc_curves_final_evaluation.png
+
+==================================================
+CREATING OVERALL SISA SYSTEM TRAINING CURVES
+==================================================
+   Creating overall SISA system training curves...
+   - Overall SISA training curves saved to: overall_sisa_training_curves_final_evaluation.png
+
+======================================================================
+Enhanced SISA Training Completed
+======================================================================
+
+TIMING BREAKDOWN:
+Gating Network Training Time (with I/O): 37.05 seconds
+Gating Network Training Time (pure): 36.86 seconds
+Base Model Training Time (with eval): 106.67 seconds
+Base Model Training Time (pure): 91.82 seconds
+Total Training Time: 165.86 seconds
+
+Final SISA System Accuracy: 0.7172
+Confidence Threshold Used: disabled for final evaluation
+Models and reports saved to: ../projects/cifar10_sisa_pytorch
+Training log saved to: training.txt
+======================================================================
+Training completed! Check training.txt for detailed logs.

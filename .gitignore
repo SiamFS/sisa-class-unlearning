@@ -9,7 +9,7 @@ RUNNING.md
 reviews/
 papers/
 work/
-logs/
+/logs/
 results/.pids
 results/queue.txt
 results/PAUSE
