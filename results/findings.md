@@ -1,0 +1,42 @@
+# Findings (evidence-linked; the paper's Results/Discussion are written from this file)
+
+Each finding: claim · numbers · source files · supports / contradicts our design. Updated after each experiment group
+with `src/summarize.py` (`results/summary_*.csv`).
+
+## Group P1 — reproduction of the original system (25 Nov, Shift 1)
+F1. **The original paper's numbers reproduce within noise on the M5 Pro.** Model 4 accuracy before deletion
+71.72% (2×3) / 70.37% (2×5) vs paper 73.12 / 72.55; after-deletion (paper's definition) 69.68 / 68.88 vs 70.12 / 70.17.
+Source: `raw/p1a__f8b5c9f__K2R{3,5}__del-dog__s0.json`, `p1a_table.md`. Neutral (validates the starting point).
+
+F2. **The original evaluation inflated after-deletion accuracy** by excluding rejected (low gate confidence)
+predictions: 2×5 counts 10,750 of 12,000 images; with all images 66.11% instead of 68.88%.
+Source: `raw/p1a__f8b5c9f__K2R5__gate-audit-dog__s0.json` (stale_gate). Contradicts the original paper; motivates
+counting every image.
+
+F3. **Behavioural tests cannot verify router exactness.** The stale gate routes 78.7% of dog test images to dog's
+former shard; a gate retrained without dog routes 84.0%. Dog accuracy is 0% in both. Retraining the gate improves
+retain accuracy (73.45 → 75.06%, 2×5). Source: `raw/p1a__*__gate-audit-dog__s0.json`. Supports lineage-based V&V
+(R-ERASE) and gate retraining (S3).
+
+F4. **Aggregation rule matters little without a router, a lot with one.** Eq. 3 (max confidence) 58.14% vs Eq. 19
+(sum) 57.89% retain accuracy; learned hard routing 73.45–75.06% (2×5). Source: `raw/p1a__*__aggregation-dog__s0.json`.
+Supports keeping a learned router.
+
+## Group S3 seed 0 — main system, all 10 classes (25 Nov, Shift 1; seeds 1–2 pending)
+F5. **S3 keeps 86.0% retain accuracy after a class deletion** (mean of 10 classes, seed 0; range 84.7–87.6%);
+original 10-class system 85.52% test accuracy, routing accuracy 94.1%. Forget accuracy 0 for every class (the class
+row no longer exists). Source: `summary_deletions.csv` (S3cap875nat), `raw/cifar10__S3cap875nat__*__s0.json`.
+S0 comparison pending (R-UTIL).
+
+F6. **TTC is decided by slice position, not by the class.** Mean TTC 337 s; a class in the last slice costs only the
+gate retrain (horse 45 s, truck 42 s); a class in the first slice of the 6-class shard costs 689 s (bird, 5 slices
+retrained). Gate retraining is 31–62 s per deletion. Source: `summary_deletions.csv`. Supports the slice-order
+experiment (MUST, queued) as the main C2 lever; S0 baseline pending (R-TTC).
+
+F7. **The learned router is worth ~17 points.** Same specialists, max-softmax routing (S2) 68.6% vs gate (S3) 86.0%
+retain accuracy; cosine-prototype routing 38.1%. S2 saves only the gate retrain (292 vs 337 s). Source:
+`summary_systems.csv`. Supports S3 over S2.
+
+F8. **MIA on deleted-class training images is at chance for S3** (mean AUC 0.500, range 0.477–0.543, seed 0).
+Expected: the deployed system has no row for the class, so deleted images get confidence spread over other classes
+alike for members and non-members. Target = S0 AUC (pending). Source: `summary_deletions.csv`.
