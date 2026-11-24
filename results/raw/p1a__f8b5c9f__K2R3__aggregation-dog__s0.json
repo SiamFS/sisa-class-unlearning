@@ -1,0 +1,42 @@
+{
+  "exp_id": "p1a__f8b5c9f__K2R3__aggregation-dog__s0",
+  "git_commit": "c88aa7f39bbbeaf9d91b6b61be79cbc310fb7c9a",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T00:24:10+0600",
+  "config": {
+    "K": 2,
+    "R": 3,
+    "deleted": "dog"
+  },
+  "rules": {
+    "eq3_max_confidence": {
+      "retain_acc": 0.6018518518518519,
+      "all_acc": 0.5416666666666666,
+      "deleted_class_acc": 0.0
+    },
+    "eq19_sum_probabilities": {
+      "retain_acc": 0.5979629629629629,
+      "all_acc": 0.5381666666666667,
+      "deleted_class_acc": 0.0
+    },
+    "stale_gate": {
+      "retain_acc": 0.741574074074074,
+      "all_acc": 0.6674166666666667,
+      "deleted_class_acc": 0.0
+    },
+    "retrained_gate": {
+      "retain_acc": 0.7534259259259259,
+      "all_acc": 0.6780833333333334,
+      "deleted_class_acc": 0.0
+    }
+  },
+  "note": "no confidence rejection; all 12k test images; post-unlearning shard models"
+}
