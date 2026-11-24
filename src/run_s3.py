@@ -20,10 +20,10 @@ from src.system import ErasureSystem, Pool, Recipe, Store, SystemConfig
 
 
 @torch.no_grad()
-def evaluate(sys_, pool, deleted=()):
+def evaluate(sys_, pool, deleted=(), modes=("gate", "msp", "cosine")):
     y = pool.test.y
     out = {}
-    for mode in ("gate", "msp", "cosine"):
+    for mode in modes:
         p, P = sys_.predict(pool.test, mode)
         keep = ~torch.isin(y, torch.tensor(list(deleted), device=y.device)) if deleted else torch.ones_like(y, dtype=torch.bool)
         res = {"test_acc_all": (p == y).float().mean().item(), "retain_acc": (p[keep] == y[keep]).float().mean().item(),
@@ -49,7 +49,7 @@ def mia_scores(sys_, pool, c, n=1000):
     non = torch.nonzero(pool.test.y == c).flatten()[:n]
     def score(data, ids):
         d = C.DeviceData.__new__(C.DeviceData); d.x, d.y, d.mean, d.std, d.device = data.x[ids], data.y[ids], data.mean, data.std, data.device
-        _, P = sys_.predict(d, "gate"); return P.max(1).values.cpu().numpy().round(5).tolist()
+        _, P = sys_.predict(d, getattr(sys_, "default_mode", "gate")); return P.max(1).values.cpu().numpy().round(5).tolist()
     return {"members": score(pool.train, mem), "nonmembers": score(pool.test, non)}
 
 
