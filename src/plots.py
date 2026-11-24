@@ -1,0 +1,125 @@
+"""Paper figures (figs/*.pdf) from results/summary_*.csv and results/raw. Single IEEE column (3.5 in).
+Fixed categorical order per system (validated palette; contrast relief = direct labels + distinct markers, so
+the figures stay readable in grayscale print).
+Usage: .venv/bin/python -m src.plots
+"""
+import glob
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+FIGS = ROOT / "figs"; RES = ROOT / "results"
+SYS = {  # summary id -> (label, colour, marker); colour follows the system, never its rank
+    "S0": ("S0", "#2a78d6", "o"), "S1": ("S1", "#eb6834", "s"), "S2-mspcap875nat": ("S2", "#1baf7a", "^"),
+    "S3cap875nat": ("S3", "#eda100", "D"), "S4cap875": ("S4", "#e87ba4", "v"), "S5": ("S5", "#008300", "P"),
+    "S6": ("S6", "#6250d6", "X")}
+INK, INK2 = "#0b0b0b", "#52514e"
+plt.rcParams.update({"font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
+                     "legend.fontsize": 6.5, "axes.edgecolor": INK2, "axes.linewidth": 0.6, "axes.grid": True,
+                     "grid.color": "#e4e3df", "grid.linewidth": 0.5, "axes.spines.top": False,
+                     "axes.spines.right": False, "pdf.fonttype": 42, "ps.fonttype": 42, "lines.linewidth": 1.4})
+
+
+def save(fig, name):
+    FIGS.mkdir(exist_ok=True); fig.tight_layout(pad=0.3); fig.savefig(FIGS / f"{name}.pdf"); plt.close(fig)
+    print("wrote figs/" + name + ".pdf")
+
+
+def pareto(G):
+    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    for sid, (lab, col, mk) in SYS.items():
+        g = G[G.system == sid]
+        if g.empty:
+            continue
+        g = g.iloc[0]; x = max(g.ttc_s_mean, 0.05)
+        ax.errorbar(x, 100 * g.retain_acc_mean, yerr=100 * (g.retain_acc_std if g.n > 1 else 0), fmt=mk, color=col,
+                    ms=6, mec="white", mew=0.8, elinewidth=0.8, capsize=1.5, zorder=3)
+        ax.annotate(lab, (x, 100 * g.retain_acc_mean), xytext=(5, 3), textcoords="offset points", color=INK, fontsize=6.5)
+    # replay-cap sweep of S3 as a connected trajectory
+    cap = G[G.system.str.match(r"^S3cap\d+nat$")].copy()
+    if len(cap) > 1:
+        cap["c"] = cap.system.str.extract(r"cap(\d+)").astype(int); cap = cap.sort_values("c")
+        ax.plot(cap.ttc_s_mean, 100 * cap.retain_acc_mean, color="#eda100", lw=0.9, ls="--", zorder=2)
+        for _, r in cap.iterrows():
+            if r.c != 875:
+                ax.annotate(f"cap {r.c/1000:g}", (r.ttc_s_mean, 100 * r.retain_acc_mean), xytext=(4, -8),
+                            textcoords="offset points", color=INK2, fontsize=6)
+    ax.set_xscale("log"); ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); ax.set_xlabel("Time-to-compliance per class deletion (s, log)")
+    ax.set_ylabel("Retain accuracy (%)")
+    save(fig, "pareto")
+
+
+def per_class(D):
+    d = D[D.system.isin(["S0", "S3cap875nat", "S1"])]
+    if d.empty:
+        return
+    fig, ax = plt.subplots(figsize=(3.5, 1.9))
+    order = ["S0", "S1", "S3cap875nat"]; w = 0.27
+    for i, sid in enumerate([s for s in order if s in set(d.system)]):
+        m = d[d.system == sid].groupby("cls").ttc_s.agg(["mean", "std"]).reindex(range(10))
+        lab, col, _ = SYS[sid]
+        ax.bar(np.arange(10) + (i - 1) * w, m["mean"], w * 0.92, yerr=m["std"].fillna(0), color=col, label=lab,
+               error_kw={"elinewidth": 0.6, "capsize": 1})
+    ax.set_xticks(range(10)); ax.set_xticklabels(["plane", "auto", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"], rotation=0)
+    ax.set_ylabel("TTC (s)"); ax.legend(frameon=False, ncol=3, loc="upper left"); ax.grid(axis="x", visible=False)
+    save(fig, "per_class_ttc")
+
+
+def sequential():
+    rows = []
+    for f in glob.glob(str(RES / "raw" / "cifar10__seq*.json")):
+        d = json.loads(Path(f).read_text())
+        mode = "gate" if d["system"] == "S3" else "arcane"
+        cum = 0.0
+        for st in d["steps"]:
+            cum += st["deletion"]["ttc_seconds"]
+            rows.append({"system": d["system"], "step": st["step"], "retain": 100 * st["eval"][mode]["retain_acc"], "cum": cum})
+    if not rows:
+        return
+    df = pd.DataFrame(rows).groupby(["system", "step"]).agg(["mean", "std"]).reset_index()
+    fig, axs = plt.subplots(1, 2, figsize=(3.5, 1.7))
+    for sysn, sid in (("S3", "S3cap875nat"), ("S5", "S5")):
+        s = df[df.system == sysn]
+        if s.empty:
+            continue
+        lab, col, mk = SYS[sid]
+        axs[0].errorbar(s.step, s[("retain", "mean")], yerr=s[("retain", "std")].fillna(0), color=col, marker=mk, ms=4, label=lab, capsize=1)
+        axs[1].plot(s.step, s[("cum", "mean")] / 60, color=col, marker=mk, ms=4, label=lab)
+    axs[0].set_xlabel("Requests processed"); axs[0].set_ylabel("Retain accuracy (%)")
+    axs[1].set_xlabel("Requests processed"); axs[1].set_ylabel("Cumulative TTC (min)")
+    axs[0].legend(frameon=False)
+    save(fig, "sequential")
+
+
+def inference(G):
+    bp = RES / "raw" / "bench__inference.json"
+    if not bp.exists():
+        return
+    b = json.loads(bp.read_text())["systems"]
+    keys = [k for k in ("S0", "S1", "S2", "S3", "S5") if k in b]
+    sid = {"S0": "S0", "S1": "S1", "S2": "S2-mspcap875nat", "S3": "S3cap875nat", "S5": "S5"}
+    fig, axs = plt.subplots(1, 2, figsize=(3.5, 1.6))
+    for i, k in enumerate(keys):
+        col = SYS[sid[k]][1]
+        axs[0].bar(i, b[k]["latency_b1_ms_median"], 0.7, color=col)
+        axs[1].bar(i, b[k]["model_mb"], 0.7, color=col)
+    for ax, yl in zip(axs, ("Batch-1 latency (ms)", "Deployed models (MB)")):
+        ax.set_xticks(range(len(keys))); ax.set_xticklabels(keys); ax.set_ylabel(yl); ax.grid(axis="x", visible=False)
+    save(fig, "inference_storage")
+
+
+def main():
+    G = pd.read_csv(RES / "summary_systems.csv"); D = pd.read_csv(RES / "summary_deletions.csv")
+    pareto(G); per_class(D); sequential(); inference(G)
+
+
+if __name__ == "__main__":
+    main()
