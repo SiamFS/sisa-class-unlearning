@@ -1,2 +1,28 @@
 \section{Discussion and Limitations}\label{sec:disc}
-% TODO: written from results/findings.md after Gate B (design guide, threats to validity, ARCANE reproduction gap, single dataset, MPS timings).
+% PROVISIONAL DRAFT (25 Nov). Re-check against findings.md / gate_b.md.
+
+\emph{Design guidance.} The placement policy decides what a class request costs, and no point of the spectrum wins
+on every requirement (Table~\ref{tab:trace}). If accuracy is the binding constraint and requests are rare, retrain a
+monolithic model: random-placement SISA gives no saving on class requests and costs twice the inference.
+If requests are frequent and per-class, class-aware placement is the only design we measured that answers them
+faster than retraining at useful accuracy; choose the replay cap from the target TTC (Table~\ref{tab:tradeoff}),
+place classes that are likely to be deleted last when such knowledge exists, and retrain the router on every request
+because a stale router is invisible to every accuracy and behavioural check. Per-class placement answers requests
+instantly, but in our hands its one-class components did not learn usable class boundaries on CIFAR-10.
+
+\emph{Why the systems view matters.} Three of the four problems we found in our original evaluation were systems
+problems, not learning problems: a component (the router) whose lineage was ignored, a cost metric that left out
+part of the deletion workflow, and an accuracy metric that silently dropped inputs. Lineage-keyed storage addresses
+the first by construction: the registry knows what each component was trained on, and the deletion workflow cannot
+reuse a component whose lineage contains the deleted class.
+
+\emph{Threats to validity.} We evaluate one dataset (CIFAR-10) with ten classes and one backbone; with many more
+classes, per-shard slice chains grow and the replay cost of early classes grows with them. All timings come from one
+laptop GPU (Apple M5 Pro, PyTorch MPS); absolute times will differ on server GPUs, so we also report samples
+processed, and parallel training of shards is analysed, not measured. Bitwise equality on the GPU relied on
+observed determinism of our software stack. ARCANE was reimplemented without official code; our reimplementation
+reaches far below the accuracy reported by its authors, so S5's accuracy should be read as a property of our
+reimplementation of the one-class design, not of ARCANE as published. Class names were used for placement; a
+taxonomy without meaningful names would need another grouping rule. Finally, the request model is class-level only;
+sample-level requests inside a class would retrain from that class's slice, which our cost model covers but we did
+not measure. A natural next step is to test the architecture on a larger class count and on server hardware.
