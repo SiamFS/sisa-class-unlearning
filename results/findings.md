@@ -131,3 +131,11 @@ after five (fewer classes left to confuse). Source: `raw/cifar10__seqS5__*__s0.j
 
 F24. **Seed 1 confirms seed 0** (seeds 0+1, 20 deletions each): S3 retain 85.96%, mean TTC 328 s; S0 retain 90.40%, TTC 545 s (S3 1.66× faster, −4.4 points). Source:
 `summary_systems.csv`. S1/S5 seeds 1–2 and all seed-2 runs pending.
+
+## Group S3 seed 2 — main system complete at 3 seeds (26 Nov, Shift 2)
+F25. **S3 is stable across seeds.** 30 deletions (10 classes × seeds 0–2): retain 86.00% (95% CI ±0.36; per seed
+86.03 / 85.89 / 86.09), mean TTC 326 s (±81 s; the spread is the slice-position effect of F6, per seed 337 / 320 / 322),
+MIA AUC 0.495, lineage audit OK 30/30. Seed 2's automobile deletion was interrupted by the shift-end PAUSE; the abandoned
+slice was retrained from scratch after the restart, so its TTC (244 s = 74 + 130 + 39 s of training) is a full measurement.
+Seed-2 build time is clean (no concurrent GPU jobs). Source: `summary_systems.csv`, `summary_deletions.csv` (S3cap875nat).
+S0 seed 2 running; the 3-seed S0-vs-S3 comparison replaces F24 when it lands.
