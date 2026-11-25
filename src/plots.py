@@ -33,27 +33,36 @@ def save(fig, name):
 
 
 def pareto(G):
+    """Retain accuracy vs TTC, linear zoom on the competitive region; systems far outside it are listed in a note."""
     fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    ylo, xhi, off = 80.0, 650.0, []
+    pts = {}
     for sid, (lab, col, mk) in SYS.items():
         g = G[G.system == sid]
         if g.empty:
             continue
-        g = g.iloc[0]; x = max(g.ttc_s_mean, 0.05)
-        ax.errorbar(x, 100 * g.retain_acc_mean, yerr=100 * (g.retain_acc_std if g.n > 1 else 0), fmt=mk, color=col,
-                    ms=6, mec="white", mew=0.8, elinewidth=0.8, capsize=1.5, zorder=3)
-        ax.annotate(lab, (x, 100 * g.retain_acc_mean), xytext=(5, 3), textcoords="offset points", color=INK, fontsize=6.5)
-    # replay-cap sweep of S3 as a connected trajectory
+        g = g.iloc[0]; x, y = g.ttc_s_mean, 100 * g.retain_acc_mean
+        if y < ylo:
+            off.append(f"{lab}: {y:.1f}%, {x:.0f} s"); continue
+        pts[lab] = (x, y)
+        ax.errorbar(x, y, yerr=100 * (g.retain_acc_std if g.n > 1 else 0), fmt=mk, color=col, ms=6, mec="white",
+                    mew=0.8, elinewidth=0.8, capsize=1.5, zorder=3)
+    offs = {"S0": (4, 4), "S1": (4, -10), "S3": (5, 2), "S4": (-6, 8)}
+    for lab, (x, y) in pts.items():
+        ax.annotate(lab, (x, y), xytext=offs.get(lab, (4, 3)), textcoords="offset points", color=INK, fontsize=6.5)
     cap = G[G.system.str.match(r"^S3cap\d+nat$")].copy()
     if len(cap) > 1:
         cap["c"] = cap.system.str.extract(r"cap(\d+)").astype(int); cap = cap.sort_values("c")
-        ax.plot(cap.ttc_s_mean, 100 * cap.retain_acc_mean, color="#eda100", lw=0.9, ls="--", zorder=2)
+        ax.plot(cap.ttc_s_mean, 100 * cap.retain_acc_mean, color="#eda100", lw=0.9, ls="--", marker="D", ms=3.5, zorder=2)
         for _, r in cap.iterrows():
             if r.c != 875:
-                ax.annotate(f"cap {r.c/1000:g}", (r.ttc_s_mean, 100 * r.retain_acc_mean), xytext=(4, -8),
+                ax.annotate(f"S3, cap {r.c/1000:g}", (r.ttc_s_mean, 100 * r.retain_acc_mean), xytext=(4, -9),
                             textcoords="offset points", color=INK2, fontsize=6)
-    ax.set_xscale("log"); ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
-    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); ax.set_xlabel("Time-to-compliance per class deletion (s, log)")
-    ax.set_ylabel("Retain accuracy (%)")
+    ax.set_xlim(0, xhi); ax.set_ylim(ylo, 92)
+    ax.set_xlabel("Time-to-compliance per class deletion (s)"); ax.set_ylabel("Retain accuracy (%)")
+    if off:
+        ax.text(0.98, 0.04, "below axis: " + "; ".join(off), transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=5.8, color=INK2)
     save(fig, "pareto")
 
 
@@ -95,7 +104,13 @@ def sequential():
         axs[1].plot(s.step, s[("cum", "mean")] / 60, color=col, marker=mk, ms=4, label=lab)
     axs[0].set_xlabel("Requests processed"); axs[0].set_ylabel("Retain accuracy (%)")
     axs[1].set_xlabel("Requests processed"); axs[1].set_ylabel("Cumulative TTC (min)")
-    axs[0].legend(frameon=False)
+    s0 = pd.read_csv(RES / "summary_deletions.csv")
+    s0 = s0[s0.system == "S0"].ttc_s.mean()
+    if not np.isnan(s0):
+        steps = np.arange(1, 6)
+        axs[1].plot(steps, steps * s0 / 60, color=SYS["S0"][1], ls="--", marker=SYS["S0"][2], ms=3.5,
+                    label="S0 (modelled)")
+    axs[0].legend(frameon=False); axs[1].legend(frameon=False, fontsize=6)
     save(fig, "sequential")
 
 
