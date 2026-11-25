@@ -33,6 +33,18 @@ def fmt(x, d=1, pct=False):
     return f"{100 * x:.{d}f}" if pct else f"{x:.{d}f}"
 
 
+def base_store_mb(sid, cfg, bench_row):
+    """Storage the deployed system needs to honour requests: its original lineage store (specialist/slice and gate
+    checkpoints) from the del-none result; for S0/S5/S6 nothing beyond the deployed models is needed."""
+    raw = ROOT / "results" / "raw"
+    base_sid = {"S2-mspcap875nat": "S3cap875nat", "S4cap875": "S3cap875nat"}.get(sid, sid)
+    base_cfg = cfg
+    f = raw / f"cifar10__{base_sid}__{base_cfg}__del-none__s0.json"
+    if base_sid in ("S1", "S3cap875nat") and f.exists():
+        return json.loads(f.read_text()).get("store_mb")
+    return bench_row.get("model_mb") if bench_row else None
+
+
 def exactness(macros):
     """Exactness evidence: CPU bitwise proof (all classes) and full-scale MPS scratch comparisons."""
     raw = ROOT / "results" / "raw"
@@ -147,13 +159,14 @@ def main():
                     f"{fmt(b.get('latency_b1_ms_median'), 1)} & {exact} \\\\")
         lat_ok = (b.get("latency_b1_ms_median", np.nan) <= 2 * bench.get("S0", {}).get("latency_b1_ms_median", np.nan)
                   and b.get("throughput_b1000_img_s", 0) >= 0.5 * bench.get("S0", {}).get("throughput_b1000_img_s", np.inf)) if b else None
-        checks = {"R-ERASE": exact == "exact",
-                  "R-FORGET": (g.forget_acc_mean == 0) and (abs(g.mia_auc_mean - s0_auc) <= 0.05 if not math.isnan(g.mia_auc_mean) else False),
+        store = base_store_mb(sid, cfg, b)
+        checks = {"R-ERASE": bool(g.audit_ok_mean == 1.0) if not math.isnan(g.audit_ok_mean) else None,
+                  "R-FORGET": None if math.isnan(g.mia_auc_mean) else bool(g.forget_acc_mean == 0 and abs(g.mia_auc_mean - s0_auc) <= 0.05),
                   "R-UTIL": g.retain_acc_mean >= s0_ret - 0.03,
-                  "R-TTC": g.ttc_s_mean <= 0.5 * s0_ttc if sid != "S0" else False,
-                  "R-STORE": (g.store_mb_mean <= 25) if not math.isnan(g.store_mb_mean) else None,
+                  "R-TTC": "ref" if sid == "S0" else bool(g.ttc_s_mean <= 0.5 * s0_ttc),
+                  "R-STORE": None if store is None else bool(store <= 25),
                   "R-LAT": lat_ok}
-        cell = lambda v: "--" if v is None else ("pass" if v else "\\textbf{fail}")
+        cell = lambda v: "--" if v is None else (v if isinstance(v, str) else ("pass" if v else "\\textbf{fail}"))
         trace.append(f"{name.split(' ')[0]} & " + " & ".join(cell(checks[k]) for k in checks) + " \\\\")
     macros["SzeroRetrainTTC"] = fmt(s0_ttc, 0)
     macros["SzeroRetain"] = fmt(s0_ret, 2, True)

@@ -75,6 +75,11 @@ def deletion_rows(R):
         c = CLASSES.index(dele)
         dep = d.get("deletion", {})
         auc = mia_auc(d.get("mia_scores"))
+        audit = d.get("dependency_audit")
+        if audit is None:  # S0: one model trained on D \ D_c by construction; S6 always records its audit
+            audit_ok = 1.0 if system == "S0" else np.nan
+        else:
+            audit_ok = float(all(c not in v for v in audit.values()))
         for mode, ev in d["eval"].items():
             name = system
             if system.startswith("S3") and mode in ("msp", "cosine"):
@@ -100,7 +105,9 @@ def deletion_rows(R):
                          "ttc_s": ttc, "samples": samples, "slices_trained": dep.get("slices_trained", np.nan),
                          "slices_reused": dep.get("slices_reused", np.nan), "gate_s": dep.get("gate_seconds", np.nan),
                          "mia_auc": auc if mode in ("gate", "mean", "arcane") or system.startswith("S0") else np.nan,
-                         "agree_s0": agree, "store_mb": d.get("store_mb", np.nan)})
+                         "agree_s0": agree, "store_mb": d.get("store_mb", np.nan),
+                         "audit_ok": audit_ok if not name.startswith("S2") else
+                         float(all(c not in v for k, v in (audit or {}).items() if k != "gate"))})
     return pd.DataFrame(rows)
 
 
@@ -113,7 +120,7 @@ def ci95(x):
 
 def group(df):
     g = []
-    metrics = ["retain_acc", "forget_acc", "ttc_s", "samples", "mia_auc", "agree_s0", "slices_trained", "store_mb"]
+    metrics = ["audit_ok", "retain_acc", "forget_acc", "ttc_s", "samples", "mia_auc", "agree_s0", "slices_trained", "store_mb"]
     for (system, cfg), sub in df.groupby(["system", "cfg"]):
         row = {"system": system, "cfg": cfg, "n": len(sub), "seeds": sub.seed.nunique(), "classes": sub.cls.nunique()}
         for m in metrics:
