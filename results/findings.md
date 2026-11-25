@@ -75,3 +75,14 @@ c keeps 4/9 (c in the animal shard) or 6/9 (c in the vehicle shard) of the remai
 shard's last compliant checkpoint under max-softmax routing does NOT help (it often hurts: a one-class checkpoint
 outputs probability 1 and wins every query, 11.1% retain accuracy). Source: `raw/cifar10__availability__S3cap875nat__del-all__s0.json`.
 Negative result for naive prefix serving; a router over available components would be needed.
+
+## Group replay cap 0.3 + slice ordering (seed 0; 25 Nov, Shift 1)
+F16. **Replay-cap sweep (S3, seed 0):** cap 0.875 / 0.5 / 0.3 → retain 86.0 / 85.1 / 83.4%, mean TTC 337 / 225 / 183 s,
+speed-up vs S0 (538 s) 1.60 / 2.40 / 2.94×. Each halving of replay saves ~1/3 of TTC for ~1–2 points. No setting
+reaches S0's 90.4% (R-UTIL fails at all caps). Source: `summary_systems.csv`. Core C2 trade-off curve.
+
+F17. **Ordering slices by deletion likelihood cuts expected TTC by 24% at no accuracy cost.** Under the assumed
+Zipf request distribution, expected TTC 281 s (natural order) → 213 s (likely-deleted classes last); S0 543 s, so
+2.55× vs 1.93×. Retain 85.95% vs 86.03%. Uniform-average TTC barely moves (324 vs 337 s): the gain exists only if
+the request distribution is known. Source: `summary_deletions.csv` (S3cap875by vs S3cap875nat), weights
+`src/run_s3.deletion_likelihood`. Supports the order decision in the architecture.
