@@ -117,3 +117,17 @@ The two scratch builds are also identical to each other, i.e. the MPS noise floo
 (torch 2.15, M5 Pro). This upgrades the planned statistical test to bitwise exactness; it relies on observed MPS
 determinism in this setup, which PyTorch does not guarantee in general. Source: `summary_noise_floor.csv`,
 `raw/cifar10__S3scratch__*`, `raw/cifar10__S3scratchweights__*`. Strongly supports C3 / R-ERASE.
+
+## Group sequential workload (seed 0; 25 Nov, Shift 1)
+F22. **Sequential requests get cheaper for S3 because rebuilds leave reusable prefixes.** Five requests in three random
+orders, store seeded with only the original components: per-request TTC 20–611 s; cumulative after five requests
+964 s on average (528–1,189 s). A monolithic system pays a full retrain per request (S0 single-deletion mean 538 s;
+≈2,690 s for five, modelled from measured single deletions, not run). Retain accuracy rises as classes are removed
+(e.g. 87.6 → 92.5%) because fewer classes remain. Source: `raw/cifar10__seqS3__*__s0.json` (first, cache-contaminated
+runs set aside in `results/superseded/`). Supports S3 under request streams.
+
+F23. **ARCANE-style S5 handles streams at zero cost but stays inaccurate:** retain 14–16% after one request, 19.5–25.5%
+after five (fewer classes left to confuse). Source: `raw/cifar10__seqS5__*__s0.json`.
+
+F24. **Seed 1 confirms seed 0 for S3** (seeds 0+1, 20 deletions): retain 85.96%, mean TTC 328 s. Source:
+`summary_systems.csv`. S0/S1/S5 seeds 1–2 pending.
