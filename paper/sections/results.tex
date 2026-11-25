@@ -48,9 +48,12 @@ Table~\ref{tab:tradeoff} shows the two knobs that decide whether a deletion beat
 reprocessed in every later slice, so the cap sets the cost of a request: lowering it from 0.875 to 0.5 cuts the mean
 TTC from \SthreeCapHighTTC\,s to \SthreeCapMidTTC\,s (\SthreeCapMidSpeedup$\times$ vs.\ S0) for less than a point of
 retain accuracy; 0.3 reaches \SthreeCapLowSpeedup$\times$ at \SthreeCapLowRetain\%. The cost of a request also
-depends on where its class sits: a class in the last slice costs only the gate retraining, a class in the first slice
-retrains the whole shard. When the request distribution is known, placing the most likely classes last lowers the
-expected TTC from \SthreeCapHighExpTTC\,s to \SthreeOrderExpTTC\,s at unchanged accuracy.
+depends on where its class sits: a class in the last slice costs only the gate retraining (up to
+\SthreeBestSpeedup$\times$ faster than S0), a class in the first slice retrains the whole shard. At the default cap this
+makes \SthreeSlowerClasses{} of the ten requests \emph{slower} than retraining the monolith (worst: \SthreeWorstClass,
+\SthreeWorstTTC\,s, \SthreeWorstSpeedup$\times$), so the mean saving does not bound the worst case; the replay cap
+does. When the request distribution is known, placing the most likely classes last lowers the expected TTC from
+\OrderMatchedNatExpTTC\,s to \OrderMatchedByExpTTC\,s (\OrderMatchedSaving\%, same seeds) at unchanged accuracy.
 
 \input{tables/tradeoff}
 
