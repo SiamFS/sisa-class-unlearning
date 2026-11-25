@@ -12,7 +12,7 @@ contains $c$, so slicing cannot reduce the cost of a class request and only adds
 \textbf{S5} ARCANE-style per-class placement~\cite{yan2022arcane}: one one-class network per class, trained with the
 class-centre objective of ARCANE's Eq.~(1) and aggregated by the lowest anomaly score; deletion drops the model of $c$.
 ARCANE's training-state saving is implemented; its data selection and erasure-probability sorting act inside a class
-and do not change a class-level request, so they are not used. No official code was available; we reimplemented it.
+and do not change a class-level request, so they are not used. No official code was available; we reimplemented it. Because the one-class representations collapsed, we also report a bias-free variant without batch normalisation, the standard remedy for this failure mode~\cite{ruff2018deep}.
 \textbf{S6} fine-tuning the S0 model on the retain data after removing the class row (approximate, for context).
 
 \subsection{Backbone, data and recipe}
@@ -49,5 +49,5 @@ samples processed, which does not depend on hardware. \emph{Storage} is the size
 registry. \emph{Inference} cost is batch-1 latency and batch-1000 throughput of each architecture. \emph{Training cost}
 is the initial build time, sequential and ideal-parallel (shards are independent; we ran on one device and report the
 parallel makespan as analysis, not as a measured cluster result).
-\emph{Workload.} Five requests in a row, in three random orders, are replayed through S3 and S5; for S0 and S1 every
-request is a full retrain on the remaining data.
+\emph{Workload.} Five requests in a row, in three random orders, are replayed through S3 and S5, each run starting from a store
+that holds only the original system's components; for S0 and S1 every request is a full retrain on the remaining data.

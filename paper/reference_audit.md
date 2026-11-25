@@ -24,6 +24,7 @@ the original PDF's reference or our own PDF copy. Re-check page numbers before t
 | graves2021amnesiac | approximate unlearning (amnesiac) | V 25 Nov | doi:10.1609/aaai.v35i13.17371 |
 | kurmanji2023scrub | SCRUB | V 25 Nov | NeurIPS 2023; arXiv:2302.09880 |
 | fan2024salun | SalUn (correct name; the original paper miscited it as "GBAU") | V 25 Nov | ICLR 2024; arXiv:2310.12508 |
+| ruff2018deep | Deep SVDD: bias-free network to avoid hypersphere collapse (S5 remedy) | V 25 Nov | PMLR 80:4393–4402, https://proceedings.mlr.press/v80/ruff18a.html |
 | golatkar2020eternal | weight scrubbing (pages differ between sources: omitted) | V 25 Nov | CVPR 2020 open access |
 
 Not cited (unverified or unnecessary): Polyzotis et al. SIGMOD Record 2018; Clipper; sparsely-gated MoE; CheckFreq.
