@@ -100,3 +100,10 @@ deletion; per-model own-class-vs-rest AUC 0.41–0.69 (mean 0.548) and output sp
 representations. TTC is ~0 (drop the model). ARCANE reports 89.3% on CIFAR-10 with a Wide ResNet. Source:
 `raw/cifar10__S5__arcane_e50_m1__*`, `raw/cifar10__S5diag__*`. A bias-free (no-BN) remedy variant is running. Must
 be reported as a reimplementation limitation, not as evidence against ARCANE's design.
+
+F20. **The collapse is not an implementation detail of BatchNorm.** Bias-free remedy (no BN at all): 15.0% test
+accuracy, own-vs-rest AUC 0.564, output spread 0.0046 (still collapsed). Source: `raw/cifar10__S5__arcane_e50_m1_nobn__*`.
+Interpretation for the design space: per-class placement removes every negative example from every component; with
+in-distribution data only and a one-class objective, the components cannot separate classes on CIFAR-10. ARCANE's
+reported 89.3% could not be reproduced (no official code; Wide ResNet not used; possible undocumented details). The
+paper must state this plainly and present S5 as "ARCANE-style, our reimplementation".
