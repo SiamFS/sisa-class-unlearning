@@ -11,7 +11,7 @@ import argparse
 import numpy as np
 
 from src import common as C
-from src.system import ErasureSystem, Pool, Store, SystemConfig, derive_seed
+from src.system import ErasureSystem, Pool, Store, SystemConfig, derive_seed, lineage_key
 from src.run_s3 import evaluate
 from src.arcane import Arcane
 
@@ -30,9 +30,21 @@ def main():
         return
     pool = Pool(C.load_split("repo"))
     if a.system == "S3":
+        # A deployment only holds the ORIGINAL system's components: seed a private store with exactly those, so that
+        # later requests cannot hit components cached by other experiments (e.g. the single-deletion coverage run).
+        import shutil
         cfg = SystemConfig(seed=a.seed)
-        sys_ = ErasureSystem(cfg, pool, Store(C.CKPT_DIR / f"S3cap875nat_seed{a.seed}"), log=log)
-        sys_.build(); modes = ("gate", "msp")
+        src = C.CKPT_DIR / f"S3cap875nat_seed{a.seed}"
+        dst = C.CKPT_DIR / f"seq_S3_seed{a.seed}_order{a.order}"
+        shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
+        probe = ErasureSystem(cfg, pool, Store(src), log=log)
+        keys = [probe._specialist_key(s, g[:j + 1]) for s, g in enumerate(probe.plan()) for j in range(len(g))]
+        keys.append("gate-" + lineage_key("gate", cfg.seed, probe.plan()))
+        for k in keys:
+            shutil.copy(src / f"{k}.pt", dst / f"{k}.pt")
+        sys_ = ErasureSystem(cfg, pool, Store(dst), log=log)
+        rep0 = sys_.build(); assert rep0["slices_trained"] == 0 and not rep0["gate_trained"]
+        modes = ("gate", "msp")
     else:
         sys_ = Arcane(pool, Store(C.CKPT_DIR / f"S5_seed{a.seed}"), a.seed, log=log)
         sys_.build(); modes = ("arcane", "cal")
