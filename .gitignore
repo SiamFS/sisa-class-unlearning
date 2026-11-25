@@ -15,6 +15,8 @@ results/queue.txt
 results/PAUSE
 results/SHIFT
 results/COOLDOWN
+results/EMERGENCY_STOP
+results/COOLDOWN_NEXT
 SHIFT_REPORT.md
 
 # --- data, checkpoints, environments ---
@@ -50,3 +52,4 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 scripts/status_publisher.py
+scripts/phone_bridge.py
