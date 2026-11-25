@@ -3,9 +3,9 @@
 \caption{Class deletion on CIFAR-10: mean over deleted classes and seeds (n per row in the text). Retain/forget accuracy in \%, TTC = time-to-compliance in s on the M5 Pro, samples = training samples processed per deletion ($10^6$), MIA = attack AUC on deleted-class training images, agreement with S0 on retain images in \%, latency = batch-1 inference in ms.}\label{tab:main}
 \begin{tabular}{@{}lrrrrrrrl@{}}\toprule
 System & Retain & Forget & TTC & Samples & MIA & Agree & Lat. & Exactness \\\midrule
-S0 monolithic retrain & 90.4$\pm$0.8 & 0.0 & 538 & 2.33 & 0.496 & 100.0 & 1.8 & exact \\
+S0 monolithic retrain & 90.4$\pm$0.9 & 0.0 & 545 & 2.36 & 0.500 & 100.0 & 1.8 & exact \\
 S1 SISA, random & 89.5$\pm$0.9 & 0.0 & 559 & 2.35 & 0.501 & 90.3 & 4.0 & exact \\
-S2 ours, max-softmax router & 68.7$\pm$4.3 & 0.0 & 286 & 1.17 & -- & 68.3 & 4.0 & exact \\
+S2 ours, max-softmax router & 68.7$\pm$4.3 & 0.0 & 286 & 1.17 & -- & 68.4 & 4.0 & exact \\
 S3 ours, gate retrained & 86.0$\pm$1.1 & 0.0 & 328 & 2.27 & 0.495 & 85.5 & 2.7 & exact \\
 S4 ours, stale gate & 86.0$\pm$1.0 & 0.0 & 269 & 1.15 & 0.498 & 85.5 & 2.7 & exact except gate \\
 S5 ARCANE-style & 14.1$\pm$0.6 & 0.0 & 0.000 & 0.00 & 0.500 & 13.8 & 16.1 & exact \\

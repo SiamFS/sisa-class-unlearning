@@ -129,5 +129,5 @@ runs set aside in `results/superseded/`). Supports S3 under request streams.
 F23. **ARCANE-style S5 handles streams at zero cost but stays inaccurate:** retain 14–16% after one request, 19.5–25.5%
 after five (fewer classes left to confuse). Source: `raw/cifar10__seqS5__*__s0.json`.
 
-F24. **Seed 1 confirms seed 0 for S3** (seeds 0+1, 20 deletions): retain 85.96%, mean TTC 328 s. Source:
-`summary_systems.csv`. S0/S1/S5 seeds 1–2 pending.
+F24. **Seed 1 confirms seed 0** (seeds 0+1, 20 deletions each): S3 retain 85.96%, mean TTC 328 s; S0 retain 90.40%, TTC 545 s (S3 1.66× faster, −4.4 points). Source:
+`summary_systems.csv`. S1/S5 seeds 1–2 and all seed-2 runs pending.

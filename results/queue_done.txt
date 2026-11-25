@@ -24,3 +24,4 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 0
 .venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 1
 .venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 2
+.venv/bin/python -m src.run_s0 --seed 1
