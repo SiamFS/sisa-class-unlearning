@@ -154,3 +154,13 @@ only). The worst-case paired speed-up is 0.70×. Cause: an early-slice class for
 and with replay 0.875 each slice nearly re-trains on its whole prefix. Implication for the architecture: worst-case
 TTC is bounded by the rebuild of the largest shard, not by S0; the replay cap (F16) and slice order (F17) are what
 turn the average saving into a worst-case one. Source: `summary_deletions.csv` (S3cap875nat vs S0, paired by seed and class).
+
+## Group S4 + S5 seeds 1–2 (26 Nov, Shift 2)
+F28. **3 seeds confirm F14: retraining the gate costs ~42 s and buys exactness, not accuracy.** S4 (stale gate) retain
+85.91% (±0.36) vs S3 86.00% (±0.36), n = 30 each; lineage audit fails for S4 on 30/30 (gate saw c), passes for S3.
+S4 TTC 284 s (1.90× vs S0, the same as S2), derived from S3's measured specialist work because S4 seeds 1–2 re-used
+S3's store (measured 0.2 s = cache hits; see DECISIONS 26 Nov and pitfall in F22). An exact system at this cost does not exist:
+the 42 s is the price of exactness. Source: `summary_systems.csv` (S4cap875), `summary_deletions.csv`.
+
+F29. **S5 (ARCANE-style) collapse is seed-stable:** retain 14.03% (±0.25), n = 30, 3 seeds (seed 0 alone: 14.1%);
+calibrated variant 14.17%. TTC ≈ 0. Confirms F19 is not a seed artefact. Source: `summary_systems.csv` (S5, S5-cal).

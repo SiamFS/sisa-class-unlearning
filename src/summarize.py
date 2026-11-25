@@ -108,7 +108,21 @@ def deletion_rows(R):
                          "agree_s0": agree, "store_mb": d.get("store_mb", np.nan),
                          "audit_ok": audit_ok if not name.startswith("S2") else
                          float(all(c not in v for k, v in (audit or {}).items() if k != "gate"))})
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    # S4 reuses S3's store, so its measured TTC is a cache hit (seeds 1-2) or an independent rebuild (seed 0). Like S2,
+    # its cost is S3's measured specialist work for the same (seed, class) without the gate retrain (DECISIONS 26 Nov).
+    s3 = df[(df.system == "S3cap875nat") & (df["mode"] == "gate")].set_index(["seed", "deleted"])
+    m4 = df.system == "S4cap875"
+    for i in df.index[m4]:
+        k = (df.at[i, "seed"], df.at[i, "deleted"])
+        if k in s3.index:
+            r = s3.loc[k]
+            df.at[i, "ttc_s"] = r.ttc_s - r.gate_s
+            df.at[i, "samples"] = r.samples - R[next(e for e in R if parse_id(e)[0] == "S3cap875nat" and
+                                                     parse_id(e)[2:] == (k[1], k[0]))]["deletion"].get("gate_samples", 0)
+        else:
+            df.at[i, "ttc_s"] = df.at[i, "samples"] = np.nan
+    return df
 
 
 def ci95(x):
