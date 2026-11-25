@@ -14,6 +14,7 @@ results/.pids
 results/queue.txt
 results/PAUSE
 results/SHIFT
+results/COOLDOWN
 SHIFT_REPORT.md
 
 # --- data, checkpoints, environments ---
@@ -48,3 +49,4 @@ paper/*.blg
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+scripts/status_publisher.py

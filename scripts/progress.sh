@@ -13,12 +13,17 @@ show() {
     left=$(( (end - now) / 60 )); [ "$left" -lt 0 ] && left=0
     echo "Shift ends: $(grep '^SHIFT_END=' results/SHIFT | cut -d= -f2)   (${left} min left; wrap-up from $(grep WRAP_UP_FROM results/SHIFT | cut -d= -f2))"
   fi
+  if [ -f results/COOLDOWN ]; then
+    u=$(grep REST_UNTIL results/COOLDOWN | cut -d= -f2)
+    if [ -n "$u" ]; then echo ">>> COOLING DOWN: GPU resting until $(date -r "$u" '+%H:%M'), then training resumes <<<"
+    else echo ">>> Rest requested: starts when the current experiment finishes (then 30 min) <<<"; fi
+  fi
   [ -f results/PAUSE ] && echo ">>> PAUSED (results/PAUSE exists): GPU jobs are stopping / stopped <<<"
   echo "Power:      $(pmset -g batt | head -1 | sed "s/Now drawing from //; s/'//g")  |  battery $(pmset -g batt | sed -n 2p | awk -F'\t' '{print $2}' | sed 's/ present.*//')"
   echo
   echo "---- Processes ----"
   pgrep -f "src.run_queue" >/dev/null && echo "  GPU queue runner : RUNNING" || echo "  GPU queue runner : not running"
-  job=$(ps -eo command | grep -E -- "-m src\.(run_|exactness)" | grep -v -e run_queue -e grep | head -1 | sed 's/.*-m //')
+  job=$(ps -eo command | grep -E -- "-m src\." | grep -v -e run_queue -e grep | head -1 | sed 's/.*-m //')
   echo "  Current GPU job  : ${job:-none}"
   pgrep -f "run_loop.sh" >/dev/null && echo "  Shift loop       : RUNNING" || echo "  Shift loop       : not running"
   pgrep -f "claude -p" >/dev/null && echo "  Claude (coding)  : working on a round" || echo "  Claude (coding)  : waiting (usage refill or between rounds)"
