@@ -139,3 +139,18 @@ MIA AUC 0.495, lineage audit OK 30/30. Seed 2's automobile deletion was interrup
 slice was retrained from scratch after the restart, so its TTC (244 s = 74 + 130 + 39 s of training) is a full measurement.
 Seed-2 build time is clean (no concurrent GPU jobs). Source: `summary_systems.csv`, `summary_deletions.csv` (S3cap875nat).
 S0 seed 2 running; the 3-seed S0-vs-S3 comparison replaces F24 when it lands.
+
+## Group S0 seed 2 — S0 vs S3 at 3 seeds (26 Nov, Shift 2; supersedes F24)
+F26. **3 seeds confirm F9: at cap 0.875 S3 is 1.66× faster than naive retraining and 4.4 points less accurate.**
+30 paired deletions (10 classes × seeds 0–2): S0 retain 90.37% (±0.33), TTC 541 s (±33; per seed 538 / 553 / 534);
+S3 retain 86.00% (±0.36), TTC 326 s (±81). Paired accuracy gap −4.37 points (R-UTIL ≥ −3: FAIL); ratio of mean
+TTCs 1.66× (R-TTC ≥ 2×: FAIL). MIA AUC S0 0.501, S3 0.495 (both at chance); S3 agrees with S0 on 85.5% of test
+predictions. Source: `summary_systems.csv`, `summary_deletions.csv`.
+
+F27. **Negative result: for 3 of 10 classes an S3 deletion is SLOWER than retraining the monolith.** Mean over seeds,
+S3 vs S0 TTC: bird 637 vs 545 s (0.86×, 5 slices retrained), cat 610 vs 533 (0.87×, 4), deer 566 vs 518 (0.91×, 3);
+then dog 1.50×, frog 1.71×, airplane 1.84×, automobile 2.08×, ship 3.21×, horse 14.4×, truck 16.4× (0 slices, gate
+only). The worst-case paired speed-up is 0.70×. Cause: an early-slice class forces retraining of every later slice,
+and with replay 0.875 each slice nearly re-trains on its whole prefix. Implication for the architecture: worst-case
+TTC is bounded by the rebuild of the largest shard, not by S0; the replay cap (F16) and slice order (F17) are what
+turn the average saving into a worst-case one. Source: `summary_deletions.csv` (S3cap875nat vs S0, paired by seed and class).
