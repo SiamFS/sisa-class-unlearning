@@ -86,3 +86,17 @@ Zipf request distribution, expected TTC 281 s (natural order) → 213 s (likely-
 2.55× vs 1.93×. Retain 85.95% vs 86.03%. Uniform-average TTC barely moves (324 vs 337 s): the gain exists only if
 the request distribution is known. Source: `summary_deletions.csv` (S3cap875by vs S3cap875nat), weights
 `src/run_s3.deletion_likelihood`. Supports the order decision in the architecture.
+
+## Group S1 seed 0 + S5 seed 0 (25 Nov, Shift 1)
+F18. **Random-placement SISA keeps accuracy but saves no time on class requests.** S1 (K=2, R=1): retain 89.5%
+(S0 90.4%, S3 86.0%), mean TTC 559 s ≈ S0's 538 s (every shard holds every class, so every shard retrains), batch-1
+latency 4.0 ms (both shards evaluated). Ideal-parallel TTC (both shards at once) is about half (see below).
+Source: `summary_systems.csv` (S1), `raw/cifar10__S1__*__s0.json`. Neutral-to-supporting: S3 is the only design with a
+real TTC saving at moderate accuracy cost; S1 is the accuracy-preserving but non-saving point.
+
+F19. **Our ARCANE reimplementation does not reproduce the paper's accuracy.** Faithful one-class objective
+(ResNet-20, fixed centre, affine-free BN, 50 epochs): 12.8% test accuracy (10 classes), retain 14.1% after a
+deletion; per-model own-class-vs-rest AUC 0.41–0.69 (mean 0.548) and output spread 0.004 → near-collapsed
+representations. TTC is ~0 (drop the model). ARCANE reports 89.3% on CIFAR-10 with a Wide ResNet. Source:
+`raw/cifar10__S5__arcane_e50_m1__*`, `raw/cifar10__S5diag__*`. A bias-free (no-BN) remedy variant is running. Must
+be reported as a reimplementation limitation, not as evidence against ARCANE's design.
