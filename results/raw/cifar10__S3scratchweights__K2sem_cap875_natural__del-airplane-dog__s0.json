@@ -1,0 +1,38 @@
+{
+  "exp_id": "cifar10__S3scratchweights__K2sem_cap875_natural__del-airplane-dog__s0",
+  "git_commit": "fec63ba3ce7eb23a52fce252d44331d12d346242",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "written_at": "2026-11-25T10:44:58+0600",
+  "device_trained": "mps",
+  "comparison": {
+    "del5_rep0": {
+      "components_compared": 10,
+      "max_abs_weight_diff": 0.0,
+      "tensors_differing": 0
+    },
+    "del5_rep1": {
+      "components_compared": 10,
+      "max_abs_weight_diff": 0.0,
+      "tensors_differing": 0
+    },
+    "del0_rep0": {
+      "components_compared": 10,
+      "max_abs_weight_diff": 0.0,
+      "tensors_differing": 0
+    },
+    "del0_rep1": {
+      "components_compared": 10,
+      "max_abs_weight_diff": 0.0,
+      "tensors_differing": 0
+    }
+  },
+  "note": "each scratch component compared with the same-lineage component in the run_s3 store used by the unlearned system"
+}

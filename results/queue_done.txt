@@ -13,3 +13,10 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.arcane --seed 0
 .venv/bin/python -m src.sisa_random --seed 0
 .venv/bin/python -m src.arcane --seed 0 --variant nobn
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 5 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 5 --rep 1
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 0 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 0 --rep 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 0
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 2

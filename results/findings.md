@@ -107,3 +107,13 @@ Interpretation for the design space: per-class placement removes every negative 
 in-distribution data only and a one-class objective, the components cannot separate classes on CIFAR-10. ARCANE's
 reported 89.3% could not be reproduced (no official code; Wide ResNet not used; possible undocumented details). The
 paper must state this plainly and present S5 as "ARCANE-style, our reimplementation".
+
+## Group exactness at full scale on MPS (seed 0; 25 Nov, Shift 1)
+F21. **The unlearned S3 system is bitwise identical to a from-scratch build, at full scale, on the MPS GPU.**
+For del(airplane) and del(dog), two independent scratch builds (empty stores, never saw the class) and the unlearned
+system (rebuilt through the store of the original system) agree on 100% of the 10,000 test predictions, and every
+parameter and buffer of all 10 deployed components (9 specialist checkpoints + gate) is identical (max |Δw| = 0).
+The two scratch builds are also identical to each other, i.e. the MPS noise floor is zero for this pipeline
+(torch 2.15, M5 Pro). This upgrades the planned statistical test to bitwise exactness; it relies on observed MPS
+determinism in this setup, which PyTorch does not guarantee in general. Source: `summary_noise_floor.csv`,
+`raw/cifar10__S3scratch__*`, `raw/cifar10__S3scratchweights__*`. Strongly supports C3 / R-ERASE.
