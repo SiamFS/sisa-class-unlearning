@@ -31,6 +31,28 @@ DATA_DIR = ROOT / "data"
 RESULTS_RAW = ROOT / "results" / "raw"
 CKPT_DIR = ROOT / "checkpoints"
 PAUSE_FILE = ROOT / "results" / "PAUSE"
+COOLDOWN_FILE = ROOT / "results" / "COOLDOWN"  # thermal rest, requested by scripts/cooldown.sh every WORK_H hours
+
+
+def cooldown_wait():
+    """Thermal rest at a SAFE point (between experiments, never inside a timed deletion, so TTC stays clean).
+    results/COOLDOWN holds REST_MIN=<m>; the first process that reaches a safe point starts the rest (adds REST_UNTIL),
+    sleeps until then, and removes the file. Never raises; PAUSE (shift end) cuts the rest short."""
+    try:
+        if not COOLDOWN_FILE.exists():
+            return
+        kv = dict(l.split("=", 1) for l in COOLDOWN_FILE.read_text().split() if "=" in l)
+        until = float(kv.get("REST_UNTIL", 0))
+        if not until:
+            until = time.time() + 60 * float(kv.get("REST_MIN", 30))
+            COOLDOWN_FILE.write_text(f"REST_MIN={kv.get('REST_MIN', 30)}\nREST_UNTIL={until:.0f}\n")
+        print(time.strftime("%H:%M"), f"COOLDOWN: resting until {time.strftime('%H:%M', time.localtime(until))}", flush=True)
+        while time.time() < until and COOLDOWN_FILE.exists() and not PAUSE_FILE.exists():
+            time.sleep(15)
+        COOLDOWN_FILE.unlink(missing_ok=True)
+        print(time.strftime("%H:%M"), "COOLDOWN over: resuming", flush=True)
+    except Exception as e:  # a rest must never break an experiment
+        print("cooldown_wait error (ignored):", e, flush=True)
 CIFAR10_CLASSES = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
 SPLIT_SEED = 42  # fixed: identical split for every method and training seed
 
@@ -429,6 +451,7 @@ def write_result(eid: str, payload: dict) -> Path:
     p = result_path(eid); tmp = p.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(payload, indent=2, default=_json_default))
     tmp.replace(p)
+    cooldown_wait()  # safe point: result saved, next experiment's timer not started yet
     return p
 
 

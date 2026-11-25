@@ -10,7 +10,9 @@ import subprocess
 import sys
 import time
 
-from src.common import PAUSE_FILE, ROOT
+import subprocess as _sp
+
+from src.common import PAUSE_FILE, ROOT, cooldown_wait
 
 QUEUE = ROOT / "results" / "queue.txt"
 DONE = ROOT / "results" / "queue_done.txt"
@@ -22,8 +24,28 @@ def pending():
     return [l for l in lines if l and not l.startswith("#") and l not in done]
 
 
+def other_job_running():
+    """PIDs of GPU jobs (python -m src.<x>, not a runner) already running."""
+    rows = _sp.run(["ps", "-eo", "pid=,command="], capture_output=True, text=True).stdout.splitlines()
+    return [r.split()[0] for r in rows if " -m src." in r and "run_queue" not in r and "python" in r.lower()]
+
+
+def ensure_cooldown_watcher():
+    """Thermal duty cycle (scripts/cooldown.sh: 30-min rest after every 8 h of work). One watcher per shift."""
+    rows = _sp.run(["ps", "-eo", "command="], capture_output=True, text=True).stdout
+    if "scripts/cooldown.sh" not in rows and not PAUSE_FILE.exists():
+        log = open(ROOT / "logs" / "cooldown.log", "a")
+        _sp.Popen(["bash", str(ROOT / "scripts" / "cooldown.sh")], cwd=ROOT, stdout=log, stderr=_sp.STDOUT,
+                  start_new_session=True)
+
+
 def main():
+    ensure_cooldown_watcher()
+    # a job left by a previous runner (e.g. after a restart) finishes first: never two GPU jobs at once
+    while other_job_running() and not PAUSE_FILE.exists():
+        time.sleep(30)
     while True:
+        cooldown_wait()  # thermal rest between jobs, if requested
         if PAUSE_FILE.exists():
             print(time.strftime("%H:%M"), "PAUSE set: runner exits", flush=True); return
         todo = pending()

@@ -17,6 +17,17 @@ class, while a gate retrained without that class sends \OldRetrainedRoutedOwner\
 there), and the deleted class has zero accuracy either way. Only the lineage of the component reveals the
 dependency, which is why R-ERASE is verified by audit and scratch equivalence.
 
+\subsection{Exactness}
+The lineage audit passes for S0, S1, S2, S3 and S5 on every request and fails for S4 (its gate was trained on the
+deleted class). The exactness test passes on deterministic CPU kernels for all \CpuProofClasses{} classes: every
+parameter, buffer and prediction of the unlearned system equals that of a scratch build, and the negative controls
+behave as required (S4's gate differs from the scratch gate; the shard that never held the class is bit-identical
+to the original). At full scale on the MPS accelerator, the planned statistical test turned out to be unnecessary:
+for the \MpsTestedClasses{} classes tested, the unlearned system and independent scratch builds agree on every test
+prediction and on every weight (largest difference \MpsMaxWeightDiff), and two scratch builds agree with each other
+exactly. This determinism was observed with our software versions; PyTorch does not guarantee it in general, which is
+why the procedure keeps the scratch-vs-scratch comparison as its criterion.
+
 \subsection{Main comparison}
 Table~\ref{tab:main} compares the systems over all ten deleted classes. The monolithic reference S0 keeps
 \SzeroRetain\% retain accuracy and needs \SzeroTTC\,s per request. Random-placement SISA (S1) keeps
