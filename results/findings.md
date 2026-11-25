@@ -90,7 +90,7 @@ the request distribution is known. Source: `summary_deletions.csv` (S3cap875by v
 ## Group S1 seed 0 + S5 seed 0 (25 Nov, Shift 1)
 F18. **Random-placement SISA keeps accuracy but saves no time on class requests.** S1 (K=2, R=1): retain 89.5%
 (S0 90.4%, S3 86.0%), mean TTC 559 s ≈ S0's 538 s (every shard holds every class, so every shard retrains), batch-1
-latency 4.0 ms (both shards evaluated). Ideal-parallel TTC (both shards at once) is about half (see below).
+latency 4.0 ms (both shards evaluated). Ideal-parallel TTC (both shards retrained at once on two devices) would be 304 s, i.e. still slower than S3 sequential (337 s at cap 0.875, 225 s at cap 0.5); initial build 742 s sequential, 385 s ideal-parallel.
 Source: `summary_systems.csv` (S1), `raw/cifar10__S1__*__s0.json`. Neutral-to-supporting: S3 is the only design with a
 real TTC saving at moderate accuracy cost; S1 is the accuracy-preserving but non-saving point.
 
