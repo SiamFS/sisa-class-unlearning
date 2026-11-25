@@ -1,0 +1,56 @@
+{
+  "exp_id": "cifar10__S5diag__arcane_e50_m1__del-none__s0",
+  "git_commit": "69626e6a54f5bb72ec22474d9f9c2c35761b8314",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T07:18:07+0600",
+  "one_class_diagnostic": {
+    "0": {
+      "auc_own_vs_rest": 0.40602244444444446,
+      "feature_std": 0.0036224517971277237
+    },
+    "1": {
+      "auc_own_vs_rest": 0.48972,
+      "feature_std": 0.0030095544643700123
+    },
+    "2": {
+      "auc_own_vs_rest": 0.6289968888888888,
+      "feature_std": 0.003990986850112677
+    },
+    "3": {
+      "auc_own_vs_rest": 0.5368226111111111,
+      "feature_std": 0.0018906707409769297
+    },
+    "4": {
+      "auc_own_vs_rest": 0.6203743333333334,
+      "feature_std": 0.0022251256741583347
+    },
+    "5": {
+      "auc_own_vs_rest": 0.5283942777777779,
+      "feature_std": 0.0035219965502619743
+    },
+    "6": {
+      "auc_own_vs_rest": 0.6266873333333333,
+      "feature_std": 0.0035118150990456343
+    },
+    "7": {
+      "auc_own_vs_rest": 0.4606045,
+      "feature_std": 0.002334930934011936
+    },
+    "8": {
+      "auc_own_vs_rest": 0.6894721111111111,
+      "feature_std": 0.0022749057970941067
+    },
+    "9": {
+      "auc_own_vs_rest": 0.4880345555555556,
+      "feature_std": 0.003052238840609789
+    }
+  }
+}

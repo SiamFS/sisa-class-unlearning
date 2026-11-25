@@ -32,6 +32,17 @@ from src.system import Pool, ResNetCIFAR, Store, derive_seed, lineage_key, seed_
 from src.run_s3 import evaluate, mia_scores
 
 
+def _no_bn(mod: nn.Module):
+    """Collapse-remedy variant: no BatchNorm at all (BN running means act as hidden biases that permit the
+    constant-output solution; Ruff et al. 2018 require a bias-free network)."""
+    for name, ch in mod.named_children():
+        if isinstance(ch, nn.BatchNorm2d):
+            setattr(mod, name, nn.Identity())
+        else:
+            _no_bn(ch)
+    return mod
+
+
 def _strip_affine(mod: nn.Module):
     for name, ch in mod.named_children():
         if isinstance(ch, nn.BatchNorm2d):
@@ -42,10 +53,11 @@ def _strip_affine(mod: nn.Module):
 
 
 class OneClassNet(nn.Module):
-    def __init__(self, seed: int, c: int, rep_dim: int = 32):
+    def __init__(self, seed: int, c: int, rep_dim: int = 32, variant: str = "base"):
         super().__init__()
         seed_all(derive_seed(seed, "arcane-init", c))
-        self.trunk = _strip_affine(ResNetCIFAR(3))
+        self.trunk = _no_bn(ResNetCIFAR(3)) if variant == "nobn" else _strip_affine(ResNetCIFAR(3))
+        self.variant = variant
         self.proj = nn.Linear(self.trunk.out_dim, rep_dim, bias=False)
         self.register_buffer("center", torch.zeros(rep_dim))
         self.register_buffer("scale", torch.ones(()))  # calibration (cal variant only)
@@ -58,14 +70,14 @@ class OneClassNet(nn.Module):
 
 
 def train_one_class(pool: Pool, c: int, seed: int, epochs: int, blocks: int, store: Store, log, bs=64,
-                    lr=1e-4, wd=5e-6):
+                    lr=1e-4, wd=5e-6, variant="base"):
     """Train f_c on class c only, over `blocks` sequential data blocks; the state after each block is stored."""
     key_base = derive_seed(seed, "arcane", c)
     ids = pool.tr_idx[c]
     g0 = torch.Generator().manual_seed(derive_seed(key_base, "blocks"))
     perm = ids[torch.randperm(len(ids), generator=g0).to(ids.device)]
     blk = [perm[j::blocks] for j in range(blocks)]
-    model = OneClassNet(seed, c).to(C.DEVICE)
+    model = OneClassNet(seed, c, variant=variant).to(C.DEVICE)
     with torch.no_grad():  # fixed centre from initial outputs (first batch, eval-mode BN would be untrained -> train mode)
         model.train(); model.center.copy_(model(pool.norm(pool.train, perm[:bs])).mean(0))
     seed_all(derive_seed(key_base, "opt"))
@@ -73,7 +85,7 @@ def train_one_class(pool: Pool, c: int, seed: int, epochs: int, blocks: int, sto
     samples = steps = 0; t0 = time.perf_counter(); C.sync(); hist = []
     ep_per_block = max(1, epochs // blocks)
     for j in range(blocks):
-        bkey = lineage_key("arcane", seed, c, blocks, epochs, j)
+        bkey = lineage_key("arcane", seed, c, blocks, epochs, j, *([variant] if variant != "base" else []))
         hit = store.get(bkey)
         if hit is not None:
             model.load_state_dict(hit["state"]); opt.load_state_dict(hit["opt"]); hist = hit["hist"]
@@ -105,11 +117,24 @@ def train_one_class(pool: Pool, c: int, seed: int, epochs: int, blocks: int, sto
                    "final_train_loss": hist[-1]["train_loss"] if hist else None, "val_mean_score": model.scale.item()}
 
 
+@torch.no_grad()
+def diagnostic(sys_, pool):
+    """Per-model one-class quality: AUC of own-class vs other-class test images, and output spread (collapse check)."""
+    from sklearn.metrics import roc_auc_score
+    y = pool.test.y.cpu().numpy(); out = {}
+    for c, m in sys_.models.items():
+        f = torch.cat([m(xb) for xb, _ in pool.test.batches(1000, False, False)])
+        s = ((f - m.center) ** 2).sum(1).cpu().numpy()
+        out[c] = {"auc_own_vs_rest": float(roc_auc_score(y == c, -s)), "feature_std": float(f.std(0).mean())}
+    return out
+
+
 class Arcane:
     default_mode = "arcane"
 
-    def __init__(self, pool, store, seed=0, epochs=50, blocks=1, log=print):
+    def __init__(self, pool, store, seed=0, epochs=50, blocks=1, log=print, variant="base"):
         self.pool, self.store, self.seed, self.epochs, self.blocks, self.log = pool, store, seed, epochs, blocks, log
+        self.variant = variant
         self.models: dict[int, OneClassNet] = {}
         self.deleted = []
 
@@ -119,7 +144,8 @@ class Arcane:
         for c in range(10):
             if c in self.deleted or c in self.models:
                 continue
-            m, st = train_one_class(self.pool, c, self.seed, self.epochs, self.blocks, self.store, self.log)
+            m, st = train_one_class(self.pool, c, self.seed, self.epochs, self.blocks, self.store, self.log,
+                                    variant=self.variant)
             self.models[c] = m
             rep["models_trained"] += 1; rep["samples"] += st["samples"]; rep["train_seconds"] += st["seconds"]
             rep["model_seconds"].append(st["seconds"]); rep["models"].append({"class": c, **st})
@@ -162,16 +188,18 @@ def main():
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--blocks", type=int, default=1)
     ap.add_argument("--classes", default="all")
+    ap.add_argument("--variant", default="base", choices=["base", "nobn"])
     a = ap.parse_args()
     pool = Pool(C.load_split("repo")); log = lambda s: print(s, flush=True)
     store = Store(C.CKPT_DIR / f"S5_seed{a.seed}")
-    cfg = f"arcane_e{a.epochs}_m{a.blocks}"
+    cfg = f"arcane_e{a.epochs}_m{a.blocks}" + ("" if a.variant == "base" else f"_{a.variant}")
     modes = ("arcane", "cal")
-    orig = Arcane(pool, store, a.seed, a.epochs, a.blocks, log)
+    orig = Arcane(pool, store, a.seed, a.epochs, a.blocks, log, a.variant)
     rep0 = orig.build()
     base = C.exp_id("cifar10", "S5", cfg, None, a.seed)
     if not C.result_exists(base):
         C.write_result(base, {"config": vars(a), "build": rep0, "eval": evaluate(orig, pool, modes=modes),
+                              "one_class_diagnostic": diagnostic(orig, pool),
                               "store_mb": store.size_mb(),
                               "params": {k: C.count_params(m) for k, m in orig.components().items()}})
         log(f"wrote {base}")
@@ -179,7 +207,7 @@ def main():
         eid = C.exp_id("cifar10", "S5", cfg, C.CIFAR10_CLASSES[c], a.seed)
         if C.result_exists(eid):
             continue
-        s = Arcane(pool, store, a.seed, a.epochs, a.blocks, log)
+        s = Arcane(pool, store, a.seed, a.epochs, a.blocks, log, a.variant)
         s.models = {k: v for k, v in orig.models.items()}  # deployed system = the original ensemble
         rep = s.delete([c])
         C.write_result(eid, {"config": vars(a), "deleted": [c], "deletion": rep,
