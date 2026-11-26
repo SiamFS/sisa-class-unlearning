@@ -217,5 +217,7 @@ F36. **Bitwise exactness on MPS now holds for 6/6 classes tested** (airplane, au
 unlearned S3 vs a from-scratch build that never saw the class → 0 disagreeing test predictions and max |Δw| = 0 over
 all deployed components. Bird and cat are the most expensive deletions (5 and 4 slices rebuilt, F27), so exactness
 holds also when most of a shard is rebuilt. Deer (added 26 Nov 15:20): 0 disagreeing test predictions, identical retain
-accuracy (85.94%), and the dependency audit shows class 4 in no deployed component. Remaining 4 classes queued (resume Shift 3). Source:
+accuracy (85.94%), and the dependency audit shows class 4 in no deployed component. Weight level re-verified 26 Nov 15:30 for all 8 completed scratch builds (6 classes, incl. both reps of
+airplane/dog): 10/10 components, ~2.54 M values each, 0 differing (`results/mps_weight_check.md`, by
+`src/mps_weight_check.py`). Remaining 4 classes queued (resume Shift 3). Source:
 `summary_noise_floor.csv`, `raw/cifar10__S3scratch*__s0.json`, macro `MpsExactClasses`.
