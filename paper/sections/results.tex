@@ -68,7 +68,8 @@ does: at cap 0.5 \SthreeCapMidSlowerClasses{} requests are slower than a retrain
 \centering
 \includegraphics[width=\columnwidth]{../figs/pareto.pdf}
 \caption{Retain accuracy vs.\ time-to-compliance (mean over classes and seeds; bars: std). The dashed line is S3's
-replay-cap sweep. S2 and S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
+replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875; $n$ marks single-seed points). S2 and
+S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
 
 \subsection{Request streams}\label{sec:res-streams}

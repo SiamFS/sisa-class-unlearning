@@ -35,7 +35,7 @@ def save(fig, name):
 def pareto(G):
     """Retain accuracy vs TTC, linear zoom on the competitive region; systems far outside it are listed in a note."""
     fig, ax = plt.subplots(figsize=(3.5, 2.3))
-    ylo, xhi, off = 80.0, 650.0, []
+    ylo, xhi, off = 75.0, 650.0, []
     pts = {}
     for sid, (lab, col, mk) in SYS.items():
         g = G[G.system == sid]
@@ -58,6 +58,16 @@ def pareto(G):
             if r.c != 875:
                 ax.annotate(f"S3, cap {r.c/1000:g}", (r.ttc_s_mean, 100 * r.retain_acc_mean), xytext=(4, -9),
                             textcoords="offset points", color=INK2, fontsize=6)
+    # shard-count sweep at cap 0.875 (K=2 is the main S3 point); dotted so it reads apart from the cap line in print
+    ks = [(2, G[G.system == "S3cap875nat"])] + [(k, G[G.system == f"S3cap875natK{k}sem"]) for k in (3, 5)]
+    ks = [(k, g.iloc[0]) for k, g in ks if len(g)]
+    if len(ks) > 1:
+        ax.plot([g.ttc_s_mean for _, g in ks], [100 * g.retain_acc_mean for _, g in ks], color="#eda100", lw=0.9,
+                ls=":", marker="s", ms=3.5, mfc="white", zorder=2)
+        for k, g in ks[1:]:
+            ax.annotate(f"S3, K={k}" + ("" if g.n >= 30 else f" (n={int(g.n)})"), (g.ttc_s_mean, 100 * g.retain_acc_mean),
+                        xytext=(14, -17) if k == 3 else (4, 3), ha="left",
+                        textcoords="offset points", color=INK2, fontsize=6)
     ax.set_xlim(0, xhi); ax.set_ylim(ylo, 92)
     ax.set_xlabel("Time-to-compliance per class deletion (s)"); ax.set_ylabel("Retain accuracy (%)")
     if off:
