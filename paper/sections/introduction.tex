@@ -41,6 +41,6 @@ every class tested. We also show why behavioural tests alone are insufficient: a
 and one that never did route its images almost identically.
 \item \textbf{C4 Honest evaluation.} We report where our design loses: it does not reach the monolithic model's
 accuracy, random-placement SISA is more accurate, and at the default replay cap it misses our own pre-registered
-time-to-compliance target; requests for classes early in a slice chain (\SthreeSlowerClasses{} of ten) take longer than a
-retrain, and batching requests removes its advantage. We also re-run the original system and correct its claims.
+time-to-compliance target; at that cap requests for classes early in a slice chain (\SthreeSlowerClasses{} of ten) take longer than a
+retrain (not at cap 0.5), and batching requests removes its advantage. We also re-run the original system and correct its claims.
 \end{itemize}

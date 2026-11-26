@@ -11,7 +11,7 @@ compare monolithic retraining, SISA with random placement, our design with and w
 per-class design. In every case tested, the unlearned system is bitwise identical to a from-scratch build. Our design is the only one that
 answers class requests faster than retraining, on average, at useful accuracy (\SthreeSpeedup--\SthreeCapLowSpeedup$\times$,
 \SthreeRetain--\SthreeCapLowRetain\% vs.\ \SzeroRetain\% retain accuracy), with the replay cap and slice order as the
-controlling knobs; it does not match the monolithic model's accuracy, requests for early-slice classes can take longer
-than a retrain, and when requests may be batched one retrain per batch is as good. A router that is not retrained breaks exactness, yet neither accuracy nor routing
+controlling knobs; it does not match the monolithic model's accuracy, at the default replay cap requests for early-slice classes take
+longer than a retrain (a lower cap removes this), and when requests may be batched one retrain per batch is as good. A router that is not retrained breaks exactness, yet neither accuracy nor routing
 behaviour reveals it, so components must be audited by lineage.
 \end{abstract}
