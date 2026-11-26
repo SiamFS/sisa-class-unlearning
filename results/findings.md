@@ -275,3 +275,11 @@ comes from routing (the gate must pick 1 of 5 shards; routing 94 → 81%), not f
 non-dominated exact point between S3 cap 0.3 (83.0% / 178 s) and S5. Seed 0 only; seeds 1–2 queued (Shift 3).
 Source: `raw/cifar10__S3cap875natK5sem__*__s0.json`. Supports C2 (placement granularity is a second design knob next
 to the replay cap) and the B1 framing.
+
+F42. **Replay is essential: without it the sequential specialists forget and the system collapses.** Cap 0.0 (no
+replay), K=2 semantic, seed 0: original system 19.0% test accuracy although the gate still routes 94.1% of images to
+the right shard; after a deletion retain 20.99%, mean TTC 67 s (5.7× worst-case speed-up vs S0). Each slice is trained
+only on its new classes, so the final specialist of a shard recognises only its last slice's classes (catastrophic
+forgetting). The cap curve is therefore 86.0 / 83.4 / 21.0% at cap 0.875 / 0.3 / 0 (seed 0): the accuracy cost of
+lowering replay is small down to 0.3 and catastrophic at 0. Source: `raw/cifar10__S3cap0nat__*__s0.json`. Supports
+replay as a necessary component of the architecture (reviewers asked what replay buys).
