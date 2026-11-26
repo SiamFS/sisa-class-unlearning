@@ -53,6 +53,9 @@ def pareto(G):
     cap = G[G.system.str.match(r"^S3cap\d+nat$")].copy()
     if len(cap) > 1:
         cap["c"] = cap.system.str.extract(r"cap(\d+)").astype(int); cap = cap.sort_values("c")
+        for _, r in cap[100 * cap.retain_acc_mean < ylo].iterrows():  # e.g. cap 0 (no replay) collapses
+            off.append(f"S3 cap {r.c/1000:g}: {100 * r.retain_acc_mean:.1f}%, {r.ttc_s_mean:.0f} s")
+        cap = cap[100 * cap.retain_acc_mean >= ylo]
         ax.plot(cap.ttc_s_mean, 100 * cap.retain_acc_mean, color="#eda100", lw=0.9, ls="--", marker="D", ms=3.5, zorder=2)
         for _, r in cap.iterrows():
             if r.c != 875:
