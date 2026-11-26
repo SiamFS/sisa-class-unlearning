@@ -132,7 +132,8 @@ def tradeoff(G, macros, s0_ttc):
         macros[f"{pre}WorstTTC"] = fmt(per.max(), 0)
     # slice-order effect on the seeds both orders were run with (rows above may average different seed sets)
     nat, by = D[D.system == "S3cap875nat"], D[D.system == "S3cap875by"]
-    common = sorted(set(nat.seed) & set(by.seed))
+    full = lambda d: {s for s, g in d.groupby("seed") if g.cls.nunique() == 10}  # skip seeds still running
+    common = sorted(full(nat) & full(by))
     if common:
         e = {k: sum(p[c] * d[d.seed.isin(common)].groupby("cls").ttc_s.mean().get(c, np.nan) for c in range(10))
              for k, d in (("nat", nat), ("by", by))}
