@@ -52,7 +52,8 @@ depends on where its class sits: a class in the last slice costs only the gate r
 \SthreeBestSpeedup$\times$ faster than S0), a class in the first slice retrains the whole shard. At the default cap this
 makes \SthreeSlowerClasses{} of the ten requests \emph{slower} than retraining the monolith (worst: \SthreeWorstClass,
 \SthreeWorstTTC\,s, \SthreeWorstSpeedup$\times$), so the mean saving does not bound the worst case; the replay cap
-does. When the request distribution is known, placing the most likely classes last lowers the expected TTC from
+does: at cap 0.5 \SthreeCapMidSlowerClasses{} requests are slower than a retrain and the worst
+(\SthreeCapMidWorstClass, \SthreeCapMidWorstTTC\,s) is still \SthreeCapMidWorstSpeedup$\times$ faster. When the request distribution is known, placing the most likely classes last lowers the expected TTC from
 \OrderMatchedNatExpTTC\,s to \OrderMatchedByExpTTC\,s (\OrderMatchedSaving\%, same seeds) at unchanged accuracy.
 
 \input{tables/tradeoff}

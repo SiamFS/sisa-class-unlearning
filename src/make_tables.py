@@ -119,13 +119,17 @@ def tradeoff(G, macros, s0_ttc):
                     f"{fmt(exp, 0)} & {fmt(s0_exp / exp, 2)}$\\times$ \\\\")
     macros["SzeroExpTTC"] = fmt(s0_exp, 0)
     # worst case: per-class S3/S0 TTC ratio (both averaged over the seeds they share)
-    s3 = D[D.system == "S3cap875nat"]; s0d = D[D.system == "S0"]
-    sh = sorted(set(s3.seed) & set(s0d.seed))
-    if sh:
-        r = (s0d[s0d.seed.isin(sh)].groupby("deleted").ttc_s.mean() / s3[s3.seed.isin(sh)].groupby("deleted").ttc_s.mean()).dropna()
-        macros["SthreeSlowerClasses"] = str(int((r < 1).sum())); macros["SthreeWorstSpeedup"] = fmt(r.min(), 2)
-        macros["SthreeWorstClass"] = r.idxmin(); macros["SthreeBestSpeedup"] = fmt(r.max(), 1)
-        macros["SthreeWorstTTC"] = fmt(s3[s3.seed.isin(sh)].groupby("deleted").ttc_s.mean().max(), 0)
+    s0d = D[D.system == "S0"]
+    for sid, pre in (("S3cap875nat", "Sthree"), ("S3cap500nat", "SthreeCapMid"), ("S3cap300nat", "SthreeCapLow")):
+        s3 = D[D.system == sid]
+        sh = sorted(set(s3.seed) & set(s0d.seed))
+        if not sh:
+            continue
+        per = s3[s3.seed.isin(sh)].groupby("deleted").ttc_s.mean()
+        r = (s0d[s0d.seed.isin(sh)].groupby("deleted").ttc_s.mean() / per).dropna()
+        macros[f"{pre}SlowerClasses"] = str(int((r < 1).sum())); macros[f"{pre}WorstSpeedup"] = fmt(r.min(), 2)
+        macros[f"{pre}WorstClass"] = r.idxmin(); macros[f"{pre}BestSpeedup"] = fmt(r.max(), 1)
+        macros[f"{pre}WorstTTC"] = fmt(per.max(), 0)
     # slice-order effect on the seeds both orders were run with (rows above may average different seed sets)
     nat, by = D[D.system == "S3cap875nat"], D[D.system == "S3cap875by"]
     common = sorted(set(nat.seed) & set(by.seed))

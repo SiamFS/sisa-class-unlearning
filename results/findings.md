@@ -182,3 +182,10 @@ overestimates measured single-deletion TTC by 29% on average (model 421 s vs mea
 per-class ratio 0.73–1.83), so the S3 figures are pessimistic; the batching result must be reported as model-based.
 Implication: the architecture's value is for systems that must answer each request promptly (a per-request
 deadline); a system that may batch requests over hours gains little from class-aware slicing.
+
+## Group replay cap 0.5 seeds 1–2 (26 Nov, Shift 2)
+F32. **Cap 0.5 at 3 seeds: 85.26% (±0.36) retain, TTC 223 s (±52) = 2.43× vs S0, and it bounds the worst case.**
+No class is slower than a retrain at cap 0.5 (worst: cat 440 s = 1.22× faster than S0), vs 3 slower classes at cap 0.875
+(worst bird 637 s, 0.86×; F27). Cap 0.3 (seed 0 only so far): worst cat 388 s, 1.23×. Cost of the bound: −0.74 points
+retain vs cap 0.875. R-TTC (≥ 2×) passes at cap 0.5; R-UTIL (≥ −3 points vs S0) still fails (−5.1). Source:
+`summary_systems.csv`, `summary_deletions.csv` (S3cap500nat), macros `SthreeCapMid*`.
