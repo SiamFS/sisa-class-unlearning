@@ -196,3 +196,10 @@ cap 0.875 / 0.5 / 0.3 → retain 86.00 / 85.26 / 82.98% (±0.36 / ±0.36 / ±0.5
 S0 1.66 / 2.43 / 3.05×, worst-case speed-up 0.86 / 1.22 / 1.62×. Going 0.875 → 0.5 costs 0.74 points for −32% TTC;
 0.5 → 0.3 costs 2.28 points for a further −20%: diminishing returns below 0.5, so 0.5 is the knee of the curve.
 No cap reaches R-UTIL (S0 90.37%). Source: `summary_systems.csv` (S3cap{875,500,300}nat), `paper/tables/tradeoff.tex`.
+
+## Group slice order seeds 1–2 — C2 knobs complete at 3 seeds (26 Nov, Shift 2; supersedes F17 numbers)
+F34. **Slice order by deletion likelihood cuts expected TTC by 31% at identical accuracy (3 seeds).** Under the assumed
+Zipf request distribution, E[TTC] 300 s (natural order) → 208 s (likely classes last), seed-matched over 3 complete
+seeds; retain accuracy 86.00% for both (±0.36); uniform-average TTC unchanged (326 vs 327 s). The gain is entirely
+from matching the order to the request distribution; with uniform requests ordering is neutral. Seed 0 alone gave 24%.
+Source: `summary_deletions.csv` (S3cap875by vs S3cap875nat), macros `OrderMatched*`.
