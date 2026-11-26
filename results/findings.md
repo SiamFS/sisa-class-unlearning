@@ -254,3 +254,14 @@ task is easier when shards are semantically coherent; the TTC ceiling is set by 
 Cap 0.5 (F32) bounds the worst case at −0.74 points; balanced placement bounds it at −5.7 points, so the cap is the
 better lever. Seed 0 only. Source: `raw/cifar10__S3cap875natK2bal__*__s0.json`, `summary_deletions.csv`. Supports the
 semantic placement decision.
+
+F40. **More shards help only the classes whose shard shrinks; the largest shard sets the worst case.** K=3 semantic
+({airplane, ship}, {automobile, truck}, 6 animals), cap 0.875, seed 0: original 84.5% test acc (K=2 85.5%), routing
+92.7% (94.1%); after a deletion retain 85.06% vs 86.03%, mean TTC 304 vs 337 s (1.77× vs 1.60× S0). Vehicle deletions
+drop to 32–58 s (≤ 1 slice), but the animal shard is unchanged in composition, so bird / cat still rebuild 5 / 4 slices:
+worst case 841 s (0.65× S0), 3 classes slower than S0, as for K=2. The same 5-slice rebuild took 841 s instead of 689 s
+because the shard's derived training seed differs, and early stopping ran 53–59 instead of 36–40 epochs per slice
+(+43% samples on the last slice); the gate retrain is also longer (48 vs 31 s, 3 outputs). So per-request TTC carries
+±20% variance from early stopping alone, independent of hardware. Seed 0 only. Source:
+`raw/cifar10__S3cap875natK3sem__*__s0.json`. Neutral: K is not a worst-case lever under semantic grouping unless the
+largest group is split; the replay cap is.
