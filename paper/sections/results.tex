@@ -47,7 +47,7 @@ membership-inference AUC on the deleted class to chance (S0 \SzeroMIA, S3 \Sthre
 Table~\ref{tab:tradeoff} shows the two knobs that decide whether a deletion beats retraining. Replay samples are
 reprocessed in every later slice, so the cap sets the cost of a request: lowering it from 0.875 to 0.5 cuts the mean
 TTC from \SthreeCapHighTTC\,s to \SthreeCapMidTTC\,s (\SthreeCapMidSpeedup$\times$ vs.\ S0) for less than a point of
-retain accuracy; 0.3 reaches \SthreeCapLowSpeedup$\times$ at \SthreeCapLowRetain\%. The cost of a request also
+retain accuracy; 0.3 reaches \SthreeCapLowSpeedup$\times$ at \SthreeCapLowRetain\%, so returns diminish below 0.5. The cost of a request also
 depends on where its class sits: a class in the last slice costs only the gate retraining (up to
 \SthreeBestSpeedup$\times$ faster than S0), a class in the first slice retrains the whole shard. At the default cap this
 makes \SthreeSlowerClasses{} of the ten requests \emph{slower} than retraining the monolith (worst: \SthreeWorstClass,
