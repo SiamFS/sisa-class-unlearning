@@ -167,7 +167,7 @@ calibrated variant 14.17%. TTC ≈ 0. Confirms F19 is not a seed artefact. Sourc
 
 ## Group S1 seeds 1–2 + Poisson workload (26 Nov, Shift 2)
 F30. **3 seeds confirm F18: random SISA preserves accuracy and saves nothing.** S1 retain 89.35% (±0.34; per seed
-89.48 / 89.30 / –), TTC 565 s (±25) = 0.96× S0 (541 s); agreement with S0 90.2%, MIA AUC 0.496. n = 30. Main-table
+89.48 / 89.30 / 89.28), TTC 565 s (±25) = 0.96× S0 (541 s); agreement with S0 90.2%, MIA AUC 0.496. n = 30. Main-table
 ordering at 3 seeds: S0 90.37% / 541 s; S1 89.35% / 565 s; S3 86.00% / 326 s; S4 85.91% / 284 s (not exact); S5 14.0% / 0 s.
 Source: `summary_systems.csv`.
 
