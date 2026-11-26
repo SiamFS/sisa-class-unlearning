@@ -36,8 +36,7 @@ faster at \SthreeRetain--\SthreeCapLowRetain\% retain accuracy vs.\ \SzeroRetain
 cap and the slice order are the knobs that set where on that curve the system sits.
 \item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
 lineage audit, bitwise comparison with a from-scratch build, forget/retain accuracy and membership inference. The
-unlearned system is bitwise identical to a scratch build on CPU for all ten classes and, at full scale on the GPU, for
-every class tested. We also show why behavioural tests alone are insufficient: a router that saw the deleted class
+unlearned system is bitwise identical to a scratch build for all ten classes, on CPU and at full scale on the GPU. We also show why behavioural tests alone are insufficient: a router that saw the deleted class
 and one that never did route its images almost identically.
 \item \textbf{C4 Honest evaluation.} We report where our design loses: it does not reach the monolithic model's
 accuracy, random-placement SISA is more accurate, and at the default replay cap it misses our own pre-registered

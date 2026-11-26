@@ -8,7 +8,7 @@ a rebuild through the store. We define requirements for erasure, utility, time-t
 and a verification procedure that combines a lineage audit, comparison with a from-scratch build, forget/retain
 accuracy and membership inference. On CIFAR-10 with one ResNet-20 backbone, all ten classes and one Apple M5 Pro, we
 compare monolithic retraining, SISA with random placement, our design with and without a router, and an ARCANE-style
-per-class design. In every case tested, the unlearned system is bitwise identical to a from-scratch build. Our design is the only one that
+per-class design. For all ten classes, the unlearned system is bitwise identical to a from-scratch build. Our design is the only one that
 answers class requests faster than retraining, on average, at useful accuracy (\SthreeSpeedup--\SthreeCapLowSpeedup$\times$,
 \SthreeRetain--\SthreeCapLowRetain\% vs.\ \SzeroRetain\% retain accuracy), with the replay cap and slice order as the
 controlling knobs; it does not match the monolithic model's accuracy, at the default replay cap requests for early-slice classes take

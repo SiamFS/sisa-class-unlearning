@@ -23,7 +23,7 @@ deleted class). The exactness test passes on deterministic CPU kernels for all \
 parameter, buffer and prediction of the unlearned system equals that of a scratch build, and the negative controls
 behave as required (S4's gate differs from the scratch gate; the shard that never held the class is bit-identical
 to the original). At full scale on the MPS accelerator, the planned statistical test turned out to be unnecessary:
-for the \MpsTestedClasses{} classes tested, the unlearned system and independent scratch builds agree on every test
+for all \MpsTestedClasses{} classes, the unlearned system and independent scratch builds agree on every test
 prediction and on every weight (largest difference \MpsMaxWeightDiff), and two scratch builds agree with each other
 exactly. This determinism was observed with our software versions; PyTorch does not guarantee it in general, which is
 why the procedure keeps the scratch-vs-scratch comparison as its criterion.

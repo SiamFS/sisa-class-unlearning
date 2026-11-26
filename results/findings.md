@@ -221,3 +221,12 @@ accuracy (85.94%), and the dependency audit shows class 4 in no deployed compone
 airplane/dog): 10/10 components, ~2.54 M values each, 0 differing (`results/mps_weight_check.md`, by
 `src/mps_weight_check.py`). Remaining 4 classes queued (resume Shift 3). Source:
 `summary_noise_floor.csv`, `raw/cifar10__S3scratch*__s0.json`, macro `MpsExactClasses`.
+
+## Group full-scale exactness complete (27 Nov, Shift 3; supersedes the counts in F21/F36)
+F37. **Bitwise exactness on MPS holds for all 10 classes (seed 0).** Frog, horse, ship and truck added 27 Nov 00:56–01:43:
+0 disagreeing test predictions for each. Weight level (`src/mps_weight_check.py`, 27 Nov 01:45): 12 scratch builds
+(10 classes + second reps of airplane and dog) × 10 deployed components, 2.54 M values each, 0 differing, max |Δw| = 0.
+This holds both for deletions that rebuild most of a shard (bird, cat) and for those that rebuild only the gate (horse,
+truck). Still observed determinism of this stack (torch 2.15, M5 Pro), not a PyTorch guarantee; scratch-vs-scratch
+disagreement 0 for both repeated classes. Source: `summary_noise_floor.csv`, `mps_weight_check.md`, macros
+`MpsExactClasses` = `MpsTestedClasses` = 10. Strongly supports C3 / R-ERASE.

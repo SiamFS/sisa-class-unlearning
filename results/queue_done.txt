@@ -55,3 +55,7 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 2 --rep 0
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 3 --rep 0
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 4 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 6 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 7 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 8 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 9 --rep 0
