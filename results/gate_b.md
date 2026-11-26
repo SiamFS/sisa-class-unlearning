@@ -14,6 +14,7 @@ runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summ
 | S3 cap 0.3 | 82.98% | 178 s | 3.05× | 1.62× | 2.65 ms | F33 |
 | S2 (no learned router) | 68.4% | ~284 s | ~1.9× | — | 4.0 ms | F7 |
 | S5 ARCANE-style (ours) | 14.0% | ≈0 s | — | — | 16.1 ms | F29, F11 |
+| *S6 fine-tune (APPROXIMATE, not on the exact frontier)* | *90.44%* | *46 s* | *11.8×* | — | *1.8 ms* | F38 |
 
 Order by deletion likelihood: E[TTC] −31% at unchanged accuracy (F34). Sequences of 5 requests: S3 983 s vs 2,707 s
 modelled for S0 (2.76×, F35). Exactness: bitwise on CPU for 10/10 classes and on MPS for every class tested (F21, F36).
@@ -42,6 +43,7 @@ contribution (C4), not caveats to hide.
 Title (pending final verdict): option 1 in `reviews/title_options.md` (default B1 title).
 
 ## What could change the verdict before 3 Dec
-- S6 (fine-tune, approximate) reaching S0-level accuracy at lower TTC would not change the exact-system frontier but
-  must be shown in the Pareto figure as a non-exact point (like S4).
+- S6 landed (F38): it dominates every exact design (90.44% / 46 s) but fails the lineage audit 30/30 and has a
+  measurable residual MIA signal (+0.034 AUC vs S0, 27/30 paired). The verdict stands ONLY with "exact" in the regime;
+  the paper must say plainly that without an exactness requirement fine-tuning is the better choice.
 - Design-space runs (K=3/5, balanced placement, no replay) may move the S3 frontier; update the table above.

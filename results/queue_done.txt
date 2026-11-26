@@ -59,3 +59,6 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 7 --rep 0
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 8 --rep 0
 .venv/bin/python -m src.scratch_ref --seed 0 --cls 9 --rep 0
+.venv/bin/python -m src.s6_finetune --seed 0
+.venv/bin/python -m src.s6_finetune --seed 1
+.venv/bin/python -m src.s6_finetune --seed 2

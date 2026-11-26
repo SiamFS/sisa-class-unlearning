@@ -230,3 +230,16 @@ This holds both for deletions that rebuild most of a shard (bird, cat) and for t
 truck). Still observed determinism of this stack (torch 2.15, M5 Pro), not a PyTorch guarantee; scratch-vs-scratch
 disagreement 0 for both repeated classes. Source: `summary_noise_floor.csv`, `mps_weight_check.md`, macros
 `MpsExactClasses` = `MpsTestedClasses` = 10. Strongly supports C3 / R-ERASE.
+
+## Group S6 approximate baseline, 3 seeds (27 Nov, Shift 3)
+F38. **Approximate unlearning by fine-tuning (S6) beats every exact design on accuracy and TTC, and is not exact.**
+S6 = S0's model, deleted head row removed, 5 epochs AdamW 1e-4 on retain data: retain 90.44% (±0.34, n = 30; S0
+90.37%), TTC 46 s (±0.2) = 11.8× faster than S0 and 7.1× faster than S3 at cap 0.875; agreement with S0 90.2%;
+202,500 samples processed vs 2.34 M for S0. Forget accuracy 0 is trivial (the row is gone). The lineage audit fails
+30/30 (the trunk was trained on c), and residual membership signal is measurable: MIA AUC 0.536 vs S0 0.501; paired by
+(seed, class) S6 − S0 = +0.034 (sd 0.026), positive in 27/30; 19/30 S6 AUCs exceed the largest S0 AUC (0.525).
+Per pre-registered R-FORGET (mean AUC within ±0.05 of S0) S6 passes; the threshold was set before S6 ran and is not
+changed. Implication: if exactness is not a hard requirement, fine-tuning dominates the exact frontier; the exact
+designs (S0, S3) are what one pays for a guarantee that an audit can check. Source: `summary_systems.csv` (S6),
+`summary_deletions.csv`, `raw/cifar10__S6__finetune_e5_lr0.0001__*`. Contradicts any claim that S3 is the best design
+overall; supports the framing "exactness is a requirement with a price" (Gate B regime must say "exact").

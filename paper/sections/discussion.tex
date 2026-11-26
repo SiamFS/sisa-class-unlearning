@@ -2,7 +2,9 @@
 % PROVISIONAL DRAFT (25 Nov). Re-check against findings.md / gate_b.md.
 
 \emph{Design guidance.} The placement policy decides what a class request costs, and no point of the spectrum wins
-on every requirement (Table~\ref{tab:trace}). If accuracy is the binding constraint and requests are rare, retrain a
+on every requirement (Table~\ref{tab:trace}). The first decision is whether erasure must be exact: if an
+approximate guarantee suffices, fine-tuning (S6) is faster and more accurate than any exact design we measured; the
+architectures below are what an auditable guarantee costs. If accuracy is the binding constraint and requests are rare, retrain a
 monolithic model: random-placement SISA gives no saving on class requests and costs twice the inference.
 If requests are per-class and each must be answered promptly, class-aware placement is the only design we measured
 that answers them faster than retraining at useful accuracy on average; its worst case (an early-slice class) can be

@@ -40,6 +40,12 @@ exactness, not accuracy. Our ARCANE-style reimplementation (S5) honours requests
 \SfiveRetain\% retain accuracy: with one class per component and a one-class objective the components'
 representations collapse (Section~\ref{sec:disc}). All exact systems drive forget accuracy to zero and their
 membership-inference AUC on the deleted class to chance (S0 \SzeroMIA, S3 \SthreeMIA).
+The approximate baseline S6 shows what exactness costs: fine-tuning S0 on the retain data keeps \SsixRetain\% in
+\SsixTTC\,s (\SsixSpeedup$\times$ faster than S0), better than every exact design on both axes. It fails the lineage
+audit, since its trunk was trained on the deleted class, and that dependency is measurable: its MIA AUC
+(\SsixMIA) is above S0's for the same seed and class in \SsixMiaAboveSzero{} of \SsixMiaPairs{} deletions
+(+\SsixMiaPairedDiff{} on average), although it stays within our
+pre-registered tolerance.
 
 \input{tables/main}
 
