@@ -203,3 +203,11 @@ Zipf request distribution, E[TTC] 300 s (natural order) → 208 s (likely classe
 seeds; retain accuracy 86.00% for both (±0.36); uniform-average TTC unchanged (326 vs 327 s). The gain is entirely
 from matching the order to the request distribution; with uniform requests ordering is neutral. Seed 0 alone gave 24%.
 Source: `summary_deletions.csv` (S3cap875by vs S3cap875nat), macros `OrderMatched*`.
+
+## Group sequential S3 seeds 1–2 (26 Nov, Shift 2; supersedes F22 numbers)
+F35. **Request sequences at 3 seeds: five requests cost S3 983 s on average (528–1,263 s, 9 runs = 3 orders × 3
+seeds) vs 2,707 s for five S0 retrains (modelled from measured single deletions) = 2.76×.** The order dominates:
+per-order totals are consistent across seeds (order 0: 528 / 671 / 579 s; order 1: 1,189 / 1,078 / 1,120;
+order 2: 1,176 / 1,239 / 1,263). Requests whose class sits in an already-rebuilt or last slice cost only the gate
+retrain (20–46 s). Final retain accuracy over the 5 remaining classes 90.3–92.5%. Source:
+`raw/cifar10__seqS3__*__s{0,1,2}.json`, macros `Seq*`.
