@@ -31,7 +31,7 @@ the store. Reuse of unaffected components falls out automatically, and exactness
 \item \textbf{C2 Trade-off analysis.} One backbone, one cost accounting and one device for the whole placement
 spectrum: monolithic retraining, SISA with random placement, our class-aware placement with and without a router,
 and per-class placement in the style of ARCANE~\cite{yan2022arcane}. On CIFAR-10, class-aware placement is the only
-design that answers requests faster than retraining while keeping useful accuracy (\SthreeSpeedup--\SthreeCapLowSpeedup$\times$
+design that answers requests faster than retraining on average while keeping useful accuracy (\SthreeSpeedup--\SthreeCapLowSpeedup$\times$
 faster at \SthreeRetain--\SthreeCapLowRetain\% retain accuracy vs.\ \SzeroRetain\% for the monolithic model); the replay
 cap and the slice order are the knobs that set where on that curve the system sits.
 \item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
@@ -41,5 +41,6 @@ every class tested. We also show why behavioural tests alone are insufficient: a
 and one that never did route its images almost identically.
 \item \textbf{C4 Honest evaluation.} We report where our design loses: it does not reach the monolithic model's
 accuracy, random-placement SISA is more accurate, and at the default replay cap it misses our own pre-registered
-time-to-compliance target. We also re-run the original system and correct its claims.
+time-to-compliance target; requests for classes early in a slice chain (\SthreeSlowerClasses{} of ten) take longer than a
+retrain, and batching requests removes its advantage. We also re-run the original system and correct its claims.
 \end{itemize}
