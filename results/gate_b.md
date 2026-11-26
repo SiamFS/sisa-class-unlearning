@@ -17,7 +17,7 @@ runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summ
 | *S6 fine-tune (APPROXIMATE, not on the exact frontier)* | *90.44%* | *46 s* | *11.8×* | — | *1.8 ms* | F38 |
 
 Order by deletion likelihood: E[TTC] −31% at unchanged accuracy (F34). Sequences of 5 requests: S3 983 s vs 2,707 s
-modelled for S0 (2.76×, F35). Exactness: bitwise on CPU for 10/10 classes and on MPS for every class tested (F21, F36).
+modelled for S0 (2.76×, F35). Exactness: bitwise on CPU and on MPS at full scale for 10/10 classes (F21, F37).
 
 ## Pareto analysis (retain accuracy vs mean TTC)
 Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, and S5 (only because its TTC is 0).
