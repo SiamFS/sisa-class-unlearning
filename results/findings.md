@@ -243,3 +243,14 @@ changed. Implication: if exactness is not a hard requirement, fine-tuning domina
 designs (S0, S3) are what one pays for a guarantee that an audit can check. Source: `summary_systems.csv` (S6),
 `summary_deletions.csv`, `raw/cifar10__S6__finetune_e5_lr0.0001__*`. Contradicts any claim that S3 is the best design
 overall; supports the framing "exactness is a requirement with a price" (Gate B regime must say "exact").
+
+## Group design space: placement (seed 0; 27 Nov, Shift 3)
+F39. **Semantic grouping of classes into shards is worth ~6 points of accuracy; balanced placement buys a bounded
+worst case.** Balanced placement (classes {0,2,4,6,8} / {1,3,5,7,9}, 5 + 5, mixing vehicles and animals) vs semantic
+(4 vehicles / 6 animals), cap 0.875, seed 0, n = 10 each: original system 79.5% vs 85.5% test accuracy, gate routing
+accuracy 85.8% vs 94.1%; after a deletion retain 80.30% vs 86.03%, mean TTC 290 vs 337 s (S0 538 s: 1.86× vs 1.60×),
+worst class 487 vs 689 s, worst-case speed-up 1.09× vs 0.71×, classes slower than S0 0 vs 3. Mechanism: the router's
+task is easier when shards are semantically coherent; the TTC ceiling is set by the largest shard (5 vs 6 classes).
+Cap 0.5 (F32) bounds the worst case at −0.74 points; balanced placement bounds it at −5.7 points, so the cap is the
+better lever. Seed 0 only. Source: `raw/cifar10__S3cap875natK2bal__*__s0.json`, `summary_deletions.csv`. Supports the
+semantic placement decision.
