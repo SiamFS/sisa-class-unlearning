@@ -164,3 +164,21 @@ the 42 s is the price of exactness. Source: `summary_systems.csv` (S4cap875), `s
 
 F29. **S5 (ARCANE-style) collapse is seed-stable:** retain 14.03% (±0.25), n = 30, 3 seeds (seed 0 alone: 14.1%);
 calibrated variant 14.17%. TTC ≈ 0. Confirms F19 is not a seed artefact. Source: `summary_systems.csv` (S5, S5-cal).
+
+## Group S1 seeds 1–2 + Poisson workload (26 Nov, Shift 2)
+F30. **3 seeds confirm F18: random SISA preserves accuracy and saves nothing.** S1 retain 89.35% (±0.34; per seed
+89.48 / 89.30 / –), TTC 565 s (±25) = 0.96× S0 (541 s); agreement with S0 90.2%, MIA AUC 0.496. n = 30. Main-table
+ordering at 3 seeds: S0 90.37% / 541 s; S1 89.35% / 565 s; S3 86.00% / 326 s; S4 85.91% / 284 s (not exact); S5 14.0% / 0 s.
+Source: `summary_systems.csv`.
+
+F31. **Under request streams S3's advantage is latency at high load with immediate processing; batching erases it.**
+Simulated Poisson arrivals, 3 seeds, measured per-seed costs (`raw/cifar10__workload__poisson__del-stream__s{0,1,2}.json`).
+Immediate processing, mean / p95 compliance latency (s): 1 req/h S0 601 / 949, S1 632 / 1007, S3 491 / 1097;
+4 req/h S0 974 / 2223, S3 675 / 1536; 8 req/h S0 21,080 / 37,633 and S1 25,583 / 45,945 (saturated, utilisation 1.0)
+vs S3 3,309 / 8,775 (utilisation 0.90). At low load S3 has the lower mean but the HIGHER p95 (worst-case classes, F27).
+With 30-min batching windows S0's cost is one retrain per batch regardless of its size, while S3's grows with the
+earliest deleted slice: 8 req/h S0 1,441 / 2,247 vs S3 1,867 / 2,791 (S3 worse). Caveat: the S3 batch cost model
+overestimates measured single-deletion TTC by 29% on average (model 421 s vs measured 326 s, 30 classes×seeds;
+per-class ratio 0.73–1.83), so the S3 figures are pessimistic; the batching result must be reported as model-based.
+Implication: the architecture's value is for systems that must answer each request promptly (a per-request
+deadline); a system that may batch requests over hours gains little from class-aware slicing.
