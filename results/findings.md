@@ -211,3 +211,10 @@ per-order totals are consistent across seeds (order 0: 528 / 671 / 579 s; order 
 order 2: 1,176 / 1,239 / 1,263). Requests whose class sits in an already-rebuilt or last slice cost only the gate
 retrain (20–46 s). Final retain accuracy over the 5 remaining classes 90.3–92.5%. Source:
 `raw/cifar10__seqS3__*__s{0,1,2}.json`, macros `Seq*`.
+
+## Group full-scale exactness, more classes (26 Nov, Shift 2; extends F21)
+F36. **Bitwise exactness on MPS now holds for 5/5 classes tested** (airplane, automobile, bird, cat, dog; seed 0):
+unlearned S3 vs a from-scratch build that never saw the class → 0 disagreeing test predictions and max |Δw| = 0 over
+all deployed components. Bird and cat are the most expensive deletions (5 and 4 slices rebuilt, F27), so exactness
+holds also when most of a shard is rebuilt. Remaining 5 classes queued (resume Shift 3). Source:
+`summary_noise_floor.csv`, `raw/cifar10__S3scratch*__s0.json`, macro `MpsExactClasses`.
