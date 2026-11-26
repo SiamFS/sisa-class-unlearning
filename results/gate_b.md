@@ -1,0 +1,47 @@
+# Gate B (PROMPT.md §7) — PROVISIONAL draft, 27 Nov 2026 (Shift 3)
+
+Status: provisional. Rewritten as final at Milestone 2 (by 3 Dec) once S6 (approximate baseline) and the design-space
+runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summary_systems.csv`, `findings.md`
+(n = 30 = 10 classes × 3 seeds unless noted).
+
+## Evidence (exact systems only; S4 is excluded because it fails R-ERASE)
+| System | retain acc | mean TTC | speed-up vs S0 | worst-case speed-up | batch-1 latency | source |
+|---|---|---|---|---|---|---|
+| S0 monolithic retrain | 90.37% | 541 s | 1.00× | 1.00× | 1.80 ms | F26, F11 |
+| S1 SISA random (K=2) | 89.35% | 565 s | 0.96× | — | 4.0 ms | F30, F11 |
+| S3 cap 0.875 | 86.00% | 326 s | 1.66× | 0.86× (3/10 classes slower) | 2.65 ms | F26, F27 |
+| S3 cap 0.5 | 85.26% | 223 s | 2.43× | 1.22× | 2.65 ms | F32, F33 |
+| S3 cap 0.3 | 82.98% | 178 s | 3.05× | 1.62× | 2.65 ms | F33 |
+| S2 (no learned router) | 68.4% | ~284 s | ~1.9× | — | 4.0 ms | F7 |
+| S5 ARCANE-style (ours) | 14.0% | ≈0 s | — | — | 16.1 ms | F29, F11 |
+
+Order by deletion likelihood: E[TTC] −31% at unchanged accuracy (F34). Sequences of 5 requests: S3 983 s vs 2,707 s
+modelled for S0 (2.76×, F35). Exactness: bitwise on CPU for 10/10 classes and on MPS for every class tested (F21, F36).
+
+## Pareto analysis (retain accuracy vs mean TTC)
+Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, and S5 (only because its TTC is 0).
+- S1 is dominated by S0 (lower accuracy and higher TTC, 2.2× the inference latency).
+- S2 is dominated by S3 at cap 0.3 (more accurate and faster).
+- S3 occupies the whole middle of the frontier: it is the only design with TTC well below S0 and accuracy above 80%.
+  Against S5 it is ~72 points more accurate; against S1 it is 1.7–2.5× faster for 3.4–6.4 points less accuracy.
+
+Regimes where S3 does NOT win (must be stated in the paper):
+- Accuracy-bound deployments: S0 is 4.4 points better; no cap meets R-UTIL (≥ −3 points).
+- Batched request processing (30-min windows): S0's one retrain per batch beats S3 (F31; model-based, S3 model +29%
+  pessimistic).
+- Worst-case TTC at the default cap 0.875 (3/10 classes slower than a retrain); fixed by cap ≤ 0.5.
+
+## Verdict: B1 (provisional)
+Our design is Pareto-competitive in a stated regime: **exact class-level deletion with prompt per-request compliance
+and a 4–7-point accuracy budget**, where it is 1.7–3.1× faster than retraining (2.4× with a bounded worst case at cap
+0.5) with near-single-model inference cost, and it is the only exact design on that part of the frontier. Frame
+(PROMPT.md §7, B1): "placement is the key design decision; here is the trade-off space and where each design wins".
+The negative results (R-UTIL fails at every cap; batching favours S0; worst case at cap 0.875) are part of the
+contribution (C4), not caveats to hide.
+
+Title (pending final verdict): option 1 in `reviews/title_options.md` (default B1 title).
+
+## What could change the verdict before 3 Dec
+- S6 (fine-tune, approximate) reaching S0-level accuracy at lower TTC would not change the exact-system frontier but
+  must be shown in the Pareto figure as a non-exact point (like S4).
+- Design-space runs (K=3/5, balanced placement, no replay) may move the S3 frontier; update the table above.

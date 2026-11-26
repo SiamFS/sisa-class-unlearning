@@ -32,9 +32,10 @@ was trained on; the audit passes if none contains $c$.
 a system built from an empty store on $D\setminus D_c$: every parameter and buffer of every component and every
 test prediction must be identical. Negative controls check that the test can fail: S4's gate must differ from the
 scratch gate; the shard that never held $c$ must be bit-identical to the original; the retrained shard must differ
-from the original. On the MPS accelerator, which is not bit-reproducible, we build two independent scratch systems
-and require the test-set disagreement between the unlearned and a scratch system to be no larger than that between
-the two scratch systems.
+from the original. On the MPS accelerator, whose kernels PyTorch does not guarantee to be bit-reproducible, we
+repeat the comparison at full scale for every class: the unlearned system against a scratch build, at the level of
+weights and test predictions. For two classes we build a second scratch system; the criterion that does not rely on
+determinism is that the unlearned-vs-scratch disagreement is no larger than the scratch-vs-scratch disagreement.
 \emph{Forgetting (R-FORGET).} Forget accuracy on the test images of $c$, and a membership-inference attack: a
 logistic-regression attack model on the deployed system's confidence~\cite{yeom2018privacy,shokri2017membership},
 members are 1\,000 training images of $c$ and non-members its 1\,000 test images, five-fold cross-validated AUC;
@@ -50,6 +51,7 @@ registry. \emph{Inference} cost is batch-1 latency and batch-1000 throughput of 
 is the initial build time, sequential and ideal-parallel (shards are independent; we ran on one device and report the
 parallel makespan as analysis, not as a measured cluster result).
 \emph{Workload.} Five requests in a row, in three random orders, are replayed through S3 and S5, each run starting from a store
-that holds only the original system's components; for S0 and S1 every request is a full retrain on the remaining data. A Poisson workload (0.5--8 requests/h) is simulated on a single
+that holds only the original system's components; for S0 every request is a full retrain, so its sequence cost is
+modelled from its measured single retrains (not run). A Poisson workload (0.5--8 requests/h) is simulated on a single
 deletion server with measured per-request costs, processing each request on arrival or in fixed batching windows;
 for S3 the cost of a batch is modelled from the measured slice and gate times of the original build.
