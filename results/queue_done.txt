@@ -49,3 +49,4 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.run_sequential --system S5 --seed 1 --order 1
 .venv/bin/python -m src.run_sequential --system S5 --seed 1 --order 2
 .venv/bin/python -m src.run_sequential --system S5 --seed 2 --order 0
+.venv/bin/python -m src.run_sequential --system S5 --seed 2 --order 1
