@@ -265,3 +265,13 @@ because the shard's derived training seed differs, and early stopping ran 53–5
 ±20% variance from early stopping alone, independent of hardware. Seed 0 only. Source:
 `raw/cifar10__S3cap875natK3sem__*__s0.json`. Neutral: K is not a worst-case lever under semantic grouping unless the
 largest group is split; the replay cap is.
+
+F41. **K=5 (semantic pairs) moves S3 toward the per-class end: 8.7× faster than S0 with a 6.4× worst case, for −8.8
+points.** Shards {airplane, ship}, {automobile, truck}, {bird, frog}, {cat, dog}, {deer, horse}, cap 0.875, seed 0:
+original 76.4% test acc, routing 81.3% (max-softmax routing 38.7%); after a deletion retain 77.28%, mean TTC 62 s
+(55–76 s; ≤ 1 slice + gate), no class slower than S0, build ~20 min total. Shard granularity therefore spans the whole
+spectrum between S0 and S5 (14.0% / ≈0 s): K=2 86.0% / 337 s, K=3 85.1% / 304 s, K=5 77.3% / 62 s. The accuracy loss
+comes from routing (the gate must pick 1 of 5 shards; routing 94 → 81%), not from the specialists. K=5 is a new
+non-dominated exact point between S3 cap 0.3 (83.0% / 178 s) and S5. Seed 0 only; seeds 1–2 queued (Shift 3).
+Source: `raw/cifar10__S3cap875natK5sem__*__s0.json`. Supports C2 (placement granularity is a second design knob next
+to the replay cap) and the B1 framing.
