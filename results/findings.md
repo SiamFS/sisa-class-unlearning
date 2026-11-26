@@ -189,3 +189,10 @@ No class is slower than a retrain at cap 0.5 (worst: cat 440 s = 1.22× faster t
 (worst bird 637 s, 0.86×; F27). Cap 0.3 (seed 0 only so far): worst cat 388 s, 1.23×. Cost of the bound: −0.74 points
 retain vs cap 0.875. R-TTC (≥ 2×) passes at cap 0.5; R-UTIL (≥ −3 points vs S0) still fails (−5.1). Source:
 `summary_systems.csv`, `summary_deletions.csv` (S3cap500nat), macros `SthreeCapMid*`.
+
+## Group replay cap 0.3 seeds 1–2 — cap sweep complete at 3 seeds (26 Nov, Shift 2; supersedes F16 numbers)
+F33. **Replay-cap trade-off curve, 3 seeds × 10 classes each (n = 30 per point):**
+cap 0.875 / 0.5 / 0.3 → retain 86.00 / 85.26 / 82.98% (±0.36 / ±0.36 / ±0.54), mean TTC 326 / 223 / 178 s, speed-up vs
+S0 1.66 / 2.43 / 3.05×, worst-case speed-up 0.86 / 1.22 / 1.62×. Going 0.875 → 0.5 costs 0.74 points for −32% TTC;
+0.5 → 0.3 costs 2.28 points for a further −20%: diminishing returns below 0.5, so 0.5 is the knee of the curve.
+No cap reaches R-UTIL (S0 90.37%). Source: `summary_systems.csv` (S3cap{875,500,300}nat), `paper/tables/tradeoff.tex`.
