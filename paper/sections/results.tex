@@ -64,6 +64,19 @@ does. When the request distribution is known, placing the most likely classes la
 replay-cap sweep. S2 and S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
 
+\subsection{Request streams}\label{sec:res-streams}
+Measured sequences of five requests (\SeqRuns{} orders, store holding only the original components) cost S3
+\SeqSthreeCum\,s in total (\SeqSthreeCumMin--\SeqSthreeCumMax\,s), against \SeqSzeroCum\,s for five full retrains of
+S0 (\SeqSpeedup$\times$): rebuilt slices are reused by later requests. In the simulated Poisson workload
+(\WlSeeds{} seeds, measured per-request costs) with each request processed on arrival, S3 has the lowest mean
+compliance latency at 1 request/h (\WlThreeLowImmMean\,s vs.\ \WlZeroLowImmMean\,s for S0) but a higher 95th
+percentile (\WlThreeLowImmPtile\,s vs.\ \WlZeroLowImmPtile\,s), because of the slow early-slice classes. At
+8 requests/h S0 and S1 saturate (utilisation \WlZeroHighImmUtil; mean latency \WlZeroHighImmMean\,s) while S3 stays
+below saturation (\WlThreeHighImmUtil; \WlThreeHighImmMean\,s). Batching requests in 30-minute windows reverses the
+picture: one retrain of S0 serves any number of requests, while S3's cost grows with the earliest affected slice
+(8 requests/h: S0 \WlZeroHighWinMean\,s, S3 \WlThreeHighWinMean\,s mean latency). The S3 batch cost is a model that
+overestimates measured single-request TTC by \WlModelBias\%, so these S3 figures are pessimistic.
+
 \subsection{Requirement traceability}
 \input{tables/traceability}
 Table~\ref{tab:trace} closes the loop with the pre-registered requirements. No system meets all of them.

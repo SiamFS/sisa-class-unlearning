@@ -50,4 +50,6 @@ registry. \emph{Inference} cost is batch-1 latency and batch-1000 throughput of 
 is the initial build time, sequential and ideal-parallel (shards are independent; we ran on one device and report the
 parallel makespan as analysis, not as a measured cluster result).
 \emph{Workload.} Five requests in a row, in three random orders, are replayed through S3 and S5, each run starting from a store
-that holds only the original system's components; for S0 and S1 every request is a full retrain on the remaining data.
+that holds only the original system's components; for S0 and S1 every request is a full retrain on the remaining data. A Poisson workload (0.5--8 requests/h) is simulated on a single
+deletion server with measured per-request costs, processing each request on arrival or in fixed batching windows;
+for S3 the cost of a batch is modelled from the measured slice and gate times of the original build.
