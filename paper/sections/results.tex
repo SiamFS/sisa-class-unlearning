@@ -31,7 +31,7 @@ Table~\ref{tab:main} compares the systems over all ten deleted classes. The mono
 \SzeroRetain\% retain accuracy and needs \SzeroTTC\,s per request. Random-placement SISA (S1) keeps
 \SoneRetain\% but saves nothing on a class request (\SoneTTC\,s): every shard holds the class and is retrained.
 Our system S3 is the only design that saves time while keeping useful accuracy: \SthreeRetain\% at \SthreeTTC\,s
-(\SthreeSpeedup$\times$ faster than S0) with the default replay cap. Its gate is worth about
+(\SthreeSpeedup$\times$ faster than S0; \SthreeFlopSpeedup$\times$ fewer training FLOPs) with the default replay cap. Its gate is worth about
 \GateGain~points: the same specialists with an untrained max-softmax router (S2) reach only
 \StwoRetain\%. Keeping the stale gate (S4) gives the same accuracy as S3 (\SfourRetain\%); retraining the gate buys
 exactness, not accuracy. Our ARCANE-style reimplementation (S5) honours requests instantly but reaches only

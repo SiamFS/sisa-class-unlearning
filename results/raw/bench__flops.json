@@ -1,0 +1,20 @@
+{
+  "exp_id": "bench__flops",
+  "git_commit": "2ca74a716cf8e33c2e7995d3176bf0b096397d81",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "written_at": "2026-11-28T00:38:09+0600",
+  "train_flops_per_sample": {
+    "specialist": 243994368.0,
+    "gate": 18531072.0,
+    "one_class": 244002816.0
+  },
+  "note": "forward+backward, batch 64, 32x32 input; validation excluded"
+}

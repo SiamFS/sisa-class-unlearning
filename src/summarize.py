@@ -61,8 +61,14 @@ def load():
     return out
 
 
+def flops_per_sample():
+    f = RAW / "bench__flops.json"
+    return json.loads(f.read_text())["train_flops_per_sample"] if f.exists() else None
+
+
 def deletion_rows(R):
     rows = []
+    fps = flops_per_sample()
     s0_pred = {}
     for eid, d in R.items():
         system, cfg, dele, seed = parse_id(eid)
@@ -93,6 +99,8 @@ def deletion_rows(R):
                 ttc = ttc - dep.get("gate_seconds", 0.0)
             samples = dep.get("specialist_samples", dep.get("samples", np.nan)) + \
                 (dep.get("gate_samples", 0) if not name.startswith("S2") else 0)
+            gate_samples = 0 if name.startswith("S2") else dep.get("gate_samples", 0)
+            pflop = np.nan if fps is None else ((samples - gate_samples) * fps["specialist"] + gate_samples * fps["gate"]) / 1e15
             pred = np.asarray(ev.get("pred", []))
             ref = s0_pred.get((seed, dele))
             agree = np.nan
@@ -102,7 +110,7 @@ def deletion_rows(R):
             rows.append({"system": name, "cfg": cfg, "seed": seed, "deleted": dele, "cls": c, "mode": mode,
                          "retain_acc": ev["retain_acc"], "forget_acc": ev.get(f"forget_acc_{c}", np.nan),
                          "test_acc_all": ev["test_acc_all"], "routing_acc_retain": ev.get("routing_acc_retain", np.nan),
-                         "ttc_s": ttc, "samples": samples, "slices_trained": dep.get("slices_trained", np.nan),
+                         "ttc_s": ttc, "samples": samples, "train_pflop": pflop, "slices_trained": dep.get("slices_trained", np.nan),
                          "slices_reused": dep.get("slices_reused", np.nan), "gate_s": dep.get("gate_seconds", np.nan),
                          "mia_auc": auc if mode in ("gate", "mean", "arcane") or system.startswith("S0") else np.nan,
                          "agree_s0": agree, "store_mb": d.get("store_mb", np.nan),
@@ -120,8 +128,10 @@ def deletion_rows(R):
             df.at[i, "ttc_s"] = r.ttc_s - r.gate_s
             df.at[i, "samples"] = r.samples - R[next(e for e in R if parse_id(e)[0] == "S3cap875nat" and
                                                      parse_id(e)[2:] == (k[1], k[0]))]["deletion"].get("gate_samples", 0)
+            fps = flops_per_sample()
+            df.at[i, "train_pflop"] = np.nan if fps is None else df.at[i, "samples"] * fps["specialist"] / 1e15
         else:
-            df.at[i, "ttc_s"] = df.at[i, "samples"] = np.nan
+            df.at[i, "ttc_s"] = df.at[i, "samples"] = df.at[i, "train_pflop"] = np.nan
     return df
 
 
@@ -134,7 +144,7 @@ def ci95(x):
 
 def group(df):
     g = []
-    metrics = ["audit_ok", "retain_acc", "forget_acc", "ttc_s", "samples", "mia_auc", "agree_s0", "slices_trained", "store_mb"]
+    metrics = ["audit_ok", "retain_acc", "forget_acc", "ttc_s", "samples", "train_pflop", "mia_auc", "agree_s0", "slices_trained", "store_mb"]
     for (system, cfg), sub in df.groupby(["system", "cfg"]):
         row = {"system": system, "cfg": cfg, "n": len(sub), "seeds": sub.seed.nunique(), "classes": sub.cls.nunique()}
         for m in metrics:

@@ -47,8 +47,9 @@ agreement with S0's predictions on those images.
 
 \subsection{System metrics}
 \emph{TTC} is the wall-clock time from the request to a servable compliant system, including gate retraining, on
-one Apple M5 Pro (PyTorch MPS backend; the timer synchronises the device). We also report the number of training
-samples processed, which does not depend on hardware. \emph{Storage} is the size of the component store and
+one Apple M5 Pro (PyTorch MPS backend; the timer synchronises the device). We also report training FLOPs per deletion
+(forward and backward, from the samples each component type processes; a gate sample costs \GateFlopShare{} of a
+specialist sample), which do not depend on hardware. \emph{Storage} is the size of the component store and
 registry. \emph{Inference} cost is batch-1 latency and batch-1000 throughput of each architecture. \emph{Training cost}
 is the initial build time, sequential and ideal-parallel (shards are independent; we ran on one device and report the
 parallel makespan as analysis, not as a measured cluster result).
