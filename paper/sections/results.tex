@@ -29,7 +29,7 @@ why the procedure keeps the scratch-vs-scratch comparison as its criterion.
 Table~\ref{tab:main} compares the systems over all ten deleted classes. The monolithic reference S0 keeps
 \SzeroRetain\% retain accuracy and needs \SzeroTTC\,s per request. Random-placement SISA (S1) keeps
 \SoneRetain\% but saves nothing on a class request (\SoneTTC\,s): every shard holds the class and is retrained.
-Our system S3 is the only design that saves time while keeping useful accuracy: \SthreeRetain\% at \SthreeTTC\,s
+Under this common recipe, our system S3 is the only exact design that saves time at more than 80\% accuracy: \SthreeRetain\% at \SthreeTTC\,s
 (\SthreeSpeedup$\times$ faster than S0; \SthreeFlopSpeedup$\times$ fewer training FLOPs) with the default replay cap. Its gate is worth about
 \GateGain~points: the same specialists with an untrained max-softmax router (S2) reach only
 \StwoRetain\%. Keeping the stale gate (S4) gives the same accuracy as S3 (\SfourRetain\%); retraining the gate buys
@@ -80,6 +80,20 @@ replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875); 
 epochs (best-validation checkpoint; \BudgetSeeds{} seed(s)). S2 and
 S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
+
+\subsection{Architecture or stopping rule?}\label{sec:res-stop}
+Every model above trains to early stopping with patience 10, as pre-registered, and that rule spends a long tail on
+the last point. Two experiments separate the saving of the architecture from that of the recipe (\BudgetSeeds{}
+seed(s) so far). First, the same S0 retrain evaluated after a fixed number of epochs (Fig.~\ref{fig:pareto}, solid
+line): stopped within S3's TTC it keeps \BudgetHighRetain\% (\BudgetHighTTC\,s; S3 \BudgetHighSthreeRetain\% in
+\BudgetHighSthreeTTC\,s), within cap 0.5's \BudgetMidRetain\% (S3 \BudgetMidSthreeRetain\%) and within cap 0.3's
+\BudgetLowRetain\% (S3 \BudgetLowSthreeRetain\%); at $K=5$ the two tie (\BudgetKfiveRetain\% in \BudgetKfiveTTC\,s vs.\
+\BudgetKfiveSthreeRetain\% in \BudgetKfiveSthreeTTC\,s). Second, the same shorter rule (patience 3) for every component
+of both systems: S3 stays \PthreeSpeedup$\times$ faster than S0 (\PtenSpeedup$\times$ at patience 10) and loses
+\PthreeGap{} instead of \PtenGap{} points, yet in its \SthreePthreeTTC\,s the stopped monolith reaches
+\BudgetAtPthree\% against S3's \SthreePthreeRetain\%. Class-aware placement therefore makes class requests cheaper at
+about the exchange rate of early stopping: no S3 point we measured lies above the monolith's own accuracy--time curve.
+A deployment that only needs faster exact compliance should shorten the retrain before it changes the architecture.
 
 \subsection{Request streams}\label{sec:res-streams}
 Measured sequences of five requests (three request orders $\times$ three seeds, \SeqRuns{} runs, store holding only

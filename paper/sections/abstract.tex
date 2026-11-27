@@ -1,18 +1,19 @@
 \begin{abstract}
-% PROVISIONAL DRAFT (25 Nov). Numbers are generated macros.
 A deep learning service that must honour right-to-erasure requests needs an architecture in which deleting a whole
-class is complete, fast and verifiable. We present such an architecture for image classification: class-aware
-placement of classes into shards and sequential slices, replay buffers against forgetting, a learned router, and a
-lineage-keyed component store in which every model is stored under the data it was trained on, so that a deletion is
-a rebuild through the store. We define requirements for erasure, utility, time-to-compliance, storage and latency,
-and a verification procedure that combines a lineage audit, comparison with a from-scratch build, forget/retain
-accuracy and membership inference. On CIFAR-10 with one ResNet-20 backbone, all ten classes and one Apple M5 Pro, we
-compare monolithic retraining, SISA with random placement, our design with and without a router, an ARCANE-style
-per-class design and approximate fine-tuning. For all ten classes, the unlearned system is bitwise identical to a from-scratch build. Among the exact designs, ours is the only one that
-answers class requests faster than retraining, on average, at useful accuracy (\SthreeSpeedup--\SthreeCapLowSpeedup$\times$,
-\SthreeRetain--\SthreeCapLowRetain\% vs.\ \SzeroRetain\% retain accuracy), with the replay cap and slice order as the
-controlling knobs; it does not match the monolithic model's accuracy, at the default replay cap requests for early-slice classes take
-longer than a retrain (a lower cap removes this), and when requests may be batched one retrain per batch is as good. Fine-tuning is faster and as accurate as
-retraining but leaves a measurable membership signal and cannot pass a lineage audit. A router that is not retrained breaks exactness, yet neither accuracy nor routing
-behaviour reveals it, so components must be audited by lineage.
+class is complete, fast and verifiable. We study the placement of classes into shards and slices as the central
+design decision for such a service. Our reference architecture stores every model in a lineage-keyed component store
+under the data it was trained on, so a deletion is a rebuild through the store and exactness becomes testable. We
+define requirements for erasure, utility, time-to-compliance, storage and latency, and a verification procedure
+(lineage audit, comparison with a from-scratch build, forget/retain accuracy, membership inference). On CIFAR-10 with
+one ResNet-20 backbone, all ten classes, three seeds and one Apple M5 Pro, we compare monolithic retraining, SISA with
+random placement, class-aware sequential slicing with replay and a router (ours), an ARCANE-style per-class design and
+approximate fine-tuning. For all ten classes the unlearned system is bitwise identical to a from-scratch build. Under
+a common training recipe, class-aware placement answers requests faster than retraining (\SthreeSpeedup$\times$ at
+\SthreeRetain\% to \DsKfiveSpeedup$\times$ at \DsKfiveRetain\% retain accuracy, vs.\ \SzeroRetain\%), but a monolithic retrain stopped
+at the same time budget is at least as accurate at every operating point we measured: placement trades accuracy for
+time at about the rate of early stopping. Random placement saves nothing on class requests, our per-class
+reimplementation collapsed, and fine-tuning is fast and accurate but fails a lineage audit. Three evaluation pitfalls
+change the conclusions---per-slice instead of end-to-end cost, sample counts that price a router's small inputs like
+a model's, and a baseline retrain that runs its full early-stopping schedule---and a router that is not retrained
+breaks exactness although no accuracy or routing test reveals it.
 \end{abstract}
