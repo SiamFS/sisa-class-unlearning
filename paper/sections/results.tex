@@ -3,13 +3,11 @@
 % against results/findings.md after seeds 1-2 (Shift 10).
 
 \subsection{What the original system really did}\label{sec:res-gate}
-Run unchanged on the M5 Pro, the original code reproduces the paper's gated system within
-noise (\OldAccBeforeThree\% and \OldAccBeforeFive\% before deletion for 2$\times$3 and 2$\times$5, paper 73.12\% and
+Run unchanged on the M5 Pro, the original code reproduces the paper's gated system within \OldGapMin--\OldGapMax{} points (one seed; \OldAccBeforeThree\% and \OldAccBeforeFive\% before deletion for 2$\times$3 and 2$\times$5, paper 73.12\% and
 72.55\%), and the audit exposes three problems. First, the reported after-deletion accuracy counted only
 predictions the gate was confident about: \OldAcceptedFrac\% of the test images; counting every image gives
-\OldAllImagesAcc\% instead of \OldAcceptedAcc\%. Second, the cost accounting: the deletion retrained two slices in
-\OldSliceRetrain\,s, which the paper reported as a per-slice average against a full retrain of the baseline CNN
-(\OldPerSliceSpeedup$\times$ here). Retraining the gate, which exactness requires, takes \OldGateRetrain\,s; end to
+\OldAllImagesAcc\% instead of \OldAcceptedAcc\%. Second, the cost accounting: the paper divided a full retrain of the baseline CNN by the
+\emph{per-slice} average (\OldPerSliceAvg\,s of the \OldSliceRetrain\,s the deletion took; \OldPerSliceSpeedup$\times$ here). Retraining the gate, which exactness requires, takes \OldGateRetrain\,s; end to
 end the saving is \OldEndToEndSpeedup$\times$, and the baseline keeps \OldModelOneRetain\% retain accuracy against
 \OldModelFourRetain\%. Third, the gate was never retrained, so the system was not exact---and no behavioural test
 shows it: the stale gate sends \OldStaleRoutedOwner\% of the deleted-class images to the shard that used to own the
@@ -19,11 +17,11 @@ dependency, which is why R-ERASE is verified by audit and scratch equivalence.
 
 \subsection{Exactness}
 The lineage audit passes for S0, S1, S2, S3 and S5 on every request and fails for S4 (its gate was trained on the
-deleted class). The exactness test passes on deterministic CPU kernels for all \CpuProofClasses{} classes: every
+deleted class) and S6 (its trunk was). The exactness test passes on deterministic CPU kernels for all \CpuProofClasses{} classes: every
 parameter, buffer and prediction of the unlearned system equals that of a scratch build, and the negative controls
 behave as required (S4's gate differs from the scratch gate; the shard that never held the class is bit-identical
 to the original). At full scale on the MPS accelerator, the planned statistical test turned out to be unnecessary:
-for all \MpsTestedClasses{} classes, the unlearned system and independent scratch builds agree on every test
+for all \MpsTestedClasses{} classes (S3, seed 0), the unlearned system and independent scratch builds agree on every test
 prediction and on every weight (largest difference \MpsMaxWeightDiff), and two scratch builds agree with each other
 exactly. This determinism was observed with our software versions; PyTorch does not guarantee it in general, which is
 why the procedure keeps the scratch-vs-scratch comparison as its criterion.
@@ -37,8 +35,8 @@ Our system S3 is the only design that saves time while keeping useful accuracy: 
 \GateGain~points: the same specialists with an untrained max-softmax router (S2) reach only
 \StwoRetain\%. Keeping the stale gate (S4) gives the same accuracy as S3 (\SfourRetain\%); retraining the gate buys
 exactness, not accuracy. Our ARCANE-style reimplementation (S5) honours requests instantly but reaches only
-\SfiveRetain\% retain accuracy: with one class per component and a one-class objective the components'
-representations collapse (Section~\ref{sec:disc}). All exact systems drive forget accuracy to zero and their
+\SfiveRetain\% retain accuracy (\SfiveNobnRetain\% without batch normalisation): its one-class components'
+representations collapsed (Section~\ref{sec:disc}). All exact systems drive forget accuracy to zero and their
 membership-inference AUC on the deleted class to chance (S0 \SzeroMIA, S3 \SthreeMIA).
 The approximate baseline S6 shows what exactness costs: fine-tuning S0 on the retain data keeps \SsixRetain\% in
 \SsixTTC\,s (\SsixSpeedup$\times$ faster than S0), better than every exact design on both axes. It fails the lineage

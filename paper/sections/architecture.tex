@@ -81,7 +81,7 @@ The gate is a small CNN (77.5\,k parameters, a quarter of one specialist) that m
 the chosen specialist is evaluated, and the prediction is its arg-max over the classes it owns. Because the gate is
 trained on all remaining classes, its lineage contains every class: \emph{it must be retrained on every deletion},
 or the system is only ``exact except the gate''. The cheaper alternative is an untrained router that evaluates every
-specialist and picks the most confident one (max-softmax, the paper's Eq.~3); it needs no retraining but evaluates
+specialist and picks the most confident one (max-softmax, Eq.~3 of~\cite{mahi2026sisa}); it needs no retraining but evaluates
 $K$ models per query.
 
 \subsection{Deletion controller}
@@ -89,4 +89,5 @@ On $\mathrm{del}(c)$ the controller (1) records the request and removes $c$ from
 rebuilds the specialists through the store (reusing every component whose lineage excludes $c$); (3) retrains the
 gate on the remaining plan; (4) runs the verifier: lineage audit of every deployed component and the forget/retain
 checks; (5) swaps the new components into serving. Time-to-compliance (TTC) is measured from (1) to (5). While (2)--(3)
-run, the shards that do not hold $c$ keep serving; their classes stay available.
+run, only the shards that never held $c$ can serve compliantly: \AvailClasses{} of the 9 remaining classes
+(\AvailAccAvailMin--\AvailAccAvailMax\% accuracy on them, \AvailAccAllMin--\AvailAccAllMax\% over all remaining classes; seed 0).

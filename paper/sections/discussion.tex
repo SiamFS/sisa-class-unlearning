@@ -14,8 +14,8 @@ place classes that are likely to be deleted last when such knowledge exists, and
 because a stale router is invisible to every accuracy and behavioural check. Per-class placement answers requests
 instantly, but in our hands its one-class components did not learn usable class boundaries on CIFAR-10.
 
-\emph{Why the systems view matters.} Three of the four problems we found in our original evaluation were systems
-problems, not learning problems: a component (the router) whose lineage was ignored, a cost metric that left out
+\emph{Why the systems view matters.} Three of the four problems we found in our original evaluation (the fourth: no other architecture was
+compared) were systems problems, not learning problems: a component (the router) whose lineage was ignored, a cost metric that left out
 part of the deletion workflow, and an accuracy metric that silently dropped inputs. Lineage-keyed storage addresses
 the first by construction: the registry knows what each component was trained on, and the deletion workflow cannot
 reuse a component whose lineage contains the deleted class.

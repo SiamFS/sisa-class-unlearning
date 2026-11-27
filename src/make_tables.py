@@ -45,6 +45,19 @@ def base_store_mb(sid, cfg, bench_row):
     return bench_row.get("model_mb") if bench_row else None
 
 
+def availability(macros):
+    """Degraded mode during a rebuild (F15): only the shards that never held c serve; seed 0."""
+    f = ROOT / "results" / "raw" / "cifar10__availability__S3cap875nat__del-all__s0.json"
+    if not f.exists():
+        return
+    rows = [r for r in json.loads(f.read_text())["rows"] if r["mode"] == "unaffected_shards"]
+    n_av = sorted({len(r["available_classes"]) for r in rows})
+    macros["AvailClasses"] = " or ".join(map(str, n_av))
+    acc_av = [r["degraded_acc_available"] for r in rows]; acc_all = [r["degraded_acc_all_retain"] for r in rows]
+    macros["AvailAccAvailMin"] = fmt(min(acc_av), 1, True); macros["AvailAccAvailMax"] = fmt(max(acc_av), 1, True)
+    macros["AvailAccAllMin"] = fmt(min(acc_all), 1, True); macros["AvailAccAllMax"] = fmt(max(acc_all), 1, True)
+
+
 def exactness(macros):
     """Exactness evidence: CPU bitwise proof (all classes) and full-scale MPS scratch comparisons."""
     raw = ROOT / "results" / "raw"
@@ -90,10 +103,15 @@ def p1a(macros):
         macros["OldPerSliceSpeedup"] = fmt(full / (sl / n), 1); macros["OldEndToEndSpeedup"] = fmt(full / (sl + gt), 1)
         macros["OldModelOneRetain"] = fmt(m["retrain_without"]["retain_acc"], 1, True)
         macros["OldModelFourRetain"] = fmt(s["after"]["retain_acc"], 1, True)
-    for k, r in ((3, "Three"), (5, "Five")):
+        macros["OldPerSliceAvg"] = fmt(sl / n, 1)
+    gaps = []
+    for k, r, paper in ((3, "Three", 0.7312), (5, "Five", 0.7255)):  # paper Table II values (arXiv:2604.27804)
         f = raw / f"p1a__f8b5c9f__K2R{k}__del-dog__s0.json"
         if f.exists():
-            macros[f"OldAccBefore{r}"] = fmt(json.loads(f.read_text())["before"]["system_acc"], 2, True)
+            acc = json.loads(f.read_text())["before"]["system_acc"]
+            macros[f"OldAccBefore{r}"] = fmt(acc, 2, True); gaps.append(paper - acc)
+    if gaps:
+        macros["OldGapMin"] = fmt(min(gaps), 1, True); macros["OldGapMax"] = fmt(max(gaps), 1, True)
 
 
 def tradeoff(G, macros, s0_ttc):
@@ -231,19 +249,20 @@ def main():
             continue
         g = g.iloc[0]; b = bench.get(BENCH_KEY[sid], {})
         tag = TAGS[sid]
-        macros[f"{tag}Retain"] = fmt(g.retain_acc_mean, 2, True)
-        macros[f"{tag}RetainStd"] = fmt(g.retain_acc_std, 2, True)
+        macros[f"{tag}Retain"] = fmt(g.retain_acc_mean, 1, True)  # same precision as the tables and the other Retain macros
+        macros[f"{tag}RetainStd"] = fmt(g.retain_acc_std, 1, True)
         macros[f"{tag}TTC"] = fmt(g.ttc_s_mean, 0) if g.ttc_s_mean >= 10 else fmt(g.ttc_s_mean, 2)
         macros[f"{tag}Speedup"] = fmt(s0_ttc / g.ttc_s_mean, 2) if g.ttc_s_mean > 0 else "--"
         macros[f"{tag}MIA"] = fmt(g.mia_auc_mean, 3)
         macros[f"{tag}N"] = str(int(g.n)); ns.append(int(g.n))
+        store = base_store_mb(sid, cfg, b)
+        approx0 = lambda v, d: "$\\approx$0" if v < 10 ** -d else fmt(v, d)  # S5: a deletion drops one model
         rows.append(f"{name} & {fmt(g.retain_acc_mean, 1, True)}$\\pm${fmt(g.retain_acc_std, 1, True)} & "
-                    f"{fmt(g.forget_acc_mean, 1, True)} & {fmt(g.ttc_s_mean, 0 if g.ttc_s_mean >= 10 else 3)} & "
-                    f"{fmt(g.samples_mean / 1e6, 2)} & {fmt(g.mia_auc_mean, 3)} & {fmt(g.agree_s0_mean, 1, True)} & "
-                    f"{fmt(b.get('latency_b1_ms_median'), 1)} & {exact} \\\\")
+                    f"{fmt(g.forget_acc_mean, 1, True)} & {approx0(g.ttc_s_mean, 0)} & "
+                    f"{approx0(g.samples_mean / 1e6, 2)} & {fmt(g.mia_auc_mean, 3)} & {fmt(g.agree_s0_mean, 1, True)} & "
+                    f"{fmt(b.get('latency_b1_ms_median'), 1)} & {fmt(store, 1)} & {exact} \\\\")
         lat_ok = (b.get("latency_b1_ms_median", np.nan) <= 2 * bench.get("S0", {}).get("latency_b1_ms_median", np.nan)
                   and b.get("throughput_b1000_img_s", 0) >= 0.5 * bench.get("S0", {}).get("throughput_b1000_img_s", np.inf)) if b else None
-        store = base_store_mb(sid, cfg, b)
         checks = {"R-ERASE": bool(g.audit_ok_mean == 1.0) if not math.isnan(g.audit_ok_mean) else None,
                   "R-FORGET": None if math.isnan(g.mia_auc_mean) else bool(g.forget_acc_mean == 0 and abs(g.mia_auc_mean - s0_auc) <= 0.05),
                   "R-UTIL": g.retain_acc_mean >= s0_ret - 0.03,
@@ -255,7 +274,10 @@ def main():
     macros["SzeroRetrainTTC"] = fmt(s0_ttc, 0)
     n_txt = (f"n\\,=\\,{ns[0]} deletions per row" if len(set(ns)) == 1 else
              "n per row: " + ", ".join(map(str, ns)))
-    macros["SzeroRetain"] = fmt(s0_ret, 2, True)
+    macros["SzeroRetain"] = fmt(s0_ret, 1, True)
+    nb = G[(G.system == "S5") & (G.cfg == "arcane_e50_m1_nobn")]
+    if len(nb):
+        macros["SfiveNobnRetain"] = fmt(float(nb.retain_acc_mean.iloc[0]), 1, True)
     g2, g3 = G[G.system == "S2-mspcap875nat"], G[G.system == "S3cap875nat"]
     if len(g2) and len(g3):
         macros["GateGain"] = fmt(float(g3.retain_acc_mean.iloc[0] - g2.retain_acc_mean.iloc[0]), 0, True)
@@ -265,15 +287,16 @@ def main():
     design_space(macros, s0_ttc)
     p1a(macros)
     exactness(macros)
+    availability(macros)
     (GEN / "macros.tex").write_text("% generated by src/make_tables.py\n" +
                                     "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in macros.items()))
     (TAB / "main.tex").write_text(
         "% generated by src/make_tables.py\n\\begin{table*}[t]\\centering\\footnotesize\n"
         "\\caption{Class deletion on CIFAR-10: mean over deleted classes and seeds (" + n_txt + "). Retain/forget "
         "accuracy in \\%, TTC = time-to-compliance in s on the M5 Pro, samples = training samples processed per deletion "
-        "($10^6$), MIA = attack AUC on deleted-class training images, agreement with S0 on retain images in \\%, latency = batch-1 inference in ms.}\\label{tab:main}\n"
-        "\\begin{tabular}{@{}lrrrrrrrl@{}}\\toprule\n"
-        "System & Retain & Forget & TTC & Samples & MIA & Agree & Lat. & Exactness \\\\\\midrule\n" + "\n".join(rows) +
+        "($10^6$), MIA = attack AUC on deleted-class training images, agreement with S0 on retain images in \\%, latency = batch-1 inference in ms, store = checkpoints kept to serve requests in MB; $\\pm$ = std over the deletions (class and seed variance pooled). S2/S4 TTC and samples are S3's measured specialist work without the gate retraining.}\\label{tab:main}\n"
+        "\\begin{tabular}{@{}lrrrrrrrrl@{}}\\toprule\n"
+        "System & Retain & Forget & TTC & Samples & MIA & Agree & Lat. & Store & Exactness \\\\\\midrule\n" + "\n".join(rows) +
         "\n\\bottomrule\\end{tabular}\\end{table*}\n")
     (TAB / "traceability.tex").write_text(
         "% generated by src/make_tables.py\n\\begin{table}[t]\\centering\\footnotesize\n"
