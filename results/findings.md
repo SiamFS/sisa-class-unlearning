@@ -301,3 +301,9 @@ Gate is essential here: max-softmax routing over 5 shards gives 11.1% (S2), cosi
 F45. **No replay at 3 seeds confirms F42:** retain 21.0% (n = 30), mean TTC 66 s (8.25× vs S0, worst case 5.62×).
 Replay is what makes sequential slicing usable; the collapse is seed-stable. Source: `summary_systems.csv`
 (S3cap0nat), macros `DsNoReplay*`.
+
+## Group balanced placement seeds 1–2 (27 Nov, Shift 3; supersedes F39 numbers)
+F46. **Balanced placement at 3 seeds confirms F39:** retain 80.18% (95% CI ±0.50, n = 30) vs semantic 86.00% (−5.8
+points), mean TTC 285 s (1.90× vs S0) vs 326 s, worst-case per-class speed-up 1.23× (no class slower than S0) vs 0.86×.
+Same conclusion: the replay cap bounds the worst case far more cheaply (cap 0.5: 85.26%, worst 1.22×). Source:
+`summary_systems.csv` (S3cap875natK2bal), macros `DsBal*`.
