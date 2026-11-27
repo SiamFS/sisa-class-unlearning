@@ -73,6 +73,16 @@ def pareto(G):
             ax.annotate(f"S3, K={k}" + ("" if g.n >= 30 else f" (n={int(g.n)})"), (g.ttc_s_mean, 100 * g.retain_acc_mean),
                         xytext=(14, -17) if k == 3 else (4, 3), ha="left",
                         textcoords="offset points", color=INK2, fontsize=6)
+    # S0 stopped at an epoch budget (src.s0_budget; self-review O1): the monolith's own accuracy-vs-time curve
+    bud = []
+    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__*.json")):
+        bud += [(p["epochs"], p["ttc_seconds"], p["retain_acc"]) for p in json.loads(f.read_text())["points"]]
+    if bud:
+        B = pd.DataFrame(bud, columns=["E", "ttc", "ret"]).groupby("E").mean().reset_index()
+        ax.plot(B.ttc, 100 * B.ret, color=SYS["S0"][1], lw=0.9, ls="-", marker="o", ms=2.2, zorder=2)
+        r = B.iloc[(B.ttc - 245).abs().argmin()]
+        ax.annotate("S0 stopped early", (r.ttc, 100 * r.ret), xytext=(-2, 5), ha="right", textcoords="offset points",
+                    color=INK2, fontsize=6)
     ax.set_xlim(0, xhi); ax.set_ylim(ylo, 92)
     ax.set_xlabel("Time-to-compliance per class deletion (s)"); ax.set_ylabel("Retain accuracy (%)")
     if off:
