@@ -290,3 +290,9 @@ F43. **More random shards make SISA less accurate and no cheaper on one device.*
 136 s (K=2 on 2 devices 304 s) — faster than S3 at cap 0.875 on one device, but with 5× the hardware and 3.6 points
 below S0; MIA AUC 0.492. Seed 0 only. Source: `raw/cifar10__S1__K5R1random__*__s0.json`. Supports F18/F30: random
 placement can buy class-request speed only with parallel hardware, never with less work.
+
+## Group K=5 seeds 1–2 (27 Nov, Shift 3; supersedes F41 numbers)
+F44. **K=5 at 3 seeds confirms F41:** retain 77.45% (95% CI ±0.58, n = 30), mean TTC 61 s (±11) = 8.86× vs S0 on the
+same seeds, worst-case per-class speed-up 7.24× (no class slower than S0), MIA AUC 0.497, lineage audit OK 30/30.
+Gate is essential here: max-softmax routing over 5 shards gives 11.1% (S2), cosine 21.6%. Source: `summary_systems.csv`
+(S3cap875natK5sem), macros `DsKfive*`.
