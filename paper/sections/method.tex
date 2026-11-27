@@ -41,7 +41,8 @@ determinism is that the unlearned-vs-scratch disagreement is no larger than the 
 \emph{Forgetting (R-FORGET).} Forget accuracy on the test images of $c$, and a membership-inference attack: a
 logistic-regression attack model on the deployed system's confidence~\cite{yeom2018privacy,shokri2017membership},
 members are 1\,000 training images of $c$ and non-members its 1\,000 test images, five-fold cross-validated AUC;
-S0's AUC is the target.
+S0's AUC is the target. For systems that drop the deleted class's output this attack is a sanity check, at chance by
+construction; the erasure guarantee rests on the lineage audit.
 \emph{Utility (R-UTIL).} Retain accuracy on the test set without $c$ (every image counted; no rejection option) and
 agreement with S0's predictions on those images.
 
