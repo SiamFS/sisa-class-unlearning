@@ -15,7 +15,7 @@ runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summ
 | S3 K=5 pairs (3 seeds) | 77.45% | 61 s | 8.86× | 7.24× | — | F44 |
 | S3 K=3 (seed 0) | 85.1% | 304 s | 1.77× | 0.65× | — | F40 |
 | S3 balanced placement (seed 0) | 80.3% | 290 s | 1.86× | 1.09× | — | F39 |
-| S3 no replay (seed 0) | 21.0% | 67 s | 8.1× | 5.7× | — | F42 |
+| S3 no replay (3 seeds) | 21.0% | 66 s | 8.25× | 5.62× | — | F45 |
 | S1 SISA random K=5 (seed 0) | 86.5% | 588 s (136 s on 5 devices) | 0.91× | 0.69× | — | F43 |
 | S2 (no learned router) | 68.4% | ~284 s | ~1.9× | — | 4.0 ms | F7 |
 | S5 ARCANE-style (ours) | 14.0% | ≈0 s | — | — | 16.1 ms | F29, F11 |
