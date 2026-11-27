@@ -313,3 +313,18 @@ F47. **K=3 at 3 seeds confirms F40:** retain 85.16% (95% CI ±0.35, n = 30), mea
 per-class speed-up 0.71× (the six-animal shard still sets it). All S3 design-space points (balanced, K=3, K=5, no replay)
 now have 3 seeds; SISA K=5 seed 0 only (seeds 1–2 running, resume Shift 4). Source: `summary_systems.csv`
 (S3cap875natK3sem), macros `DsKthree*`.
+
+## Group self-review O1: cost metric and stopping rule (28 Nov, Shift 4)
+F48. **Training FLOPs, not samples, are the hardware-independent cost.** Per training sample (forward+backward,
+`raw/bench__flops.json`): specialist / S0 / S1 ResNet-20 244.0 MFLOP, gate 18.5 MFLOP (16×16 input) = 0.08×.
+Samples per deletion hid this (S3 2.27 M vs S0 2.34 M, −3%), because the gate retrain processes ~1.1 M cheap samples.
+In FLOPs: S0 0.57 PFLOP, S1 0.58, S3 0.31 (1.87× fewer than S0; wall-clock 1.66×), S2/S4 0.29. Table I now shows
+FLOPs. Source: `summary_systems.csv` (train_pflop), macros `*Pflop`, `*FlopSpeedup`, `GateFlopShare`.
+
+F49 (PROVISIONAL, from validation logs only; test-set runs queued). **The patience-10 stopping rule spends a long
+tail on the last point, for S0 and for S3.** S0 retrains (n = 30) stop after 57.9 epochs on average, best at 51.1,
+within 1 pt of best val accuracy at 35.3 (61%). S3 specialist slices (n = 93, seeds 0–2) stop after 35.4, best at
+27.3, within 1 pt at 18.0 (51%). S0's val accuracy truncated at 326 s (S3's mean TTC) is 90.0% vs 91.2% at its end;
+at 223 s (cap 0.5), 88.1%; at 150 s, 86.3%. So an S0 stopped at S3's time budget is likely MORE accurate than S3
+(86.0% / 85.3%). But truncating S3's slices would also make S3 cheaper, so the fair test is the same stopping
+rule for both. Queued: `s0_budget` (seed 0–2) and S0/S3 at patience 3 (seed 0). Gate B depends on the outcome.
