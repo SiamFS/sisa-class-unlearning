@@ -74,10 +74,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--classes", default="all")
+    ap.add_argument("--patience", type=int, default=10, help="early-stopping patience (self-review O1 variant)")
     a = ap.parse_args()
-    pool = Pool(C.load_split("repo")); r = Recipe(); log = lambda s: print(s, flush=True)
-    base = C.exp_id("cifar10", "S0", "resnet20mono", None, a.seed)
-    ck = C.CKPT_DIR / f"S0_seed{a.seed}" / "base.pt"  # kept for the approximate baseline S6 (fine-tune on retain data)
+    pool = Pool(C.load_split("repo")); r = Recipe(patience=a.patience); log = lambda s: print(s, flush=True)
+    sysname = "S0" if a.patience == 10 else f"S0p{a.patience}"  # own system name: summarize/make_tables match S0 exactly
+    base = C.exp_id("cifar10", sysname, "resnet20mono", None, a.seed)
+    ck = C.CKPT_DIR / f"{sysname}_seed{a.seed}" / "base.pt"  # kept for the approximate baseline S6 (fine-tune on retain data)
     if not C.result_exists(base) or not ck.exists():
         m, st = train_mono(pool, list(range(10)), a.seed, r, log)
         ck.parent.mkdir(parents=True, exist_ok=True)
@@ -87,7 +89,7 @@ def main():
                                   "params": C.count_params(m)})
             log(f"wrote {base}: {st['epochs']} epochs {st['seconds']:.0f}s")
     for c in (range(10) if a.classes == "all" else [int(x) for x in a.classes.split(",")]):
-        eid = C.exp_id("cifar10", "S0", "resnet20mono", C.CIFAR10_CLASSES[c], a.seed)
+        eid = C.exp_id("cifar10", sysname, "resnet20mono", C.CIFAR10_CLASSES[c], a.seed)
         if C.result_exists(eid):
             continue
         keep = [k for k in range(10) if k != c]

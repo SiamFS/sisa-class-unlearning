@@ -70,21 +70,21 @@ def deletion_rows(R):
             s0_pred[(seed, dele)] = np.asarray(d["eval"]["gate"].get("pred", []))
     for eid, d in R.items():
         system, cfg, dele, seed = parse_id(eid)
-        if dele not in CLASSES or system.endswith("scratch") or system.startswith("seq"):
+        if dele not in CLASSES or system.endswith("scratch") or system.startswith("seq") or system == "S0budget":
             continue
         c = CLASSES.index(dele)
         dep = d.get("deletion", {})
         auc = mia_auc(d.get("mia_scores"))
         audit = d.get("dependency_audit")
         if audit is None:  # S0: one model trained on D \ D_c by construction; S6 always records its audit
-            audit_ok = 1.0 if system == "S0" else np.nan
+            audit_ok = 1.0 if system.startswith("S0") else np.nan
         else:
             audit_ok = float(all(c not in v for v in audit.values()))
         for mode, ev in d["eval"].items():
             name = system
             if system.startswith("S3") and mode in ("msp", "cosine"):
                 name = f"S2-{mode}" + system[2:]
-            elif (system.startswith("S4") or system in ("S0", "S6")) and mode != "gate":
+            elif (system.startswith("S4") or system.startswith("S0") or system == "S6") and mode != "gate":
                 continue  # S0/S6 have no router: one mode only
             elif system.startswith("S5") and mode == "cal":
                 name = system + "-cal"
