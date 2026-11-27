@@ -39,6 +39,8 @@ def pareto(G):
     pts = {}
     for sid, (lab, col, mk) in SYS.items():
         g = G[G.system == sid]
+        if sid in ("S1", "S5"):  # main configs only; design-space variants share the system id
+            g = g[g.cfg.isin(["K2R1random", "arcane_e50_m1"])]
         if g.empty:
             continue
         g = g.iloc[0]; x, y = g.ttc_s_mean, 100 * g.retain_acc_mean
