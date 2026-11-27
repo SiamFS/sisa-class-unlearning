@@ -38,7 +38,8 @@ class Mono:
         return P.argmax(1), P
 
 
-def train_mono(pool, classes, seed, r: Recipe, log):
+def train_mono(pool, classes, seed, r: Recipe, log, hook=None):
+    """hook(model, val_acc) is called after every epoch's validation (src.s0_budget); it does not change training."""
     key = derive_seed(seed, "monolithic", sorted(classes))
     model = Specialist(seed, 99).to(C.DEVICE)  # shard id 99 = monolithic trunk seed
     for c in sorted(classes):
@@ -61,6 +62,8 @@ def train_mono(pool, classes, seed, r: Recipe, log):
         model.eval(); ok = 0
         for i in range(0, len(va), 1000):
             ids = va[i:i + 1000]; ok += (model(pool.norm(pool.val, ids)).argmax(1) == lut[pool.val.y[ids]]).sum().item()
+        if hook is not None:
+            hook(model, ok / len(va))
         return ok / len(va)
 
     return _fit(model, model.parameters(), batches, val, r, key, log)
