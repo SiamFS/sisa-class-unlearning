@@ -62,15 +62,15 @@ does: at cap 0.5 \SthreeCapMidSlowerClasses{} requests are slower than a retrain
 (\SthreeCapMidWorstClass, \SthreeCapMidWorstTTC\,s) is still \SthreeCapMidWorstSpeedup$\times$ faster. When the request distribution is known, placing the most likely classes last lowers the expected TTC from
 \OrderMatchedNatExpTTC\,s to \OrderMatchedByExpTTC\,s (\OrderMatchedSaving\%, same seeds) at unchanged accuracy.
 
-% REVISIT when design-space seeds 1-2 land (queue, Shift 3-4): state seed counts (macros Ds*Seeds).
-The design space around S3 (cap 0.875; Fig.~\ref{fig:pareto}) confirms what each component buys. Without replay the
+% REVISIT when SISA K=5 seeds 1-2 land (Shift 4): drop '(one seed)'.
+The design space around S3 (cap 0.875, three seeds; Fig.~\ref{fig:pareto}) confirms what each component buys. Without replay the
 specialists forget their earlier slices and retain accuracy falls to \DsNoReplayRetain\%. Grouping classes by meaning
 matters: a balanced split that mixes vehicles and animals makes routing harder (\DsBalRetain\%, \DsBalTTC\,s), although
 its smaller largest shard bounds the worst case (\DsBalWorstSpeedup$\times$). Shard count moves S3 along the spectrum
 towards per-class placement: with $K=3$ only the vehicle requests get cheaper and the six-class shard still sets the
 worst case (\DsKthreeWorstSpeedup$\times$), while $K=5$ class pairs answer every request in about a minute
 (\DsKfiveTTC\,s, \DsKfiveSpeedup$\times$) at \DsKfiveRetain\%, a point no other exact design reaches. Random SISA
-with five shards is less accurate (\DsSisaKfiveRetain\%) and no cheaper on one device (\DsSisaKfiveTTC\,s); with five
+with five shards (one seed) is less accurate (\DsSisaKfiveRetain\%) and no cheaper on one device (\DsSisaKfiveTTC\,s); with five
 devices in parallel it would take \DsSisaKfiveParTTC\,s.
 
 \input{tables/tradeoff}
@@ -79,7 +79,7 @@ devices in parallel it would take \DsSisaKfiveParTTC\,s.
 \centering
 \includegraphics[width=\columnwidth]{../figs/pareto.pdf}
 \caption{Retain accuracy vs.\ time-to-compliance (mean over classes and seeds; bars: std). The dashed line is S3's
-replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875; $n$ marks single-seed points). S2 and
+replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875). S2 and
 S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
 

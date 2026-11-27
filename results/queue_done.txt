@@ -74,3 +74,4 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.run_s3 --seed 1 --placement balanced
 .venv/bin/python -m src.run_s3 --seed 2 --placement balanced
 .venv/bin/python -m src.run_s3 --seed 1 --shards 3
+.venv/bin/python -m src.run_s3 --seed 2 --shards 3

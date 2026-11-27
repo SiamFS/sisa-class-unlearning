@@ -307,3 +307,9 @@ F46. **Balanced placement at 3 seeds confirms F39:** retain 80.18% (95% CI ±0.5
 points), mean TTC 285 s (1.90× vs S0) vs 326 s, worst-case per-class speed-up 1.23× (no class slower than S0) vs 0.86×.
 Same conclusion: the replay cap bounds the worst case far more cheaply (cap 0.5: 85.26%, worst 1.22×). Source:
 `summary_systems.csv` (S3cap875natK2bal), macros `DsBal*`.
+
+## Group K=3 seeds 1–2 — S3 design space complete at 3 seeds (27 Nov, Shift 3; supersedes F40 numbers)
+F47. **K=3 at 3 seeds confirms F40:** retain 85.16% (95% CI ±0.35, n = 30), mean TTC 304 s (1.78× vs S0), worst-case
+per-class speed-up 0.71× (the six-animal shard still sets it). All S3 design-space points (balanced, K=3, K=5, no replay)
+now have 3 seeds; SISA K=5 seed 0 only (seeds 1–2 running, resume Shift 4). Source: `summary_systems.csv`
+(S3cap875natK3sem), macros `DsKthree*`.
