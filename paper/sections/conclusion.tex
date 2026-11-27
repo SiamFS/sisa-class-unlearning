@@ -8,4 +8,5 @@ faster on average than retraining a monolithic model (\SthreeSlowerClasses{} of 
 accuracy; random-placement SISA saved nothing on such requests, and our per-class reimplementation was fast but
 inaccurate. Replay cap and slice order set the trade-off, and the router must be retrained on every request even
 though no accuracy test reveals a stale one. The architecture pays off when each request must be answered promptly;
-when requests can wait to be batched, a monolithic retrain per batch is as good.
+when requests can wait to be batched, a monolithic retrain per batch is as good, and when an approximate guarantee
+suffices, fine-tuning is cheaper still.
