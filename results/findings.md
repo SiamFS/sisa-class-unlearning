@@ -283,3 +283,10 @@ only on its new classes, so the final specialist of a shard recognises only its 
 forgetting). The cap curve is therefore 86.0 / 83.4 / 21.0% at cap 0.875 / 0.3 / 0 (seed 0): the accuracy cost of
 lowering replay is small down to 0.3 and catastrophic at 0. Source: `raw/cifar10__S3cap0nat__*__s0.json`. Supports
 replay as a necessary component of the architecture (reviewers asked what replay buys).
+
+F43. **More random shards make SISA less accurate and no cheaper on one device.** S1 K=5 (R=1), seed 0, n = 10: retain
+86.51% (K=2 89.35% at 3 seeds; seed 0 89.48%), TTC 588 s (K=2 565 s; S0 541 s), samples processed per deletion 2.37 M vs
+2.35 M: every shard holds every class, so a class request still retrains all data. Ideal-parallel TTC on 5 devices
+136 s (K=2 on 2 devices 304 s) — faster than S3 at cap 0.875 on one device, but with 5× the hardware and 3.6 points
+below S0; MIA AUC 0.492. Seed 0 only. Source: `raw/cifar10__S1__K5R1random__*__s0.json`. Supports F18/F30: random
+placement can buy class-request speed only with parallel hardware, never with less work.
