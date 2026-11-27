@@ -85,7 +85,8 @@ S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 Measured sequences of five requests (three request orders $\times$ three seeds, \SeqRuns{} runs, store holding only
 the original components) cost S3 \SeqSthreeCum\,s in total (\SeqSthreeCumMin--\SeqSthreeCumMax\,s), against
 \SeqSzeroCum\,s for five full retrains of S0 (modelled from its measured single retrains; \SeqSpeedup$\times$):
-rebuilt slices are reused by later requests. In the simulated Poisson workload
+rebuilt slices are reused by later requests. S5 answers every request at no cost but keeps only \SeqSfiveLastRetain\%
+retain accuracy on the five remaining classes. In the simulated Poisson workload
 (\WlSeeds{} seeds, measured per-request costs) with each request processed on arrival, S3 has the lowest mean
 compliance latency at 1 request/h (\WlThreeLowImmMean\,s vs.\ \WlZeroLowImmMean\,s for S0) but a higher 95th
 percentile (\WlThreeLowImmPtile\,s vs.\ \WlZeroLowImmPtile\,s), because of the slow early-slice classes. At

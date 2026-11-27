@@ -229,6 +229,10 @@ def streams(macros, s0_ttc):
         macros["SeqRuns"] = str(len(cum)); macros["SeqSthreeCum"] = fmt(np.mean(cum), 0)
         macros["SeqSthreeCumMin"] = fmt(min(cum), 0); macros["SeqSthreeCumMax"] = fmt(max(cum), 0)
         macros["SeqSzeroCum"] = fmt(5 * s0_ttc, 0); macros["SeqSpeedup"] = fmt(5 * s0_ttc / np.mean(cum), 2)
+    last = [json.loads(f.read_text())["steps"][-1]["eval"]["arcane"]["retain_acc"]
+            for f in sorted((ROOT / "results" / "raw").glob("cifar10__seqS5__*.json"))]
+    if last:  # S5 after five requests: zero cost, accuracy over the 5 remaining classes
+        macros["SeqSfiveRuns"] = str(len(last)); macros["SeqSfiveLastRetain"] = fmt(float(np.mean(last)), 1, True)
     W = [json.loads(f.read_text()) for f in sorted((ROOT / "results" / "raw").glob("cifar10__workload__poisson__*.json"))]
     if not W:
         return
