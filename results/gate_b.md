@@ -1,4 +1,16 @@
-# Gate B (PROMPT.md §7) — PROVISIONAL draft, 27 Nov 2026 (Shift 3)
+# Gate B (PROMPT.md §7) — PROVISIONAL draft, 27 Nov 2026 (Shift 3); REVISED 28 Nov 03:20 -> B3
+
+## 28 Nov update: verdict moved from B1 to B3 (mixed)
+F50 (self-review O1): S0 stopped at S3's time budget is more accurate than S3 at caps 0.875 / 0.5 / 0.3
+(+2.0 to +2.6 points at ≤ S3's TTC, seed 0) and ties K=5. The B1 argument below ("S3 occupies the whole middle of
+the frontier") only holds against an S0 that runs its full patience-10 schedule.
+The single most informative extra experiment (B3 rule) is already running: the same shorter stopping rule
+(patience 3) for S0 AND S3, seed 0 (F51). If S3 at patience 3 keeps its time advantage at similar accuracy loss,
+B1 survives in a narrower regime. If not, the verdict is B2: a design-space and V&V study, whose results are the
+stale router invisible to behavioural tests, the cost-accounting lessons (per-slice vs end-to-end; samples vs FLOPs;
+stopping rule vs architecture), lineage-store exactness, and S6 vs exact designs.
+s0_budget seeds 1–2 follow; decide by end of Shift 4 if possible, at the latest at Milestone 2.
+
 
 Status: provisional. Rewritten as final at Milestone 2 (by 3 Dec) once S6 (approximate baseline) and the design-space
 runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summary_systems.csv`, `findings.md`

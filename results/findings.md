@@ -328,3 +328,19 @@ within 1 pt of best val accuracy at 35.3 (61%). S3 specialist slices (n = 93, se
 at 223 s (cap 0.5), 88.1%; at 150 s, 86.3%. So an S0 stopped at S3's time budget is likely MORE accurate than S3
 (86.0% / 85.3%). But truncating S3's slices would also make S3 cheaper, so the fair test is the same stopping
 rule for both. Queued: `s0_budget` (seed 0–2) and S0/S3 at patience 3 (seed 0). Gate B depends on the outcome.
+
+F50 (seed 0; seeds 1–2 queued). **A monolithic retrain stopped at S3's time budget is more accurate than S3 at
+every K=2 operating point; at K=5 it ties.** `s0_budget`: the same S0 recipe and trajectory (val history identical to the
+S0 retrain, so MPS determinism holds), best-val checkpoint evaluated on test after E epochs (n = 10 classes):
+E=5 77.0% / 51 s; 7: 80.5% / 72 s; 10: 83.0% / 102 s; 15: 85.9% / 153 s; 20: 87.1% / 204 s; 24: 87.7% / 245 s;
+30: 88.6% / 306 s; 35: 89.4% / 357 s. Forget accuracy 0 throughout (exact by construction).
+Against S3 on seed 0 (S3 seed-0 TTCs, slightly inflated by the 25 Nov concurrency), at a budget ≤ S3's TTC:
+- cap 0.875: 86.0% / 337 s vs S0 88.6% / 306 s (+2.6 points);
+- cap 0.5: 85.1% / 225 s vs 87.1% / 204 s (+2.0);
+- cap 0.3: 83.4% / 183 s vs 85.9% / 153 s (+2.5);
+- K=5: 77.3% / 62 s vs 77.0% / 51 s (−0.3, at 18% less time).
+
+S3's wall-clock advantage in Table I therefore comes from comparing it with an S0 that runs patience-10 early
+stopping to the end, not from less necessary work. Open question (F51, queued): does S3 also get cheaper at
+equal accuracy loss under a shorter stopping rule? Until then, the "S3 is the only exact design faster than
+retraining at useful accuracy" claim is NOT supported. Source: `raw/cifar10__S0budget__*`, `make_tables.s0_budget`.
