@@ -39,8 +39,9 @@ lineage audit, bitwise comparison with a from-scratch build, forget/retain accur
 unlearned system is bitwise identical to a scratch build for all ten classes, on CPU and at full scale on the GPU. We also show why behavioural tests alone are insufficient: a router that saw the deleted class
 and one that never did route its images similarly (\OldStaleRoutedOwner\% vs.\ \OldRetrainedRoutedOwner\% to the former owner shard).
 \item \textbf{C4 Honest evaluation.} We report where our design loses: it does not reach the monolithic model's
-accuracy, random-placement SISA is more accurate, and at the default replay cap it misses our own pre-registered
-time-to-compliance target; at that cap requests for classes early in a slice chain (\SthreeSlowerClasses{} of ten) take longer than a
+accuracy, random-placement SISA is more accurate, it misses our own pre-registered utility target, and it misses the
+time-to-compliance target at every cap as pre-registered (lower caps meet it only when training FLOPs replace the
+sample count); at that cap requests for classes early in a slice chain (\SthreeSlowerClasses{} of ten) take longer than a
 retrain (not at cap 0.5), and in simulation batching requests removes its advantage. If exactness is not required, approximate
 fine-tuning beats every exact design on accuracy and time. We also re-run the original system and correct its claims.
 \end{itemize}
