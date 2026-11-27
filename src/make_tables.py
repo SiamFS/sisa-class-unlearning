@@ -67,6 +67,8 @@ def exactness(macros):
         s = d["summary"]
         macros["CpuProofClasses"] = str(s["n_classes"]) if s["all_exact"] else "NOT ALL"
         macros["CpuProofSFourFlagged"] = "yes" if s["S4_flagged_not_exact"] else "NO"
+        macros["CpuProofScale"] = d["scale"].split(":")[1].replace("per class", "").strip()  # train/val/test per class
+        macros["CpuProofEpochs"] = str(d["config"]["specialist"]["max_epochs"])
     nf = ROOT / "results" / "summary_noise_floor.csv"
     if nf.exists():
         n = pd.read_csv(nf)

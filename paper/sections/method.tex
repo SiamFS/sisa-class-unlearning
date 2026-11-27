@@ -24,11 +24,13 @@ specialist, shard model and S0: AdamW (lr $8\cdot10^{-4}$, weight decay $5\cdot1
 10, at least 10 epochs, at most 100), best checkpoint restored. The gate uses the same recipe with batch 128 and
 flip-only augmentation on $16\times16$ inputs. S5 follows ARCANE's reported setting (50 epochs, batch 64, Adam).
 Seeds 0, 1, 2; every system deletes each of the 10 classes, each deletion starting from the original system.
+Early stopping validates each component on its own classes only; the recipe and replay cap were chosen on earlier
+runs that saw every class, so exactness covers training, not hyperparameter selection.
 
 \subsection{Verification procedure}\label{sec:method-vv}
 \emph{Lineage audit (R-ERASE).} After every deletion the registry lists, for every deployed component, the classes it
 was trained on; the audit passes if none contains $c$.
-\emph{Exactness test.} On deterministic CPU kernels (reduced data, all 10 classes) we compare the unlearned system with
+\emph{Exactness test.} On deterministic CPU kernels (\CpuProofScale{} train/val/test images per class, at most \CpuProofEpochs{} epochs per component, all 10 classes) we compare the unlearned system with
 a system built from an empty store on $D\setminus D_c$: every parameter and buffer of every component and every
 test prediction must be identical. Negative controls check that the test can fail: S4's gate must differ from the
 scratch gate; the shard that never held $c$ must be bit-identical to the original; the retrained shard must differ
