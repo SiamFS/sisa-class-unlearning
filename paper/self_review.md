@@ -1,0 +1,93 @@
+# Skeptical self-review (P4.9) — first pass, 28 Nov 2026 (Shift 4)
+
+Independent reviewer (sub-agent) read the full draft, macros, findings, requirements and the ICCIT reviews, once as
+a SysCon systems engineer and once as an ML/unlearning reviewer. Its verdict on the 28 Nov draft: **borderline,
+leaning reject**. The evaluation is honest and well instrumented, but the headline oversells S3 and has a weak point
+(O1). A second pass is planned for Shift 11, after the fixes.
+
+Status: **open** / **experiment queued** / **fixed (where)** / **answered (where)**.
+
+## Five strongest objections
+
+### O1. Is S0 a weak, untuned baseline? Is "samples processed" a hardware-independent cost metric? — experiment queued
+"S3 processes 2.27 M samples vs S0's 2.34 M (3% less): the wall-clock saving comes from the gate's cheap 16×16
+samples, so the samples count mixes work items of very different cost. And nobody asks how accurate S0 is when
+given S3's time budget."
+- Verified from logs (no GPU): S0 retrains reach within 1 pt of their best val accuracy at 61% of their epochs.
+  Truncated at 326 s (S3's mean TTC), the same S0 runs have val 90.0% vs 91.2% at their end; at 223 s, 88.1%.
+  So a budget-stopped S0 is probably more accurate than S3 (86.0% / 85.3%) at equal TTC. **This could overturn
+  the headline.**
+- The comparison is asymmetric, though: S3's slices carry a similar patience tail (within 1 pt at 51% of their
+  epochs).
+- Queued (Shift 4):
+  1. `src.s0_budget` — S0 test accuracy at epoch budgets 5–35, seed 0, then seeds 1–2.
+  2. `run_s0 --patience 3` and `run_s3 --patience 3` (seed 0) — the same shorter stopping rule for both.
+- Text fix still to do: replace or explain "samples". Analytic training FLOPs per component (gate vs specialist)
+  need no GPU.
+- Gate B is re-decided after these runs.
+
+### O2. "Useful accuracy" and "the only design" contradict the pre-registered requirements — open (waits for O1)
+S3 fails R-UTIL at every cap and fails R-TTC at the default cap. "Only" is false without qualifiers:
+- S6 is faster and more accurate;
+- SISA on K devices in parallel is faster;
+- S2 is faster at 68%.
+
+Fix: name the regime (exact, per request, one device, 4–7-point accuracy budget) and add "exact" / "on one device"
+to every "only". Say in the abstract that S3 misses R-UTIL. Add cap 0.5 and K=5 rows to the traceability table.
+Wording depends on the O1 outcome, so it is done after the O1 runs.
+
+### O3. S5 (ARCANE) is a strawman at chance level; the per-class end of the spectrum is unmeasured — partly open
+- results.tex attributes the collapse to the design, not to our reimplementation.
+- The promised no-BN variant (F20: 15.0%) is not reported.
+
+Fix: reword, report the no-BN number in one clause, and mention the backbone difference. Optional experiment: a
+K=10 class-aware point (exact, one class per shard, gate retrained) as a per-class point that works (~1–2 GPU-h).
+
+### O4. The MIA cannot discriminate between exact systems; R-FORGET passes S6, which leaks — open
+For row-removing systems the max-confidence MIA is at chance by construction (F10 already says "met trivially").
+S6's +0.034 paired signal passes the loose ±0.05 tolerance.
+
+Fix (text): say that the MIA is a sanity check and that the guarantee comes from lineage; add one V&V lesson (the
+tolerance was too loose to catch S6).
+Optional, CPU only, needs saved full outputs: a stronger attack (full softmax vector / loss). S2 has no MIA value:
+explain this in the table note (an untrained router has no "deployed confidence" mode recorded).
+
+### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — partly open
+- The availability claim (architecture.tex, last sentence) contradicts F15: only 4/9 or 6/9 classes are served,
+  with 42–58% retain accuracy over all remaining classes.
+- STORE is marked pass, but no storage number appears in the paper.
+- No build-system or provenance related work is cited.
+
+Fix: state the F15 numbers as a negative result. Put store MB in a table. Add one sentence on what is new: the
+lineage key includes replay draws and all randomness, so the cache is also the exactness proof. Any new citation
+must be verified (P4.6 rules).
+Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after Milestone 2.
+
+## Smaller items (to fix; ✓ = done)
+- [ ] Abstract and conclusion: "bitwise identical" needs a qualifier (S3, seed 0, observed MPS determinism). The CPU
+      proof covers all classes.
+- [ ] S6 has a "measurable membership signal" (abstract) but FORGET = pass (traceability): state both.
+- [ ] Intro and related work say routing is "almost identical": the numbers are 78.7% vs 84.0%; say "similar, 0%
+      accuracy either way".
+- [ ] "Batching removes its advantage" is a simulation result: say "in simulation".
+- [ ] Macro precision mismatch: "86.00–83.0%" (\SthreeRetain 2 decimals, \SthreeCapLowRetain 1).
+- [ ] results.tex: "within noise" (P1A) → "within 1.4–2.2 points (one seed)".
+- [ ] results.tex: the per-slice sentence about the original cost accounting is garbled; give both numbers.
+- [ ] results.tex: add S6 to the audit-fail list.
+- [ ] results.tex: MPS exactness was tested for seed 0 only; say so.
+- [ ] results.tex: SISA K=5 "less accurate" — name the comparator (vs SISA K=2; it is more accurate than S3).
+      Drop "(one seed)" once seeds 1–2 land.
+- [ ] Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
+      timing overlap (DECISIONS 25 Nov): disclose it, or report the build time from seeds 1–2.
+- [ ] Table I: S5 TTC is printed as "0.000" / "0.00"; use "≈0". The caption must say that ± is the std over the 30
+      deletions (pools class and seed variance).
+- [ ] Tradeoff table: E[TTC] speed-up uses S0's own Zipf-weighted TTC (528 s); say so in the caption.
+- [ ] architecture.tex: "the paper's Eq. 3" → cite mahi2026sisa. Tie ρ_max to "cap 0.875/0.5/0.3".
+- [ ] method.tex: CPU proof data sizes; scratch-vs-scratch only for 2 classes; S5 sequences promised but not
+      reported (F23); hyperparameters were chosen on earlier runs that saw all classes (say that the exactness claim
+      covers training, not hyperparameter selection).
+- [ ] discussion.tex: "Three of the four problems": the results list three, so the fourth is unnamed.
+- [ ] R2.6 (existing methods): only fine-tuning is run. Either justify it or run SCRUB on the S0 checkpoints (~1 GPU-h).
+- [ ] R2.5 ("almost trivial"): lead the introduction with the non-obvious results (F27 slower-than-retrain classes; F3
+      invisible stale gate).
+- [ ] Remove "PROVISIONAL DRAFT" comments once each section has been re-checked.
