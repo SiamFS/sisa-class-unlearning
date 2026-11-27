@@ -11,6 +11,24 @@ stale router invisible to behavioural tests, the cost-accounting lessons (per-sl
 stopping rule vs architecture), lineage-store exactness, and S6 vs exact designs.
 s0_budget seeds 1–2 follow; decide by end of Shift 4 if possible, at the latest at Milestone 2.
 
+### 28 Nov 04:25 — F51 landed (seed 0): leaning B2
+Under patience 3 for both, S3 keeps a 1.64× speed-up at −2.9 points, but every S3 point is on or below S0's
+early-stopped curve (F50/F51). Placement buys about what stopping earlier buys, so it is NOT Pareto-competitive
+against a budget-aware monolith in any measured regime. K=5 ties the curve, no better. Remaining S3-specific
+properties that a monolith lacks:
+- reuse across a request sequence (F35: rebuilt slices serve later requests);
+- the order knob (F34);
+- cost known per class in advance.
+None of these is shown to beat the S0 curve. **Provisional verdict B2** (design-space and V&V study), to be
+confirmed when s0_budget seeds 1–2 and the patience-3 seeds 1–2 land (~09:00). The B2 paper is supported:
+- the stale router is invisible to behavioural tests (F3);
+- exactness by a lineage store, bitwise at full scale (F37);
+- cost-accounting lessons: per-slice vs end-to-end (P1A), samples vs FLOPs (F48), the stopping rule vs the
+  architecture (F50/F51);
+- placement/replay/router ablations (F39–F47);
+- exact vs approximate (F38);
+- ARCANE-style collapse (F20).
+
 
 Status: provisional. Rewritten as final at Milestone 2 (by 3 Dec) once S6 (approximate baseline) and the design-space
 runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summary_systems.csv`, `findings.md`

@@ -344,3 +344,14 @@ S3's wall-clock advantage in Table I therefore comes from comparing it with an S
 stopping to the end, not from less necessary work. Open question (F51, queued): does S3 also get cheaper at
 equal accuracy loss under a shorter stopping rule? Until then, the "S3 is the only exact design faster than
 retraining at useful accuracy" claim is NOT supported. Source: `raw/cifar10__S0budget__*`, `make_tables.s0_budget`.
+
+F51 (seed 0; seeds 1–2 queued). **Under the same stopping rule S3 keeps its relative speed-up, but no S3 point lies
+above the monolith's own accuracy-vs-time curve.** Patience 3 for every component (S0p3, S3cap875natp3), n = 10:
+S0 86.27% / 197 s / 0.197 PFLOP; S3 83.38% / 120 s / 0.109 PFLOP. So S3 is 1.64× faster than S0 at patience 3,
+vs 1.60× at patience 10 (seed 0: 538 s vs 337 s), and the accuracy gap shrinks from 4.4 to 2.9 points. Per class,
+S3 is slower than S0p3 for cat (0.76×) and deer (0.56×).
+Against the S0 budget curve (F50), S0 interpolated at 120 s gives ~84.0% vs S3p3 83.4%: S3 is on or slightly below
+the curve. Every S3 point measured (caps 0.875/0.5/0.3 at −2.0 to −2.6 points, K=5 −0.3, patience 3 ≈ −0.6) is on
+or below it. **Interpretation:** class-aware placement trades accuracy for deletion time at about the same rate as
+simply stopping the monolithic retrain earlier. Its speed-up is real but is not an advantage over a monolith whose
+stopping rule is chosen for the time budget. Source: `summary_deletions.csv` (S0p3, S3cap875natp3; seed 0).
