@@ -76,3 +76,6 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.run_s3 --seed 1 --shards 3
 .venv/bin/python -m src.run_s3 --seed 2 --shards 3
 .venv/bin/python -m src.sisa_random --seed 1 --shards 5
+.venv/bin/python -m src.s0_budget --seed 0
+.venv/bin/python -m src.run_s0 --seed 0 --patience 3
+.venv/bin/python -m src.run_s3 --seed 0 --patience 3
