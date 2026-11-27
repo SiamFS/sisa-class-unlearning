@@ -3,17 +3,16 @@
 % against results/findings.md after seeds 1-2 (Shift 10).
 
 \subsection{What the original system really did}\label{sec:res-gate}
-Run unchanged on the M5 Pro, the original code reproduces the paper's gated system within \OldGapMin--\OldGapMax{} points (one seed; \OldAccBeforeThree\% and \OldAccBeforeFive\% before deletion for 2$\times$3 and 2$\times$5, paper 73.12\% and
-72.55\%), and the audit exposes three problems. First, the reported after-deletion accuracy counted only
-predictions the gate was confident about: \OldAcceptedFrac\% of the test images; counting every image gives
-\OldAllImagesAcc\% instead of \OldAcceptedAcc\%. Second, the cost accounting: the paper divided a full retrain of the baseline CNN by the
-\emph{per-slice} average (\OldPerSliceAvg\,s of the \OldSliceRetrain\,s the deletion took; \OldPerSliceSpeedup$\times$ here). Retraining the gate, which exactness requires, takes \OldGateRetrain\,s; end to
-end the saving is \OldEndToEndSpeedup$\times$, and the baseline keeps \OldModelOneRetain\% retain accuracy against
-\OldModelFourRetain\%. Third, the gate was never retrained, so the system was not exact---and no behavioural test
-shows it: the stale gate sends \OldStaleRoutedOwner\% of the deleted-class images to the shard that used to own the
-class, while a gate retrained without that class sends \OldRetrainedRoutedOwner\% (dogs resemble the cats that live
-there), and the deleted class has zero accuracy either way. Only the lineage of the component reveals the
-dependency, which is why R-ERASE is verified by audit and scratch equivalence.
+Run unchanged on the M5 Pro, the original code reproduces the paper's gated system within \OldGapMin--\OldGapMax{}
+points (one seed; \OldAccBeforeThree\% and \OldAccBeforeFive\% for 2$\times$3 and 2$\times$5, paper 73.12\% and
+72.55\%). The audit exposes three problems. (i) After-deletion accuracy counted only the \OldAcceptedFrac\% of test
+images the gate was confident about (\OldAcceptedAcc\%; every image: \OldAllImagesAcc\%). (ii) The speed-up divided
+a full retrain by the \emph{per-slice} average (\OldPerSliceAvg\,s of \OldSliceRetrain\,s;
+\OldPerSliceSpeedup$\times$); with the gate retraining that exactness requires (\OldGateRetrain\,s) it is
+\OldEndToEndSpeedup$\times$, and the baseline keeps \OldModelOneRetain\% retain accuracy vs.\ \OldModelFourRetain\%.
+(iii) The gate was never retrained, so the system was not exact, and no behavioural test shows it: the stale gate
+sends \OldStaleRoutedOwner\% of deleted-class images to the former owner shard, a gate retrained without the class
+\OldRetrainedRoutedOwner\%, with zero accuracy on the class either way. Only lineage reveals the dependency.
 
 \subsection{Exactness}
 The lineage audit passes for S0, S1, S2, S3 and S5 on every request and fails for S4 (its gate was trained on the
