@@ -9,7 +9,7 @@ Status: **open** / **experiment queued** / **fixed (where)** / **answered (where
 
 ## Five strongest objections
 
-### O1. Is S0 a weak, untuned baseline? Is "samples processed" a hardware-independent cost metric? — experiment queued
+### O1. Is S0 a weak, untuned baseline? Is "samples processed" a hardware-independent cost metric? — ANSWERED (seed 0; seeds 1–2 running): the objection holds
 "S3 processes 2.27 M samples vs S0's 2.34 M (3% less): the wall-clock saving comes from the gate's cheap 16×16
 samples, so the samples count mixes work items of very different cost. And nobody asks how accurate S0 is when
 given S3's time budget."
@@ -26,7 +26,7 @@ given S3's time budget."
   need no GPU.
 - Gate B is re-decided after these runs.
 
-### O2. "Useful accuracy" and "the only design" contradict the pre-registered requirements — open (waits for O1)
+### O2. "Useful accuracy" and "the only design" contradict the pre-registered requirements — fixed by the B2 rewrite (28 Nov)
 S3 fails R-UTIL at every cap and fails R-TTC at the default cap. "Only" is false without qualifiers:
 - S6 is faster and more accurate;
 - SISA on K devices in parallel is faster;
@@ -98,3 +98,8 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
   reading, and adds rows for S3 cap 0.5 and K=5 (O2, partly).
 - 28 Nov: availability claim replaced by the F15 numbers (O5, partly). S5 wording + no-BN number (O3, partly). MIA
   described as a sanity check (O4, partly). Intro C4 now says S3 misses R-UTIL, and misses R-TTC as pre-registered.
+- 28 Nov 04:20–05:00: O1 measured (F50 s0_budget, F51 patience-3 pair). An S0 stopped at S3's time budget is at
+  least as accurate at every point. Gate B moved to B2 (provisional). Paper rewritten: new subsection "Architecture
+  or stopping rule?", abstract, C2/C4, design guidance, conclusion, Pareto figure with S0's early-stopped curve, and
+  the B2 title. O2 resolved by the reframing (no "only/useful" headline left; "only" survives once, qualified by
+  "under the common recipe").
