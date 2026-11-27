@@ -12,7 +12,7 @@ runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summ
 | S3 cap 0.875 | 86.00% | 326 s | 1.66× | 0.86× (3/10 classes slower) | 2.65 ms | F26, F27 |
 | S3 cap 0.5 | 85.26% | 223 s | 2.43× | 1.22× | 2.65 ms | F32, F33 |
 | S3 cap 0.3 | 82.98% | 178 s | 3.05× | 1.62× | 2.65 ms | F33 |
-| S3 K=5 pairs (seed 0) | 77.3% | 62 s | 8.6× | 6.4× | — | F41 |
+| S3 K=5 pairs (3 seeds) | 77.45% | 61 s | 8.86× | 7.24× | — | F44 |
 | S3 K=3 (seed 0) | 85.1% | 304 s | 1.77× | 0.65× | — | F40 |
 | S3 balanced placement (seed 0) | 80.3% | 290 s | 1.86× | 1.09× | — | F39 |
 | S3 no replay (seed 0) | 21.0% | 67 s | 8.1× | 5.7× | — | F42 |
@@ -25,7 +25,7 @@ Order by deletion likelihood: E[TTC] −31% at unchanged accuracy (F34). Sequenc
 modelled for S0 (2.76×, F35). Exactness: bitwise on CPU and on MPS at full scale for 10/10 classes (F21, F37).
 
 ## Pareto analysis (retain accuracy vs mean TTC)
-Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, S3 K=5 (77.3% / 62 s), and S5 (only because its TTC
+Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, S3 K=5 (77.45% / 61 s), and S5 (only because its TTC
 is 0). S3 K=3, balanced placement and no replay are dominated by the cap sweep / K=5; SISA K=5 is dominated by S0.
 - S1 is dominated by S0 (lower accuracy and higher TTC, 2.2× the inference latency).
 - S2 is dominated by S3 at cap 0.3 (more accurate and faster).
