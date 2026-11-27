@@ -67,27 +67,34 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [ ] Abstract and conclusion: "bitwise identical" needs a qualifier (S3, seed 0, observed MPS determinism). The CPU
       proof covers all classes.
 - [ ] S6 has a "measurable membership signal" (abstract) but FORGET = pass (traceability): state both.
-- [ ] Intro and related work say routing is "almost identical": the numbers are 78.7% vs 84.0%; say "similar, 0%
+- [x] Intro and related work say routing is "almost identical": the numbers are 78.7% vs 84.0%; say "similar, 0%
       accuracy either way".
-- [ ] "Batching removes its advantage" is a simulation result: say "in simulation".
-- [ ] Macro precision mismatch: "86.00–83.0%" (\SthreeRetain 2 decimals, \SthreeCapLowRetain 1).
-- [ ] results.tex: "within noise" (P1A) → "within 1.4–2.2 points (one seed)".
-- [ ] results.tex: the per-slice sentence about the original cost accounting is garbled; give both numbers.
-- [ ] results.tex: add S6 to the audit-fail list.
-- [ ] results.tex: MPS exactness was tested for seed 0 only; say so.
+- [x] "Batching removes its advantage" is a simulation result: say "in simulation".
+- [x] Macro precision mismatch: "86.00–83.0%" (\SthreeRetain 2 decimals, \SthreeCapLowRetain 1).
+- [x] results.tex: "within noise" (P1A) → "within 1.4–2.2 points (one seed)".
+- [x] results.tex: the per-slice sentence about the original cost accounting is garbled; give both numbers.
+- [x] results.tex: add S6 to the audit-fail list.
+- [x] results.tex: MPS exactness was tested for seed 0 only; say so.
 - [ ] results.tex: SISA K=5 "less accurate" — name the comparator (vs SISA K=2; it is more accurate than S3).
       Drop "(one seed)" once seeds 1–2 land.
-- [ ] Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
+- [~] (note added; seed-0 overlap not yet disclosed) Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
       timing overlap (DECISIONS 25 Nov): disclose it, or report the build time from seeds 1–2.
-- [ ] Table I: S5 TTC is printed as "0.000" / "0.00"; use "≈0". The caption must say that ± is the std over the 30
+- [x] Table I: S5 TTC is printed as "0.000" / "0.00"; use "≈0". The caption must say that ± is the std over the 30
       deletions (pools class and seed variance).
-- [ ] Tradeoff table: E[TTC] speed-up uses S0's own Zipf-weighted TTC (528 s); say so in the caption.
-- [ ] architecture.tex: "the paper's Eq. 3" → cite mahi2026sisa. Tie ρ_max to "cap 0.875/0.5/0.3".
-- [ ] method.tex: CPU proof data sizes; scratch-vs-scratch only for 2 classes; S5 sequences promised but not
+- [x] Tradeoff table: E[TTC] speed-up uses S0's own Zipf-weighted TTC (528 s); say so in the caption.
+- [~] (Eq. 3 cited; ρ_max still open) architecture.tex: "the paper's Eq. 3" → cite mahi2026sisa. Tie ρ_max to "cap 0.875/0.5/0.3".
+- [~] (sizes + hyperparameter scope done; scratch-vs-scratch, S5 sequences open) method.tex: CPU proof data sizes; scratch-vs-scratch only for 2 classes; S5 sequences promised but not
       reported (F23); hyperparameters were chosen on earlier runs that saw all classes (say that the exactness claim
       covers training, not hyperparameter selection).
-- [ ] discussion.tex: "Three of the four problems": the results list three, so the fourth is unnamed.
+- [x] discussion.tex: "Three of the four problems": the results list three, so the fourth is unnamed.
 - [ ] R2.6 (existing methods): only fine-tuning is run. Either justify it or run SCRUB on the S0 checkpoints (~1 GPU-h).
 - [ ] R2.5 ("almost trivial"): lead the introduction with the non-obvious results (F27 slower-than-retrain classes; F3
       invisible stale gate).
 - [ ] Remove "PROVISIONAL DRAFT" comments once each section has been re-checked.
+
+## Fix log
+- 28 Nov: Table I shows training FLOPs instead of samples (F48) and a store column. The traceability table checks
+  R-TTC as pre-registered (wall AND samples; this had silently been wall-clock only), with a dagger for the FLOPs
+  reading, and adds rows for S3 cap 0.5 and K=5 (O2, partly).
+- 28 Nov: availability claim replaced by the F15 numbers (O5, partly). S5 wording + no-BN number (O3, partly). MIA
+  described as a sanity check (O4, partly). Intro C4 now says S3 misses R-UTIL, and misses R-TTC as pre-registered.
