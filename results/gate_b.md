@@ -12,6 +12,11 @@ runs (placement balanced, K=3/5, no replay, SISA K=5) are in. All numbers: `summ
 | S3 cap 0.875 | 86.00% | 326 s | 1.66× | 0.86× (3/10 classes slower) | 2.65 ms | F26, F27 |
 | S3 cap 0.5 | 85.26% | 223 s | 2.43× | 1.22× | 2.65 ms | F32, F33 |
 | S3 cap 0.3 | 82.98% | 178 s | 3.05× | 1.62× | 2.65 ms | F33 |
+| S3 K=5 pairs (seed 0) | 77.3% | 62 s | 8.6× | 6.4× | — | F41 |
+| S3 K=3 (seed 0) | 85.1% | 304 s | 1.77× | 0.65× | — | F40 |
+| S3 balanced placement (seed 0) | 80.3% | 290 s | 1.86× | 1.09× | — | F39 |
+| S3 no replay (seed 0) | 21.0% | 67 s | 8.1× | 5.7× | — | F42 |
+| S1 SISA random K=5 (seed 0) | 86.5% | 588 s (136 s on 5 devices) | 0.91× | 0.69× | — | F43 |
 | S2 (no learned router) | 68.4% | ~284 s | ~1.9× | — | 4.0 ms | F7 |
 | S5 ARCANE-style (ours) | 14.0% | ≈0 s | — | — | 16.1 ms | F29, F11 |
 | *S6 fine-tune (APPROXIMATE, not on the exact frontier)* | *90.44%* | *46 s* | *11.8×* | — | *1.8 ms* | F38 |
@@ -20,7 +25,8 @@ Order by deletion likelihood: E[TTC] −31% at unchanged accuracy (F34). Sequenc
 modelled for S0 (2.76×, F35). Exactness: bitwise on CPU and on MPS at full scale for 10/10 classes (F21, F37).
 
 ## Pareto analysis (retain accuracy vs mean TTC)
-Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, and S5 (only because its TTC is 0).
+Non-dominated exact designs: S0, S3 at caps 0.875 / 0.5 / 0.3, S3 K=5 (77.3% / 62 s), and S5 (only because its TTC
+is 0). S3 K=3, balanced placement and no replay are dominated by the cap sweep / K=5; SISA K=5 is dominated by S0.
 - S1 is dominated by S0 (lower accuracy and higher TTC, 2.2× the inference latency).
 - S2 is dominated by S3 at cap 0.3 (more accurate and faster).
 - S3 occupies the whole middle of the frontier: it is the only design with TTC well below S0 and accuracy above 80%.
@@ -46,4 +52,5 @@ Title (pending final verdict): option 1 in `reviews/title_options.md` (default B
 - S6 landed (F38): it dominates every exact design (90.44% / 46 s) but fails the lineage audit 30/30 and has a
   measurable residual MIA signal (+0.034 AUC vs S0, 27/30 paired). The verdict stands ONLY with "exact" in the regime;
   the paper must say plainly that without an exactness requirement fine-tuning is the better choice.
-- Design-space runs (K=3/5, balanced placement, no replay) may move the S3 frontier; update the table above.
+- Design-space seed 0 landed (F39-F43): it strengthens B1 — class-aware placement now spans the frontier from 86% / 326 s
+  to 77% / 62 s, the only exact designs between S0 and S5. Seeds 1-2 queued; re-check once they land.
