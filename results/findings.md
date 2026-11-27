@@ -296,3 +296,8 @@ F44. **K=5 at 3 seeds confirms F41:** retain 77.45% (95% CI ±0.58, n = 30), mea
 same seeds, worst-case per-class speed-up 7.24× (no class slower than S0), MIA AUC 0.497, lineage audit OK 30/30.
 Gate is essential here: max-softmax routing over 5 shards gives 11.1% (S2), cosine 21.6%. Source: `summary_systems.csv`
 (S3cap875natK5sem), macros `DsKfive*`.
+
+## Group no-replay seeds 1–2 (27 Nov, Shift 3; supersedes F42 numbers)
+F45. **No replay at 3 seeds confirms F42:** retain 21.0% (n = 30), mean TTC 66 s (8.25× vs S0, worst case 5.62×).
+Replay is what makes sequential slicing usable; the collapse is seed-stable. Source: `summary_systems.csv`
+(S3cap0nat), macros `DsNoReplay*`.
