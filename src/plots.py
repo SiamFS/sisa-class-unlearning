@@ -75,7 +75,7 @@ def pareto(G):
                         textcoords="offset points", color=INK2, fontsize=6)
     # S0 stopped at an epoch budget (src.s0_budget; self-review O1): the monolith's own accuracy-vs-time curve
     bud = []
-    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__*.json")):
+    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__resnet20mono_plateau_trunc__*.json")):
         bud += [(p["epochs"], p["ttc_seconds"], p["retain_acc"]) for p in json.loads(f.read_text())["points"]]
     if bud:
         B = pd.DataFrame(bud, columns=["E", "ttc", "ret"]).groupby("E").mean().reset_index()

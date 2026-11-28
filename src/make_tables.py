@@ -79,7 +79,7 @@ def s0_budget(G, macros, raw=None):
     For each S3 point, the largest budget whose mean TTC (same seeds) does not exceed S3's mean TTC."""
     raw = raw or ROOT / "results" / "raw"
     pts = []
-    for f in sorted(raw.glob("cifar10__S0budget__*.json")):
+    for f in sorted(raw.glob("cifar10__S0budget__resnet20mono_plateau_trunc__*.json")):
         d = json.loads(f.read_text())
         seed = int(f.stem.rsplit("__s", 1)[1])
         for p in d["points"]:
@@ -133,7 +133,7 @@ def stopping_rule(macros):
     macros["PtenGap"] = fmt(s0.retain_acc.mean() - s3.retain_acc.mean(), 1, True)
     # S0 early-stopped curve (s0_budget, same seeds) interpolated at S3p3's TTC
     pts = []
-    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__*.json")):
+    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__resnet20mono_plateau_trunc__*.json")):
         if int(f.stem.rsplit("__s", 1)[1]) in seeds:
             pts += [(p["epochs"], p["ttc_seconds"], p["retain_acc"]) for p in json.loads(f.read_text())["points"]]
     if pts:
