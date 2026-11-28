@@ -372,3 +372,9 @@ S0p3 86.4% / 204 s, S3p3 83.5% / 130 s → S3 is 1.57× faster (vs 1.66× at pat
 (vs −4.4). It is slower than S0p3 in 7/30 deletions, and S0 is more accurate in 28/30. The S0 early-stopped curve
 (F50, 3 seeds), interpolated at 130 s, gives 84.6% vs S3p3's 83.5%: still below the curve. The verdict is unchanged.
 Source: macros `Pthree*`, `BudgetAtPthree`; `summary_deletions.csv` (S0p3, S3cap875natp3).
+
+## SISA K=5 at 3 seeds; K=5 inference (28 Nov, Shift 4; supersedes F43 numbers)
+F52. **SISA K=5 at 3 seeds confirms F43:** retain 86.4% (n = 30), mean TTC 611 s (0.89× vs S0, worst 0.71×); ideal
+5-device makespan 148 s. **K=5 inference** (`raw/bench__inference__K5.json`): S3 with K=5 has batch-1 latency 2.73 ms
+and 27.2k img/s at batch 1000 (S0 1.80 ms / 35.1k), so it passes R-LAT. Random SISA with 5 shards: 9.02 ms /
+7.2k (fails). Storage 5.5 MB of models. Source: macros `DsSisaKfive*`, traceability row "S3 K=5".
