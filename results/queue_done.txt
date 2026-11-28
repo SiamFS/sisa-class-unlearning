@@ -89,3 +89,11 @@ bash scripts/p1a_repro.sh 2 3 dog solo
 .venv/bin/python -m src.bench_inference --shards 5
 .venv/bin/python -m src.s0_budget_seq --seed 0
 .venv/bin/python -m src.s0_budget_seq --seed 1
+.venv/bin/python -m src.s0_budget_seq --seed 2
+.venv/bin/python -m src.s0_budget --seed 0 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 0 --shards 5 --patience 3
+.venv/bin/python -m src.run_s3 --seed 0 --shards 5 --replay-cap 0.5
+.venv/bin/python -m src.s0_budget --seed 1 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 1 --shards 5 --patience 3
+.venv/bin/python -m src.s0_budget --seed 2 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 2 --shards 5 --patience 3
