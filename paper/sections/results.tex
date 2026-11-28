@@ -66,7 +66,7 @@ its smaller largest shard bounds the worst case (\DsBalWorstSpeedup$\times$). Sh
 towards per-class placement: with $K=3$ only the vehicle requests get cheaper and the six-class shard still sets the
 worst case (\DsKthreeWorstSpeedup$\times$), while $K=5$ class pairs answer every request in about a minute
 (\DsKfiveTTC\,s, \DsKfiveSpeedup$\times$) at \DsKfiveRetain\%, a point no other design at the common recipe reaches (but see Section~\ref{sec:res-stop}). Random SISA
-with five shards (\DsSisaKfiveSeeds{} seeds) is less accurate (\DsSisaKfiveRetain\%) and no cheaper on one device (\DsSisaKfiveTTC\,s); with five
+with five shards (\DsSisaKfiveSeeds{} seeds) is less accurate than with two (\DsSisaKfiveRetain\% vs.\ \SoneRetain\%, still above S3) and no cheaper on one device (\DsSisaKfiveTTC\,s); with five
 devices in parallel it would take \DsSisaKfiveParTTC\,s.
 
 \input{tables/tradeoff}

@@ -64,9 +64,9 @@ must be verified (P4.6 rules).
 Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after Milestone 2.
 
 ## Smaller items (to fix; ✓ = done)
-- [ ] Abstract and conclusion: "bitwise identical" needs a qualifier (S3, seed 0, observed MPS determinism). The CPU
+- [x] (29 Nov) Abstract and conclusion: "bitwise identical" needs a qualifier (S3, seed 0, observed MPS determinism). The CPU
       proof covers all classes.
-- [ ] S6 has a "measurable membership signal" (abstract) but FORGET = pass (traceability): state both.
+- [x] (results.tex S6 paragraph states both) S6 has a "measurable membership signal" (abstract) but FORGET = pass (traceability): state both.
 - [x] Intro and related work say routing is "almost identical": the numbers are 78.7% vs 84.0%; say "similar, 0%
       accuracy either way".
 - [x] "Batching removes its advantage" is a simulation result: say "in simulation".
@@ -75,7 +75,7 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [x] results.tex: the per-slice sentence about the original cost accounting is garbled; give both numbers.
 - [x] results.tex: add S6 to the audit-fail list.
 - [x] results.tex: MPS exactness was tested for seed 0 only; say so.
-- [ ] results.tex: SISA K=5 "less accurate" — name the comparator (vs SISA K=2; it is more accurate than S3).
+- [x] (29 Nov) results.tex: SISA K=5 "less accurate" — name the comparator (vs SISA K=2; it is more accurate than S3).
       Drop "(one seed)" once seeds 1–2 land.
 - [x] Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
       timing overlap (DECISIONS 25 Nov): disclose it, or report the build time from seeds 1–2.

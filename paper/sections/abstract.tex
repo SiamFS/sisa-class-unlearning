@@ -7,7 +7,7 @@ define requirements for erasure, utility, time-to-compliance, storage and latenc
 (lineage audit, comparison with a from-scratch build, forget/retain accuracy, membership inference). On CIFAR-10 with
 one ResNet-20 backbone, all ten classes, three seeds and one Apple M5 Pro, we compare monolithic retraining, SISA with
 random placement, class-aware sequential slicing with replay and a router (ours), an ARCANE-style per-class design and
-approximate fine-tuning. For all ten classes the unlearned system is bitwise identical to a from-scratch build. Under
+approximate fine-tuning. For all ten classes the unlearned system is bitwise identical to a from-scratch build (proven on CPU; observed on the GPU for one seed). Under
 a common training recipe, class-aware placement answers requests faster than retraining (\SthreeSpeedup$\times$ at
 \SthreeRetain\% to \DsKfiveSpeedup$\times$ at \DsKfiveRetain\% retain accuracy, vs.\ \SzeroRetain\%), but a monolithic retrain stopped
 at the same time budget is at least as accurate at every operating point we measured: placement trades accuracy for
