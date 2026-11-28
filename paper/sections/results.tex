@@ -19,11 +19,10 @@ The lineage audit passes for S0, S1, S2, S3 and S5 on every request and fails fo
 deleted class) and S6 (its trunk was). The exactness test passes on deterministic CPU kernels for all \CpuProofClasses{} classes: every
 parameter, buffer and prediction of the unlearned system equals that of a scratch build, and the negative controls
 behave as required (S4's gate differs from the scratch gate; the shard that never held the class is bit-identical
-to the original). At full scale on the MPS accelerator, the planned statistical test turned out to be unnecessary:
-for all \MpsTestedClasses{} classes (S3, seed 0), the unlearned system and independent scratch builds agree on every test
-prediction and on every weight (largest difference \MpsMaxWeightDiff), and two scratch builds agree with each other
-exactly. This determinism was observed with our software versions; PyTorch does not guarantee it in general, which is
-why the procedure keeps the scratch-vs-scratch comparison as its criterion.
+to the original). At full scale on the MPS GPU, for all \MpsTestedClasses{} classes (S3, seed 0), the unlearned system
+and independent scratch builds agree on every test prediction and weight (largest difference \MpsMaxWeightDiff), as do
+two scratch builds. PyTorch does not guarantee this determinism, so the procedure keeps the scratch-vs-scratch
+comparison as its criterion.
 
 \subsection{Main comparison}
 Table~\ref{tab:main} compares the systems over all ten deleted classes. The monolithic reference S0 keeps
