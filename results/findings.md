@@ -393,3 +393,11 @@ F53 FINAL (29 Nov 00:50, 3 seeds x 3 orders = 9 sequences, 45 steps). Mean-budge
 cumulative vs S3 983 s, mean step retain 90.1% vs 88.8%, S0 more accurate in 37/45 steps. Stricter per-sequence
 reading (largest E with S0 cum <= that sequence's S3 cum; E=10-20, fits in 9/9): S0 89.4% vs 88.8%, 30/45 steps.
 Slice reuse across request sequences does not beat a stopped monolith under either reading. Macros SeqBudget*, SeqRunBudget*.
+
+## F54 (29 Nov 01:25, seed 0 only; seeds 1-2 queued) — tight-deadline regime: placement wins only below ~35 s
+`s0_budget --budgets 1,2,3,4` vs `run_s3 --shards 5 --patience 3`, seed 0, 10 classes.
+S3 K=5 p3: 28.4 s mean TTC (18-40 s), 73.8% retain. Stopped S0: E=1 9 s 57.0%, E=2 19 s 65.6%, E=3 28 s 70.0%,
+E=4 37 s 75.7%. At equal mean time (E=3) S3 is +3.8 points and more accurate in 8/10 paired deletions; one epoch
+later S0 is ahead in 10/10. So class-aware placement has a narrow winning regime: deadlines of about 5% of a full
+retrain at ~74% accuracy. Early-epoch S0 accuracy is noisy (60.6-73.5% at E=3), so wait for seeds 1-2.
+Source: raw/cifar10__S0budget__resnet20mono_plateau_trunc_E1-2-3-4__*, raw/cifar10__S3cap875natK5semp3__*.
