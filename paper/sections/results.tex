@@ -110,7 +110,8 @@ picture: one retrain of S0 serves any number of requests, while S3's cost grows 
 overestimates measured single-request TTC by \WlModelBias\%, so these S3 figures are pessimistic. These figures use the full-schedule S0. Retrained after every request but stopped after \SeqBudgetE{} epochs
 (Section~\ref{sec:res-stop}), the monolith serves the same five-request sequences in \SeqBudgetCum\,s at
 \SeqBudgetRetain\% mean retain accuracy against S3's \SeqBudgetSthreeCum\,s at \SeqBudgetSthreeRetain\% (more accurate in
-\SeqBudgetWins{} of \SeqBudgetPairs{} steps): slice reuse does not change the verdict.
+\SeqBudgetWins{} of \SeqBudgetPairs{} steps); matching the budget per sequence (\SeqRunBudgetEmin--\SeqRunBudgetEmax{} epochs)
+it still has \SeqRunBudgetRetain\% and wins \SeqRunBudgetWins{} of \SeqRunBudgetPairs{}: slice reuse does not change the verdict.
 
 \subsection{Requirement traceability}
 \input{tables/traceability}

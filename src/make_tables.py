@@ -168,6 +168,19 @@ def seq_budget(macros):
     macros["SeqBudgetRetain"] = fmt(d.s0_ret.mean(), 1, True); macros["SeqBudgetSthreeRetain"] = fmt(d.s3_ret.mean(), 1, True)
     macros["SeqBudgetWins"] = str(int((d.s0_ret > d.s3_ret).sum())); macros["SeqBudgetPairs"] = str(len(d))
     print("seq budget:", E, cum.to_dict(), d.s0_ret.mean(), d.s3_ret.mean())
+    # stricter reading: per-run budget, E_run = largest E with S0 cum <= that run's S3 cum (smallest E if none fits)
+    rc = R.groupby(["run", "E"])[["s0_ttc", "s3_ttc"]].sum().reset_index()
+    pick, fit = {}, 0
+    for run, g in rc.groupby("run"):
+        ok = g[g.s0_ttc <= g.s3_ttc]
+        fit += bool(len(ok))
+        pick[run] = int(ok.E.max()) if len(ok) else int(g.E.min())
+    m = R[[pick[r] == e for r, e in zip(R.run, R.E)]]
+    macros["SeqRunBudgetFit"] = str(fit)
+    macros["SeqRunBudgetEmin"] = str(min(pick.values())); macros["SeqRunBudgetEmax"] = str(max(pick.values()))
+    macros["SeqRunBudgetRetain"] = fmt(m.s0_ret.mean(), 1, True)
+    macros["SeqRunBudgetWins"] = str(int((m.s0_ret > m.s3_ret).sum())); macros["SeqRunBudgetPairs"] = str(len(m))
+    print("seq budget per run:", pick, m.s0_ret.mean(), m.s3_ret.mean())
 
 
 def exactness(macros):
