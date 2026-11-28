@@ -1,0 +1,175 @@
+{
+  "exp_id": "cifar10__S0budgetseq__order0_steps5__del-horse-frog-bird-cat-ship__s1",
+  "git_commit": "e36ad6ba046e98c2980604086cae0113dbe5a795",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-28T11:50:01+0600",
+  "recipe": {
+    "batch_size": 64,
+    "lr": 0.0008,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.15,
+    "max_epochs": 20,
+    "min_epochs": 20,
+    "patience": 10,
+    "min_delta": 0.001,
+    "plateau_factor": 0.5,
+    "plateau_patience": 3,
+    "augment": true
+  },
+  "source_sequence": "cifar10__seqS3__order0_steps5__del-horse-frog-bird-cat-ship__s1.json",
+  "budgets_epochs": [
+    10,
+    15,
+    20
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "deleted": [
+        7
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 98.12926725196303,
+          "retain_acc": 0.8119999766349792,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 146.65420621099474,
+          "retain_acc": 0.8539999723434448,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 195.33816808600386,
+          "retain_acc": 0.8614444732666016,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "deleted": [
+        7,
+        6
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 86.80931516899727,
+          "retain_acc": 0.8355000019073486,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 130.07011254600366,
+          "retain_acc": 0.8539999723434448,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 173.33263879601145,
+          "retain_acc": 0.8539999723434448,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "deleted": [
+        7,
+        6,
+        2
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 75.98613779099833,
+          "retain_acc": 0.8560000061988831,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 113.96585483300441,
+          "retain_acc": 0.8571428656578064,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 151.9709263750119,
+          "retain_acc": 0.8925714492797852,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "deleted": [
+        7,
+        6,
+        2,
+        3
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 65.05768358401838,
+          "retain_acc": 0.89083331823349,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 97.46966546004114,
+          "retain_acc": 0.9246666431427002,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 130.12273196103342,
+          "retain_acc": 0.9353333115577698,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "deleted": [
+        7,
+        6,
+        2,
+        3,
+        8
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 54.2589107099775,
+          "retain_acc": 0.9089999794960022,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 81.24463804397965,
+          "retain_acc": 0.9233999848365784,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 108.30813616797968,
+          "retain_acc": 0.9398000240325928,
+          "forget_acc_max": 0.0
+        }
+      ]
+    }
+  ]
+}
