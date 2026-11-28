@@ -77,7 +77,7 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [x] results.tex: MPS exactness was tested for seed 0 only; say so.
 - [ ] results.tex: SISA K=5 "less accurate" — name the comparator (vs SISA K=2; it is more accurate than S3).
       Drop "(one seed)" once seeds 1–2 land.
-- [~] (note added; seed-0 overlap not yet disclosed) Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
+- [x] Table I: S2/S4 TTC and samples are derived from S3 (DECISIONS 26 Nov), not measured; add a note. Seed-0 S3
       timing overlap (DECISIONS 25 Nov): disclose it, or report the build time from seeds 1–2.
 - [x] Table I: S5 TTC is printed as "0.000" / "0.00"; use "≈0". The caption must say that ± is the std over the 30
       deletions (pools class and seed variance).
@@ -87,8 +87,8 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
       reported (F23); hyperparameters were chosen on earlier runs that saw all classes (say that the exactness claim
       covers training, not hyperparameter selection).
 - [x] discussion.tex: "Three of the four problems": the results list three, so the fourth is unnamed.
-- [ ] R2.6 (existing methods): only fine-tuning is run. Either justify it or run SCRUB on the S0 checkpoints (~1 GPU-h).
-- [ ] R2.5 ("almost trivial"): lead the introduction with the non-obvious results (F27 slower-than-retrain classes; F3
+- [x] (one clause in method.tex: SCRUB/SalUn would not pass a lineage audit either) R2.6 (existing methods): only fine-tuning is run. Either justify it or run SCRUB on the S0 checkpoints (~1 GPU-h).
+- [x] (B2 reframing leads with the non-obvious results) R2.5 ("almost trivial"): lead the introduction with the non-obvious results (F27 slower-than-retrain classes; F3
       invisible stale gate).
 - [ ] Remove "PROVISIONAL DRAFT" comments once each section has been re-checked.
 
