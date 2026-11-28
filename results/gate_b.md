@@ -1,4 +1,4 @@
-# Gate B (PROMPT.md §7) — PROVISIONAL draft, 27 Nov 2026 (Shift 3); REVISED 28 Nov 03:20 -> B3
+# Gate B (PROMPT.md §7) — VERDICT B2 (28 Nov 06:25, Shift 4); history: B1 provisional 27 Nov -> B3 03:20 -> B2
 
 ## 28 Nov update: verdict moved from B1 to B3 (mixed)
 F50 (self-review O1): S0 stopped at S3's time budget is more accurate than S3 at caps 0.875 / 0.5 / 0.3
@@ -84,3 +84,13 @@ Title (pending final verdict): option 1 in `reviews/title_options.md` (default B
   the paper must say plainly that without an exactness requirement fine-tuning is the better choice.
 - Design-space seed 0 landed (F39-F43): it strengthens B1 — class-aware placement now spans the frontier from 86% / 326 s
   to 77% / 62 s, the only exact designs between S0 and S5. Seeds 1-2 queued; re-check once they land.
+
+### 28 Nov 06:25 — VERDICT: B2
+F50 at 3 seeds: the early-stopped S0 is more accurate than S3 in 30/30, 28/30 and 30/30 paired deletions at caps
+0.875/0.5/0.3 (+1.7 to +2.8 points, p ≤ 2.4e-6) within S3's time, and ties K=5 (16/30, p = 0.97) in 18% less time.
+Class-aware placement is dominated, or matched at best, by a budget-aware monolithic retrain in every measured regime.
+F51 (patience-3 pair) seeds 1–2 are still running, as a robustness check only; they can change the size of the
+"same rule" speed-up, not the verdict, because the S0 curve already lies above S3p3 on seed 0.
+Paper: design-space and V&V study, B2 title (option 4). The data support this version (see the list above), so no
+NEEDS_USER. The author should know that the headline changed from "our design wins in a regime" to "placement buys
+time at the rate of early stopping; here is what each component costs and how to verify it" (SHIFT_REPORT).

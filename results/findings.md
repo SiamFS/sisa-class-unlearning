@@ -355,3 +355,14 @@ the curve. Every S3 point measured (caps 0.875/0.5/0.3 at −2.0 to −2.6 point
 or below it. **Interpretation:** class-aware placement trades accuracy for deletion time at about the same rate as
 simply stopping the monolithic retrain earlier. Its speed-up is real but is not an advantage over a monolith whose
 stopping rule is chosen for the time budget. Source: `summary_deletions.csv` (S0p3, S3cap875natp3; seed 0).
+
+F50 at 3 seeds (28 Nov 06:20; supersedes the seed-0 numbers). S0 stopped after E epochs, n = 30 per E:
+E=5 77.5% / 50 s; 7: 80.3% / 70 s; 10: 82.9% / 100 s; 15: 85.7% / 149 s; 20: 87.0% / 199 s; 24: 87.9% / 239 s;
+30: 88.8% / 298 s; 35: 89.6% / 348 s. Against S3 at budget ≤ S3's mean TTC, paired by (seed, class):
+- cap 0.875: +2.78 points (S0 better in 30/30, Wilcoxon p = 1.7e-6);
+- cap 0.5: +1.72 (28/30, p = 2.4e-6);
+- cap 0.3: +2.73 (30/30, p = 1.9e-9);
+- K=5: +0.02 (16/30, p = 0.97), a tie, with S0 at 50 s vs 61 s.
+
+**Robust: no S3 operating point is above the early-stopped monolith.** Source: `raw/cifar10__S0budget__*`, macros
+`Budget*` (make_tables.s0_budget).

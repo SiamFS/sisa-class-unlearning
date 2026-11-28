@@ -105,6 +105,10 @@ def s0_budget(G, macros, raw=None):
         macros[f"Budget{key}Epochs"] = str(int(b.E)); macros[f"Budget{key}TTC"] = fmt(b.ttc, 0)
         macros[f"Budget{key}Retain"] = fmt(b.retain, 1, True); macros[f"Budget{key}SthreeRetain"] = fmt(ret, 1, True)
         macros[f"Budget{key}SthreeTTC"] = fmt(ttc, 0); macros[f"Budget{key}Gap"] = fmt(b.retain - ret, 1, True)
+        pa = P[P.E == b.E].set_index(["seed", "deleted"]).retain  # paired by (seed, deleted class)
+        pb = d.set_index(["seed", "cls"]).retain_acc
+        j = pa.index.intersection(pb.index)
+        macros[f"Budget{key}Wins"] = str(int((pa[j] > pb[j]).sum())); macros[f"Budget{key}Pairs"] = str(len(j))
         out.append((key, sysn, ttc, ret, int(b.E), b.ttc, b.retain))
     print(curve.to_string(index=False)); print(out)
     return curve, out

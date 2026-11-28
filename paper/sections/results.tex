@@ -77,17 +77,17 @@ devices in parallel it would take \DsSisaKfiveParTTC\,s.
 \includegraphics[width=\columnwidth]{../figs/pareto.pdf}
 \caption{Retain accuracy vs.\ time-to-compliance (mean over classes and seeds; bars: std). The dashed line is S3's
 replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875); the solid line is S0's retrain stopped after 5--35
-epochs (best-validation checkpoint; \BudgetSeeds{} seed(s)). S2 and
+epochs (best-validation checkpoint; \BudgetSeeds{} seeds). S2 and
 S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
 
 \subsection{Architecture or stopping rule?}\label{sec:res-stop}
 Every model above trains to early stopping with patience 10, as pre-registered, and that rule spends a long tail on
-the last point. Two experiments separate the saving of the architecture from that of the recipe (\BudgetSeeds{}
-seed(s) so far). First, the same S0 retrain evaluated after a fixed number of epochs (Fig.~\ref{fig:pareto}, solid
+the last point. Two experiments separate the saving of the architecture from that of the recipe. First, the same S0 retrain evaluated after a fixed number of epochs (Fig.~\ref{fig:pareto}, solid
 line): stopped within S3's TTC it keeps \BudgetHighRetain\% (\BudgetHighTTC\,s; S3 \BudgetHighSthreeRetain\% in
 \BudgetHighSthreeTTC\,s), within cap 0.5's \BudgetMidRetain\% (S3 \BudgetMidSthreeRetain\%) and within cap 0.3's
-\BudgetLowRetain\% (S3 \BudgetLowSthreeRetain\%); at $K=5$ the two tie (\BudgetKfiveRetain\% in \BudgetKfiveTTC\,s vs.\
+\BudgetLowRetain\% (S3 \BudgetLowSthreeRetain\%), more accurate in \BudgetHighWins, \BudgetMidWins{} and
+\BudgetLowWins{} of \BudgetHighPairs{} paired deletions; at $K=5$ the two tie (\BudgetKfiveRetain\% in \BudgetKfiveTTC\,s vs.\
 \BudgetKfiveSthreeRetain\% in \BudgetKfiveSthreeTTC\,s). Second, the same shorter rule (patience 3) for every component
 of both systems: S3 stays \PthreeSpeedup$\times$ faster than S0 (\PtenSpeedup$\times$ at patience 10) and loses
 \PthreeGap{} instead of \PtenGap{} points, yet in its \SthreePthreeTTC\,s the stopped monolith reaches
