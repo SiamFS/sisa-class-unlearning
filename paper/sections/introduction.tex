@@ -33,7 +33,8 @@ spectrum: monolithic retraining, SISA with random placement, our class-aware pla
 and per-class placement in the style of ARCANE~\cite{yan2022arcane}. Under a common recipe, class-aware placement is
 the only exact design that answers requests faster than retraining at more than 80\% accuracy
 (\SthreeSpeedup--\DsKfiveSpeedup$\times$), with the replay cap, slice order and shard count as knobs. But a monolithic
-retrain stopped at the same time budget is at least as accurate: placement buys time at the rate of early stopping.
+retrain stopped at the same time budget is at least as accurate, except under deadlines of about \TightFracSzero\% of a full retrain:
+placement buys time at the rate of early stopping.
 \item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
 lineage audit, bitwise comparison with a from-scratch build, forget/retain accuracy and membership inference. The
 unlearned system is bitwise identical to a scratch build for all ten classes, on CPU and at full scale on the GPU. We also show why behavioural tests alone are insufficient: a router that saw the deleted class

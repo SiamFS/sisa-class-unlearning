@@ -212,6 +212,10 @@ def tight_deadline(macros):
         macros[f"Tight{tag}E"] = str(e); macros[f"Tight{tag}TTC"] = fmt(np.mean([P[e][k][0] for k in j]), 0)
         macros[f"Tight{tag}Retain"] = fmt(np.mean([P[e][k][1] for k in j]), 1, True)
         macros[f"Tight{tag}Wins"] = str(sum(S[k][1] > P[e][k][1] for k in j))  # S3 more accurate
+    macros["TightGap"] = fmt(np.mean([S[k][1] for k in j]) - np.mean([P[E][k][1] for k in j]), 1, True)
+    D = pd.read_csv(ROOT / "results" / "summary_deletions.csv")
+    s0 = D[(D.system == "S0") & (D["mode"] == "gate") & D.seed.isin({k[0] for k in j})].ttc_s.mean()
+    macros["TightFracSzero"] = fmt(st / s0, 0, True)  # deadline as % of a full-schedule S0 retrain
     print("tight deadline:", {k: v for k, v in macros.items() if k.startswith("Tight")})
 
 

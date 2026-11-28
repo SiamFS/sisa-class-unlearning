@@ -5,7 +5,7 @@
 cheaper recipe (Section~\ref{sec:res-stop}). The first decision is whether erasure must be exact: if an approximate
 guarantee suffices, fine-tuning (S6) is faster and more accurate than any exact design we measured. If it must be
 exact, retrain a monolithic model and choose its stopping rule from the target TTC: on CIFAR-10 that matched or beat
-every class-aware operating point, and random-placement SISA gives no saving on class requests at twice the inference
+every class-aware operating point but the tightest deadline (about half a minute), and random-placement SISA gives no saving on class requests at twice the inference
 cost. Class-aware placement is the design that makes per-class requests cheaper than a \emph{full} retrain, with the
 replay cap, slice order and shard count as knobs (Table~\ref{tab:tradeoff}); slice reuse across five-request
 streams did not lift it above a stopped monolith either; whether larger models or class counts do, we did not test. Whatever the

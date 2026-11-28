@@ -103,3 +103,9 @@ time at the rate of early stopping; here is what each component costs and how to
 Last regime under test: very tight deadlines (< 50 s, below S0's 5-epoch point). Queued: monolith after 1–4 epochs
 vs S3 K=5 at patience 3. If S3 K=5 lies above the monolith curve there, B2 gets one narrow positive regime ("only
 for deadlines shorter than ~5 monolith epochs"); the verdict stays B2.
+
+### 29 Nov 02:05 — F54 at 3 seeds: B2 stands, with one narrow positive regime
+S3 K=5 patience 3 answers in 29 s (5% of a full S0 retrain) at 73.9%; S0 stopped after 3 epochs (29 s) has 70.8%;
+S3 more accurate in 28/30 paired deletions. One epoch later (38 s) S0 has 75.3% (S3 ahead in only 6/30). So
+class-aware placement lies above the monolith curve only for deadlines of about half a minute at ~74% accuracy.
+Verdict unchanged (B2). Abstract/intro/results/discussion/conclusion now say "except the tightest deadline" (macros Tight*).

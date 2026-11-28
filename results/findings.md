@@ -401,3 +401,6 @@ E=4 37 s 75.7%. At equal mean time (E=3) S3 is +3.8 points and more accurate in 
 later S0 is ahead in 10/10. So class-aware placement has a narrow winning regime: deadlines of about 5% of a full
 retrain at ~74% accuracy. Early-epoch S0 accuracy is noisy (60.6-73.5% at E=3), so wait for seeds 1-2.
 Source: raw/cifar10__S0budget__resnet20mono_plateau_trunc_E1-2-3-4__*, raw/cifar10__S3cap875natK5semp3__*.
+F54 FINAL (29 Nov 02:05, 3 seeds, 30 paired deletions): S3 K=5 p3 29 s / 73.9% vs S0 E=3 29 s / 70.8% (S3 ahead
+28/30, +3.1 points); S0 E=4 38 s / 75.3% (S3 ahead 6/30). Deadline = 5% of a full-schedule S0 retrain. The only
+measured regime where class-aware placement beats a stopped monolith. Macros Tight* (make_tables.tight_deadline).

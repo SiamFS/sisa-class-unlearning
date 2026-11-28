@@ -91,7 +91,10 @@ line): stopped within S3's TTC it keeps \BudgetHighRetain\% (\BudgetHighTTC\,s; 
 of both systems: S3 stays \PthreeSpeedup$\times$ faster than S0 (\PtenSpeedup$\times$ at patience 10) and loses
 \PthreeGap{} instead of \PtenGap{} points, yet in its \SthreePthreeTTC\,s the stopped monolith reaches
 \BudgetAtPthree\% against S3's \SthreePthreeRetain\%. Class-aware placement therefore makes class requests cheaper at
-about the exchange rate of early stopping: no S3 point we measured lies above the monolith's own accuracy--time curve.
+about the exchange rate of early stopping. The one exception is the tightest deadline: with patience 3, $K=5$ answers in
+\TightSthreeTTC\,s (\TightFracSzero\% of a full retrain) at \TightSthreeRetain\%, while the monolith has \TightRetain\% after \TightE{} epochs
+(\TightTTC\,s; S3 ahead in \TightWins{} of \TightPairs), but one epoch later (\TightNextTTC\,s) \TightNextRetain\%. No other S3 point lies above
+the monolith's accuracy--time curve.
 A deployment that only needs faster exact compliance should shorten the retrain before it changes the architecture.
 
 \subsection{Request streams}\label{sec:res-streams}

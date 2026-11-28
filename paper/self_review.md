@@ -98,6 +98,7 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
   reading, and adds rows for S3 cap 0.5 and K=5 (O2, partly).
 - 28 Nov: availability claim replaced by the F15 numbers (O5, partly). S5 wording + no-BN number (O3, partly). MIA
   described as a sanity check (O4, partly). Intro C4 now says S3 misses R-UTIL, and misses R-TTC as pre-registered.
+- 29 Nov 02:05: F54 (3 seeds) qualifies the headline: placement beats the stopped monolith at the tightest deadline only (29 s, +3.1 points, 28/30); abstract, C2, results, discussion, conclusion updated.
 - 28 Nov 04:20–05:00: O1 measured (F50 s0_budget, F51 patience-3 pair). An S0 stopped at S3's time budget is at
   least as accurate at every point. Gate B moved to B2 (provisional). Paper rewritten: new subsection "Architecture
   or stopping rule?", abstract, C2/C4, design guidance, conclusion, Pareto figure with S0's early-stopped curve, and

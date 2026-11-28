@@ -6,7 +6,7 @@ class (on CPU by construction, on the GPU as observed for one seed). Under a com
 than a full monolithic retrain (\SthreeSpeedup$\times$ at \SthreeRetain\% to \DsKfiveSpeedup$\times$ at
 \DsKfiveRetain\% retain accuracy, vs.\ \SzeroRetain\%); random-placement SISA saved nothing on such requests, and our per-class
 reimplementation was fast but inaccurate. Yet a monolithic retrain stopped at the same time budget was at least as
-accurate at every point we measured, so the saving came at the exchange rate of early stopping. The router must
+accurate at every point we measured except the tightest deadline, so the saving came at the exchange rate of early stopping. The router must
 be retrained on every request although no accuracy test reveals a stale one, and when an approximate guarantee
 suffices, fine-tuning is cheaper still. For erasure-capable services, the evaluation design---what is counted as
 cost, and against which baseline recipe---decided our conclusions as much as the architecture did.
