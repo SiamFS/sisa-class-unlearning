@@ -5,7 +5,7 @@ _fit) is evaluated on the test set. TTC at E = training + validation time of epo
 The training trajectory is the same as the first epochs of the S0 retrain (deterministic), so this is S0 stopped
 early at a time budget, not a re-tuned schedule (a schedule tuned for the budget could only do better).
 Exact: trained on D \\ D_c only.
-Usage: .venv/bin/python -m src.s0_budget --seed 0 [--classes all]
+Usage: .venv/bin/python -m src.s0_budget --seed 0 [--classes all] [--budgets 1,2,3,4]  (non-default budgets: own exp id)
 """
 import argparse
 import copy
@@ -23,11 +23,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--classes", default="all")
+    ap.add_argument("--budgets", default=None, help="comma-separated epoch budgets (default BUDGETS)")
     a = ap.parse_args()
+    budgets = tuple(int(x) for x in a.budgets.split(",")) if a.budgets else BUDGETS
+    cfg = "resnet20mono_plateau_trunc" + ("" if budgets == BUDGETS else "_E" + "-".join(map(str, budgets)))
     pool = Pool(C.load_split("repo")); log = lambda s: print(s, flush=True)
-    r = Recipe(max_epochs=max(BUDGETS), min_epochs=max(BUDGETS))  # no early stop before the largest budget
+    r = Recipe(max_epochs=max(budgets), min_epochs=max(budgets))  # no early stop before the largest budget
     for c in (range(10) if a.classes == "all" else [int(x) for x in a.classes.split(",")]):
-        eid = C.exp_id("cifar10", "S0budget", "resnet20mono_plateau_trunc", C.CIFAR10_CLASSES[c], a.seed)
+        eid = C.exp_id("cifar10", "S0budget", cfg, C.CIFAR10_CLASSES[c], a.seed)
         if C.result_exists(eid):
             continue
         keep = [k for k in range(10) if k != c]
@@ -38,7 +41,7 @@ def main():
             st["epoch"] += 1
             if acc > st["best"] + r.min_delta:  # same rule as _fit
                 st["best"] = acc; st["state"] = {k: v.detach().clone() for k, v in model.state_dict().items()}
-            if st["epoch"] in BUDGETS:
+            if st["epoch"] in budgets:
                 m = copy.deepcopy(model); m.load_state_dict(st["state"]); m.eval()
                 ev = evaluate(Mono(m, keep), pool, deleted=[c], modes=("gate",))["gate"]
                 ttc = t_in - st["t0"] - st["overhead"]
@@ -50,7 +53,7 @@ def main():
 
         C.sync(); st["t0"] = time.perf_counter()
         _, fit = train_mono(pool, keep, a.seed, r, log, hook=hook)
-        C.write_result(eid, {"recipe": r.__dict__, "deleted": [c], "budgets_epochs": list(BUDGETS),
+        C.write_result(eid, {"recipe": r.__dict__, "deleted": [c], "budgets_epochs": list(budgets),
                              "points": st["points"], "val_history": fit["history"], "seconds_incl_eval": fit["seconds"]})
         log(f"wrote {eid}")
 

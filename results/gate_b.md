@@ -94,3 +94,12 @@ F51 (patience-3 pair) seeds 1–2 are still running, as a robustness check only;
 Paper: design-space and V&V study, B2 title (option 4). The data support this version (see the list above), so no
 NEEDS_USER. The author should know that the headline changed from "our design wins in a regime" to "placement buys
 time at the rate of early stopping; here is what each component costs and how to verify it" (SHIFT_REPORT).
+
+### 28 Nov 11:45 — F51/F53 confirm B2
+- F51 at 3 seeds: same patience 3: S3 1.57× faster, 1.1 points under S0's curve.
+- F53 (seed 0): request sequences, where S3 reuses slices, are also won by the stopped monolith (765 s / 90.1% vs
+  964 s / 88.8%).
+
+Last regime under test: very tight deadlines (< 50 s, below S0's 5-epoch point). Queued: monolith after 1–4 epochs
+vs S3 K=5 at patience 3. If S3 K=5 lies above the monolith curve there, B2 gets one narrow positive regime ("only
+for deadlines shorter than ~5 monolith epochs"); the verdict stays B2.
