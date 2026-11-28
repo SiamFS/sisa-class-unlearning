@@ -384,3 +384,8 @@ F53 (seed 0, 3 orders; seeds 1–2 running). **Slice reuse across request sequen
 classes and stopped after E epochs. At E=20: cumulative 765 s vs S3's 964 s, mean step retain 90.1% vs 88.8%, S0 more
 accurate in 12/15 steps. The monolith's per-request cost also falls as classes are removed (197 → 109 s), and it is
 uniform, while S3's ranges from 20 to 611 s. Source: `raw/cifar10__S0budgetseq__*`, macros `SeqBudget*`.
+F53 seed 1 (28 Nov 23:55, 3 orders): replicates seed 0. At E=20: cumulative 768 s vs S3's 996 s, mean step retain
+90.3% vs 89.0%, S0 more accurate in 13/15 steps; at E=15 (576 s, 58% of S3's time) S0 is level (88.8% vs 89.0%,
+9/15). Seed 2 order 0 (S3's cheapest sequence, 579 s): E=15 fits the budget and S0 wins 4/5 steps (88.2% vs 87.5%).
+Seed 2 orders 1–2 running. Note: the macro picks one E from the mean cumulative TTC over all runs; per-run budget
+matching (largest E with S0 cum ≤ that run's S3 cum) is the stricter reading — check both when seed 2 lands.
