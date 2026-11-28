@@ -378,3 +378,9 @@ F52. **SISA K=5 at 3 seeds confirms F43:** retain 86.4% (n = 30), mean TTC 611 s
 5-device makespan 148 s. **K=5 inference** (`raw/bench__inference__K5.json`): S3 with K=5 has batch-1 latency 2.73 ms
 and 27.2k img/s at batch 1000 (S0 1.80 ms / 35.1k), so it passes R-LAT. Random SISA with 5 shards: 9.02 ms /
 7.2k (fails). Storage 5.5 MB of models. Source: macros `DsSisaKfive*`, traceability row "S3 K=5".
+
+F53 (seed 0, 3 orders; seeds 1–2 running). **Slice reuse across request sequences does not beat a stopped monolith.**
+`s0_budget_seq`: after each of the five requests of every measured S3 sequence, S0 is retrained on the remaining
+classes and stopped after E epochs. At E=20: cumulative 765 s vs S3's 964 s, mean step retain 90.1% vs 88.8%, S0 more
+accurate in 12/15 steps. The monolith's per-request cost also falls as classes are removed (197 → 109 s), and it is
+uniform, while S3's ranges from 20 to 611 s. Source: `raw/cifar10__S0budgetseq__*`, macros `SeqBudget*`.

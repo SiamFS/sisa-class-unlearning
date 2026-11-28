@@ -107,8 +107,10 @@ percentile (\WlThreeLowImmPtile\,s vs.\ \WlZeroLowImmPtile\,s), because of the s
 below saturation (\WlThreeHighImmUtil; \WlThreeHighImmMean\,s). Batching requests in 30-minute windows reverses the
 picture: one retrain of S0 serves any number of requests, while S3's cost grows with the earliest affected slice
 (8 requests/h: S0 \WlZeroHighWinMean\,s, S3 \WlThreeHighWinMean\,s mean latency). The S3 batch cost is a model that
-overestimates measured single-request TTC by \WlModelBias\%, so these S3 figures are pessimistic. All stream figures use the full-schedule S0; the stopped monolith of Section~\ref{sec:res-stop} would shift them
-in its favour (e.g.\ five requests in $5\times$\BudgetLowTTC\,s at \BudgetLowRetain\%).
+overestimates measured single-request TTC by \WlModelBias\%, so these S3 figures are pessimistic. These figures use the full-schedule S0. Retrained after every request but stopped after \SeqBudgetE{} epochs
+(Section~\ref{sec:res-stop}), the monolith serves the same five-request sequences in \SeqBudgetCum\,s at
+\SeqBudgetRetain\% mean retain accuracy against S3's \SeqBudgetSthreeCum\,s at \SeqBudgetSthreeRetain\% (more accurate in
+\SeqBudgetWins{} of \SeqBudgetPairs{} steps): slice reuse does not change the verdict.
 
 \subsection{Requirement traceability}
 \input{tables/traceability}

@@ -1,0 +1,175 @@
+{
+  "exp_id": "cifar10__S0budgetseq__order0_steps5__del-horse-frog-bird-cat-ship__s0",
+  "git_commit": "7681ee2246bf77dabda8695699dc967a891b3a77",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-28T11:11:37+0600",
+  "recipe": {
+    "batch_size": 64,
+    "lr": 0.0008,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.15,
+    "max_epochs": 20,
+    "min_epochs": 20,
+    "patience": 10,
+    "min_delta": 0.001,
+    "plateau_factor": 0.5,
+    "plateau_patience": 3,
+    "augment": true
+  },
+  "source_sequence": "cifar10__seqS3__order0_steps5__del-horse-frog-bird-cat-ship__s0.json",
+  "budgets_epochs": [
+    10,
+    15,
+    20
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "deleted": [
+        7
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 99.06456779298605,
+          "retain_acc": 0.8221111297607422,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 147.97902837596484,
+          "retain_acc": 0.8597777485847473,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 197.04061562597053,
+          "retain_acc": 0.8636666536331177,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "deleted": [
+        7,
+        6
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 87.70626799900492,
+          "retain_acc": 0.8068749904632568,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 131.31437537299644,
+          "retain_acc": 0.8457499742507935,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 174.99719195599027,
+          "retain_acc": 0.8715000152587891,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "deleted": [
+        7,
+        6,
+        2
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 76.96331650095817,
+          "retain_acc": 0.8435714244842529,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 115.28096500196261,
+          "retain_acc": 0.8812857270240784,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 153.56374233595852,
+          "retain_acc": 0.8861428499221802,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "deleted": [
+        7,
+        6,
+        2,
+        3
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 65.82660370899248,
+          "retain_acc": 0.8946666717529297,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 98.69340941900737,
+          "retain_acc": 0.9210000038146973,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 131.52103437599726,
+          "retain_acc": 0.9235000014305115,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "deleted": [
+        7,
+        6,
+        2,
+        3,
+        8
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 54.697553125952254,
+          "retain_acc": 0.8988000154495239,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 81.9115120429633,
+          "retain_acc": 0.9071999788284302,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 109.19385533295281,
+          "retain_acc": 0.9247999787330627,
+          "forget_acc_max": 0.0
+        }
+      ]
+    }
+  ]
+}

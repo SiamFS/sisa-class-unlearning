@@ -7,8 +7,8 @@ guarantee suffices, fine-tuning (S6) is faster and more accurate than any exact 
 exact, retrain a monolithic model and choose its stopping rule from the target TTC: on CIFAR-10 that matched or beat
 every class-aware operating point, and random-placement SISA gives no saving on class requests at twice the inference
 cost. Class-aware placement is the design that makes per-class requests cheaper than a \emph{full} retrain, with the
-replay cap, slice order and shard count as knobs (Table~\ref{tab:tradeoff}); whether slice reuse across long request
-streams or larger models with costlier retrains move it above the monolith's curve, we did not test. Whatever the
+replay cap, slice order and shard count as knobs (Table~\ref{tab:tradeoff}); slice reuse across five-request
+streams did not lift it above a stopped monolith either; whether larger models or class counts do, we did not test. Whatever the
 placement, retrain the router on every request: a stale router is invisible to every accuracy and behavioural check.
 Per-class placement answers requests instantly, but in our hands its one-class components did not learn usable class
 boundaries on CIFAR-10.
