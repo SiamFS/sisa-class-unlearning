@@ -35,7 +35,7 @@ def save(fig, name):
 def pareto(G):
     """Retain accuracy vs TTC, linear zoom on the competitive region; systems far outside it are listed in a note."""
     fig, ax = plt.subplots(figsize=(3.5, 2.3))
-    ylo, xhi, off = 75.0, 650.0, []
+    ylo, xhi, off = 69.0, 650.0, []
     pts = {}
     for sid, (lab, col, mk) in SYS.items():
         g = G[G.system == sid]
@@ -75,13 +75,19 @@ def pareto(G):
                         textcoords="offset points", color=INK2, fontsize=6)
     # S0 stopped at an epoch budget (src.s0_budget; self-review O1): the monolith's own accuracy-vs-time curve
     bud = []
-    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__resnet20mono_plateau_trunc__*.json")):
+    for f in sorted((ROOT / "results" / "raw").glob("cifar10__S0budget__resnet20mono_plateau_trunc_*.json")):
         bud += [(p["epochs"], p["ttc_seconds"], p["retain_acc"]) for p in json.loads(f.read_text())["points"]]
     if bud:
         B = pd.DataFrame(bud, columns=["E", "ttc", "ret"]).groupby("E").mean().reset_index()
         ax.plot(B.ttc, 100 * B.ret, color=SYS["S0"][1], lw=0.9, ls="-", marker="o", ms=2.2, zorder=2)
         r = B.iloc[(B.ttc - 245).abs().argmin()]
         ax.annotate("S0 stopped early", (r.ttc, 100 * r.ret), xytext=(-2, 5), ha="right", textcoords="offset points",
+                    color=INK2, fontsize=6)
+    p3 = G[G.system == "S3cap875natK5semp3"]  # F54: K=5 with patience 3, the tight-deadline point
+    if len(p3):
+        g = p3.iloc[0]
+        ax.plot(g.ttc_s_mean, 100 * g.retain_acc_mean, marker="D", ms=3.5, mfc="white", mec="#eda100", ls="", zorder=3)
+        ax.annotate("S3, K=5, patience 3", (g.ttc_s_mean, 100 * g.retain_acc_mean), xytext=(5, -3), textcoords="offset points",
                     color=INK2, fontsize=6)
     ax.set_xlim(0, xhi); ax.set_ylim(ylo, 92)
     ax.set_xlabel("Time-to-compliance per class deletion (s)"); ax.set_ylabel("Retain accuracy (%)")

@@ -75,8 +75,8 @@ devices in parallel it would take \DsSisaKfiveParTTC\,s.
 \centering
 \includegraphics[width=\columnwidth]{../figs/pareto.pdf}
 \caption{Retain accuracy vs.\ time-to-compliance (mean over classes and seeds; bars: std). The dashed line is S3's
-replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875); the solid line is S0's retrain stopped after 5--35
-epochs (best-validation checkpoint; \BudgetSeeds{} seeds). S2 and
+replay-cap sweep, the dotted line its shard-count sweep ($K=2,3,5$, cap 0.875); the solid line is S0's retrain stopped after 3--35
+epochs (best-validation checkpoint; \BudgetSeeds{} seeds); the open diamond is $K=5$ with patience 3. S2 and
 S5 lie below the plotted range (values in the corner).}\label{fig:pareto}
 \end{figure}
 
