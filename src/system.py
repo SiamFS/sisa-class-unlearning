@@ -170,8 +170,16 @@ def semantic_placement(class_names: list[str], k: int) -> list[list[int]]:
     from nltk.corpus import wordnet as wn
     from scipy.cluster.hierarchy import linkage, fcluster
     from scipy.spatial.distance import squareform
-    alias = {"automobile": "car"}
-    syn = [wn.synsets(alias.get(n, n).replace("_", " "), pos="n")[0] for n in class_names]
+    # one WordNet noun per name; CIFAR-100 superclasses use their head noun (fixed before any training, names only)
+    alias = {"automobile": "car", "aquatic_mammals": "aquatic_mammal", "flowers": "flower", "food_containers": "container",
+             "fruit_and_vegetables": "fruit", "household_electrical_devices": "home_appliance",
+             "household_furniture": "furniture", "insects": "insect", "large_carnivores": "carnivore",
+             "large_man-made_outdoor_things": "structure", "large_natural_outdoor_scenes": "geological_formation",
+             "large_omnivores_and_herbivores": "herbivore", "medium_mammals": "mammal",
+             "non-insect_invertebrates": "invertebrate", "people": "person", "reptiles": "reptile",
+             "small_mammals": "rodent", "trees": "tree", "vehicles_1": "vehicle", "vehicles_2": "vehicle"}
+    look = lambda w: wn.synsets(w.replace("_", " "), pos="n") or wn.synsets(w, pos="n")  # multi-word lemmas need "_"
+    syn = [look(alias.get(n, n))[0] for n in class_names]
     m = len(syn); D = np.zeros((m, m))
     for i in range(m):
         for j in range(i + 1, m):
@@ -205,8 +213,8 @@ class Pool:
         self.train = C.DeviceData(split.x_train, split.y_train)
         self.val = C.DeviceData(split.x_val, split.y_val)
         self.test = C.DeviceData(split.x_test, split.y_test)
-        self.tr_idx = {c: torch.from_numpy(np.flatnonzero(split.y_train == c)).to(C.DEVICE) for c in range(10)}
-        self.va_idx = {c: torch.from_numpy(np.flatnonzero(split.y_val == c)).to(C.DEVICE) for c in range(10)}
+        self.tr_idx = {c: torch.from_numpy(np.flatnonzero(split.y_train == c)).to(C.DEVICE) for c in range(C.NUM_CLASSES)}
+        self.va_idx = {c: torch.from_numpy(np.flatnonzero(split.y_val == c)).to(C.DEVICE) for c in range(C.NUM_CLASSES)}
 
     def norm(self, data: C.DeviceData, idx):
         return data._norm(data.x[idx])
@@ -293,7 +301,7 @@ def train_slice(model: Specialist, pool: Pool, cfg: SystemConfig, shard: int, li
     skey = derive_seed(cfg.seed, "slice", shard, lineage)
     model.head.add_class(c_new, cfg.seed)
     local = {c: i for i, c in enumerate(model.head.order)}
-    lut = torch.full((10,), -1, dtype=torch.long, device=C.DEVICE)
+    lut = torch.full((C.NUM_CLASSES,), -1, dtype=torch.long, device=C.DEVICE)
     for c, i in local.items():
         lut[c] = i
     main_ids = pool.tr_idx[c_new]
@@ -338,7 +346,7 @@ def train_gate(pool: Pool, cfg: SystemConfig, plan: list[list[int]], log):
     classes = sorted(c for g in plan for c in g)
     lin = lineage_key("gate", cfg.seed, plan)
     gate = Gate(len(plan), cfg.seed, lin, cfg.gate_input).to(C.DEVICE)
-    shard_of = torch.full((10,), -1, dtype=torch.long, device=C.DEVICE)
+    shard_of = torch.full((C.NUM_CLASSES,), -1, dtype=torch.long, device=C.DEVICE)
     for s, g in enumerate(plan):
         for c in g:
             shard_of[c] = s
@@ -373,7 +381,7 @@ def train_gate(pool: Pool, cfg: SystemConfig, plan: list[list[int]], log):
 class ErasureSystem:
     """Builds/rebuilds the deployed system from a placement plan through the lineage store."""
 
-    def __init__(self, cfg: SystemConfig, pool: Pool, store: Store, class_names=C.CIFAR10_CLASSES, log=print):
+    def __init__(self, cfg: SystemConfig, pool: Pool, store: Store, class_names=C.CLASSES, log=print):
         self.cfg, self.pool, self.store, self.log = cfg, pool, store, log
         self.full_plan = make_plan(cfg, class_names)
         self.deleted: list[int] = []
@@ -457,7 +465,7 @@ class ErasureSystem:
         preds, probs_out = [], []
         for xb, _ in data.batches(batch, shuffle=False, augment=False):
             outs = [m(xb) for m in self.specialists]
-            P = torch.zeros(len(xb), 10, device=C.DEVICE)
+            P = torch.zeros(len(xb), C.NUM_CLASSES, device=C.DEVICE)
             if mode == "gate":
                 route = self.gate(xb).argmax(1)
                 for s, (m, o) in enumerate(zip(self.specialists, outs)):

@@ -54,6 +54,18 @@ def cooldown_wait():
     except Exception as e:  # a rest must never break an experiment
         print("cooldown_wait error (ignored):", e, flush=True)
 CIFAR10_CLASSES = ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+CIFAR100_COARSE = ["aquatic_mammals", "fish", "flowers", "food_containers", "fruit_and_vegetables",
+                   "household_electrical_devices", "household_furniture", "insects", "large_carnivores",
+                   "large_man-made_outdoor_things", "large_natural_outdoor_scenes", "large_omnivores_and_herbivores",
+                   "medium_mammals", "non-insect_invertebrates", "people", "reptiles", "small_mammals", "trees",
+                   "vehicles_1", "vehicles_2"]
+# Dataset switch (generality check, Shift 5): ERASE_DATASET=cifar100c = CIFAR-100 with its 20 superclasses as labels.
+# Default cifar10 leaves every id, store and number of the main study unchanged.
+DATASET = os.environ.get("ERASE_DATASET", "cifar10")
+assert DATASET in ("cifar10", "cifar100c"), DATASET
+CLASSES = CIFAR10_CLASSES if DATASET == "cifar10" else CIFAR100_COARSE
+NUM_CLASSES = len(CLASSES)
+DS_TAG = "" if DATASET == "cifar10" else DATASET + "_"  # prefix of checkpoint-store directories
 SPLIT_SEED = 42  # fixed: identical split for every method and training seed
 
 
@@ -123,6 +135,20 @@ def _load_cifar10_numpy():
     return x_tr, y_tr, x_te, y_te
 
 
+def _load_cifar100_coarse_numpy():
+    base = DATA_DIR / "cifar-100-python"
+    if not base.exists():
+        raise FileNotFoundError(f"{base} missing: extract cifar-100-python.tar.gz into data/ first")
+
+    def load(name):
+        with open(base / name, "rb") as f:
+            d = pickle.load(f, encoding="bytes")
+        return d[b"data"].reshape(-1, 3, 32, 32), np.array(d[b"coarse_labels"], dtype=np.int64)
+
+    x_tr, y_tr = load("train"); x_te, y_te = load("test")
+    return x_tr, y_tr, x_te, y_te
+
+
 def _stratified_split(y: np.ndarray, frac: float, rng: np.random.Generator):
     """Return (idx_a, idx_b) with ~frac of each class in b."""
     a, b = [], []
@@ -146,7 +172,8 @@ def load_split(name: str = "paper") -> Split:
     """'paper': 60k merged, stratified 70/10/20 (42k/6k/12k) — matches arXiv:2604.27804 / commit f8b5c9f in size.
     'repo':  official 10k test held out; 50k split 90/10 (45k/5k) — matches the original repo HEAD in size.
     Exact sample membership differs from the original code (sklearn split); sizes and stratification match."""
-    x_tr, y_tr, x_te, y_te = _load_cifar10_numpy()
+    x_tr, y_tr, x_te, y_te = _load_cifar10_numpy() if DATASET == "cifar10" else _load_cifar100_coarse_numpy()
+    assert DATASET == "cifar10" or name == "repo", "cifar100c supports the 'repo' split only"
     rng = np.random.default_rng(SPLIT_SEED)
     if name == "paper":
         x_all = np.concatenate([x_tr, x_te]); y_all = np.concatenate([y_tr, y_te])
@@ -160,8 +187,8 @@ def load_split(name: str = "paper") -> Split:
     raise ValueError(name)
 
 
-CIFAR_MEAN = torch.tensor([0.4914, 0.4822, 0.4465]).view(1, 3, 1, 1)
-CIFAR_STD = torch.tensor([0.2470, 0.2435, 0.2616]).view(1, 3, 1, 1)
+CIFAR_MEAN = torch.tensor([0.4914, 0.4822, 0.4465] if DATASET == "cifar10" else [0.5071, 0.4865, 0.4409]).view(1, 3, 1, 1)
+CIFAR_STD = torch.tensor([0.2470, 0.2435, 0.2616] if DATASET == "cifar10" else [0.2673, 0.2564, 0.2762]).view(1, 3, 1, 1)
 
 
 class DeviceData:

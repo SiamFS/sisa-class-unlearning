@@ -27,17 +27,17 @@ def evaluate(sys_, pool, deleted=(), modes=("gate", "msp", "cosine")):
         p, P = sys_.predict(pool.test, mode)
         keep = ~torch.isin(y, torch.tensor(list(deleted), device=y.device)) if deleted else torch.ones_like(y, dtype=torch.bool)
         res = {"test_acc_all": (p == y).float().mean().item(), "retain_acc": (p[keep] == y[keep]).float().mean().item(),
-               "per_class_acc": [(p[y == c] == c).float().mean().item() for c in range(10)],
+               "per_class_acc": [(p[y == c] == c).float().mean().item() for c in range(C.NUM_CLASSES)],
                "pred": p.cpu().tolist()}  # test-set predictions: agreement with S0 / scratch references
         if mode == "gate":
             route = torch.cat([sys_.gate(xb).argmax(1) for xb, _ in pool.test.batches(1000, False, False)])
             shard_of = torch.tensor([next(s for s, g in enumerate(sys_.plan()) if c in g) if c not in deleted else -1
-                                     for c in range(10)], device=y.device)
+                                     for c in range(C.NUM_CLASSES)], device=y.device)
             res["routing_acc_retain"] = (route[keep] == shard_of[y[keep]]).float().mean().item()
         for c in deleted:
             m = y == c
             res[f"forget_acc_{c}"] = (p[m] == c).float().mean().item()
-            res[f"forget_pred_hist_{c}"] = torch.bincount(p[m], minlength=10).tolist()
+            res[f"forget_pred_hist_{c}"] = torch.bincount(p[m], minlength=C.NUM_CLASSES).tolist()
         out[mode] = res
     return out
 
@@ -58,8 +58,9 @@ def deletion_likelihood(kind="zipf"):
     """Assumed, known-in-advance class-deletion request distribution (ARCANE's 'erasure probability'): Zipf(1) over a
     fixed seeded ranking of the classes. The SAME distribution weights the expected TTC of both slice orders."""
     from src.system import derive_seed
+    assert C.NUM_CLASSES == 10, "deletion-likelihood order is defined for CIFAR-10 only"
     rank = np.random.default_rng(derive_seed("deletion-likelihood", kind) % 2**32).permutation(10)
-    w = 1.0 / (np.arange(10) + 1.0)
+    w = 1.0 / (np.arange(C.NUM_CLASSES) + 1.0)
     return {int(c): float(w[i] / w.sum()) for i, c in enumerate(rank)}
 
 
@@ -85,11 +86,11 @@ def main():
                        deletion_likelihood=lik, num_shards=a.shards, placement=a.placement,
                        specialist=Recipe(patience=a.patience), gate=Recipe(batch_size=128, patience=a.patience))
     pool = Pool(C.load_split("repo"))
-    store = Store(C.ROOT / "checkpoints" / f"{variant.replace('S4', 'S3') + ('' if a.retrain_gate else a.slice_order[:3])}_seed{a.seed}")  # S4 reuses the S3 store
+    store = Store(C.ROOT / "checkpoints" / f"{C.DS_TAG}{variant.replace('S4', 'S3') + ('' if a.retrain_gate else a.slice_order[:3])}_seed{a.seed}")  # S4 reuses the S3 store
     cfgname = f"K{a.shards}{a.placement[:3]}_cap{int(a.replay_cap*1000)}_{a.slice_order}" + (f"_p{a.patience}" if a.patience != 10 else "")
     log = lambda s: print(s, flush=True)
 
-    base_id = C.exp_id("cifar10", variant, cfgname, None, a.seed)
+    base_id = C.exp_id(C.DATASET, variant, cfgname, None, a.seed)
     original = ErasureSystem(cfg, pool, store, log=log)
     rep0 = original.build()
     if not C.result_exists(base_id):
@@ -97,9 +98,9 @@ def main():
                                  "eval": evaluate(original, pool), "store_mb": store.size_mb(),
                                  "params": {k: C.count_params(m) for k, m in original.components().items()}})
         log(f"wrote {base_id}")
-    classes = range(10) if a.classes == "all" else [int(c) for c in a.classes.split(",")]
+    classes = range(C.NUM_CLASSES) if a.classes == "all" else [int(c) for c in a.classes.split(",")]
     for c in classes:
-        eid = C.exp_id("cifar10", variant, cfgname, C.CIFAR10_CLASSES[c], a.seed)
+        eid = C.exp_id(C.DATASET, variant, cfgname, C.CLASSES[c], a.seed)
         if C.result_exists(eid):
             continue
         s = ErasureSystem(cfg, pool, store, log=log)

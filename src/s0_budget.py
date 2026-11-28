@@ -29,11 +29,11 @@ def main():
     cfg = "resnet20mono_plateau_trunc" + ("" if budgets == BUDGETS else "_E" + "-".join(map(str, budgets)))
     pool = Pool(C.load_split("repo")); log = lambda s: print(s, flush=True)
     r = Recipe(max_epochs=max(budgets), min_epochs=max(budgets))  # no early stop before the largest budget
-    for c in (range(10) if a.classes == "all" else [int(x) for x in a.classes.split(",")]):
-        eid = C.exp_id("cifar10", "S0budget", cfg, C.CIFAR10_CLASSES[c], a.seed)
+    for c in (range(C.NUM_CLASSES) if a.classes == "all" else [int(x) for x in a.classes.split(",")]):
+        eid = C.exp_id(C.DATASET, "S0budget", cfg, C.CLASSES[c], a.seed)
         if C.result_exists(eid):
             continue
-        keep = [k for k in range(10) if k != c]
+        keep = [k for k in range(C.NUM_CLASSES) if k != c]
         st = {"best": -1.0, "state": None, "epoch": 0, "overhead": 0.0, "t0": None, "points": []}
 
         def hook(model, acc):
@@ -48,7 +48,7 @@ def main():
                 st["points"].append({"epochs": st["epoch"], "ttc_seconds": ttc, "best_val_acc": st["best"],
                                      "retain_acc": ev["retain_acc"], "forget_acc": ev[f"forget_acc_{c}"],
                                      "pred": ev["pred"]})
-                log(f"  {C.CIFAR10_CLASSES[c]} E={st['epoch']} TTC {ttc:.0f}s val {st['best']:.4f} retain {ev['retain_acc']:.4f}")
+                log(f"  {C.CLASSES[c]} E={st['epoch']} TTC {ttc:.0f}s val {st['best']:.4f} retain {ev['retain_acc']:.4f}")
             C.sync(); st["overhead"] += time.perf_counter() - t_in
 
         C.sync(); st["t0"] = time.perf_counter()
