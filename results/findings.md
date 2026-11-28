@@ -389,3 +389,7 @@ F53 seed 1 (28 Nov 23:55, 3 orders): replicates seed 0. At E=20: cumulative 768 
 9/15). Seed 2 order 0 (S3's cheapest sequence, 579 s): E=15 fits the budget and S0 wins 4/5 steps (88.2% vs 87.5%).
 Seed 2 orders 1–2 running. Note: the macro picks one E from the mean cumulative TTC over all runs; per-run budget
 matching (largest E with S0 cum ≤ that run's S3 cum) is the stricter reading — check both when seed 2 lands.
+F53 FINAL (29 Nov 00:50, 3 seeds x 3 orders = 9 sequences, 45 steps). Mean-budget reading (E=20 for all): S0 756 s
+cumulative vs S3 983 s, mean step retain 90.1% vs 88.8%, S0 more accurate in 37/45 steps. Stricter per-sequence
+reading (largest E with S0 cum <= that sequence's S3 cum; E=10-20, fits in 9/9): S0 89.4% vs 88.8%, 30/45 steps.
+Slice reuse across request sequences does not beat a stopped monolith under either reading. Macros SeqBudget*, SeqRunBudget*.
