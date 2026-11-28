@@ -366,3 +366,9 @@ E=5 77.5% / 50 s; 7: 80.3% / 70 s; 10: 82.9% / 100 s; 15: 85.7% / 149 s; 20: 87.
 
 **Robust: no S3 operating point is above the early-stopped monolith.** Source: `raw/cifar10__S0budget__*`, macros
 `Budget*` (make_tables.s0_budget).
+
+F51 at 3 seeds (28 Nov 09:07; supersedes the seed-0 numbers). Patience 3 for every component, n = 30:
+S0p3 86.4% / 204 s, S3p3 83.5% / 130 s → S3 is 1.57× faster (vs 1.66× at patience 10, same seeds) at −2.9 points
+(vs −4.4). It is slower than S0p3 in 7/30 deletions, and S0 is more accurate in 28/30. The S0 early-stopped curve
+(F50, 3 seeds), interpolated at 130 s, gives 84.6% vs S3p3's 83.5%: still below the curve. The verdict is unchanged.
+Source: macros `Pthree*`, `BudgetAtPthree`; `summary_deletions.csv` (S0p3, S3cap875natp3).
