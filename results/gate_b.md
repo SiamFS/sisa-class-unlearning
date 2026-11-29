@@ -109,3 +109,7 @@ S3 K=5 patience 3 answers in 29 s (5% of a full S0 retrain) at 73.9%; S0 stopped
 S3 more accurate in 28/30 paired deletions. One epoch later (38 s) S0 has 75.3% (S3 ahead in only 6/30). So
 class-aware placement lies above the monolith curve only for deadlines of about half a minute at ~74% accuracy.
 Verdict unchanged (B2). Abstract/intro/results/discussion/conclusion now say "except the tightest deadline" (macros Tight*).
+
+### 29 Nov 10:30 — F55 (CIFAR-100 superclasses, seed 0): B2 reinforced
+With 20 classes at K=2, S3 is 1.03x faster than a full-schedule retrain (629 vs 649 s; slower in 10/20) and 11.5
+points less accurate (63.5 vs 75.0%). The B1 claim does not generalise; B2 (design-space + V&V study) stands.
