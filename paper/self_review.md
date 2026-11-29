@@ -82,8 +82,8 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [x] Table I: S5 TTC is printed as "0.000" / "0.00"; use "≈0". The caption must say that ± is the std over the 30
       deletions (pools class and seed variance).
 - [x] Tradeoff table: E[TTC] speed-up uses S0's own Zipf-weighted TTC (528 s); say so in the caption.
-- [~] (Eq. 3 cited; ρ_max still open) architecture.tex: "the paper's Eq. 3" → cite mahi2026sisa. Tie ρ_max to "cap 0.875/0.5/0.3".
-- [~] (sizes + hyperparameter scope done; scratch-vs-scratch, S5 sequences open) method.tex: CPU proof data sizes; scratch-vs-scratch only for 2 classes; S5 sequences promised but not
+- [x] (29 Nov: Eq. 3 cited; ρ_max tied to caps 0.875/0.5/0.3; unclosed quote fixed) architecture.tex: "the paper's Eq. 3" → cite mahi2026sisa. Tie ρ_max to "cap 0.875/0.5/0.3".
+- [x] (sizes + hyperparameter scope done; 29 Nov: scratch-vs-scratch count stated via \MpsScratchPairs; S5 sequences are reported in sec:res-streams) method.tex: CPU proof data sizes; scratch-vs-scratch only for 2 classes; S5 sequences promised but not
       reported (F23); hyperparameters were chosen on earlier runs that saw all classes (say that the exactness claim
       covers training, not hyperparameter selection).
 - [x] discussion.tex: "Three of the four problems": the results list three, so the fourth is unnamed.

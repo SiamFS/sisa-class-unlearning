@@ -60,7 +60,7 @@ last when a request distribution is known (the slice analogue of ARCANE's erasur
 \subsection{Replay buffers}
 Class-disjoint slices cause catastrophic forgetting: a specialist trained on slice $j$ sees only $c_j$ unless earlier
 classes are replayed. Each batch therefore mixes new-class samples with a class-balanced draw from per-class buffers
-of earlier classes; the replay share grows as $j/(j+1)$ up to a cap $\rho_{\max}$ (the ``replay cap, 0.875 by default). The cap is the main cost knob:
+of earlier classes; the replay share grows as $j/(j+1)$ up to a cap $\rho_{\max}$ (the replay cap: 0.875 by default; 0.5 and 0.3 in Section~\ref{sec:res-tradeoff}). The cap is the main cost knob:
 replay samples are processed again in every later slice, so a higher cap improves accuracy and makes deletions of
 early classes expensive (Section~\ref{sec:res-tradeoff}). Buffers are drawn per class with a seed derived from the
 class alone, so removing a class removes its buffer and changes nothing else.

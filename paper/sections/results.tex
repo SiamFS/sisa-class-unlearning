@@ -21,7 +21,7 @@ parameter, buffer and prediction of the unlearned system equals that of a scratc
 behave as required (S4's gate differs from the scratch gate; the shard that never held the class is bit-identical
 to the original). At full scale on the MPS GPU, for all \MpsTestedClasses{} classes (S3, seed 0), the unlearned system
 and independent scratch builds agree on every test prediction and weight (largest difference \MpsMaxWeightDiff), as do
-two scratch builds. PyTorch does not guarantee this determinism, so the procedure keeps the scratch-vs-scratch
+two scratch builds of the same class (\MpsScratchPairs{} classes tested). PyTorch does not guarantee this determinism, so the procedure keeps the scratch-vs-scratch
 comparison as its criterion.
 
 \subsection{Main comparison}
