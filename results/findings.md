@@ -418,3 +418,7 @@ accurate than S3 in 20/20 paired requests. Source raw/cifar100c__S0budget__*__s0
 F55 seed 1, S3 (30 Nov 01:53, all 20 classes): base build 2023 s, test 63.3% (msp 58.0%), routing 83.0%; deletions
 635 s mean (47-1343 s), retain 63.5% -> within 1% / 0.0 pts of seed 0. S0 seed 1 running since 01:53; pooled
 macros update only once S0 + stopped S0 seed 1 are complete. Source raw/cifar100c__S3cap875nat__*__s1.
+F55 seed 1, S0 (30 Nov 05:45, all 20 classes): base 74.5% (61 epochs, 633 s); retrains 661 s mean (503-880 s), retain
+75.0%. Paired with S3 seed 1 (20 req): S3 1.04x faster on average (seed 0: 1.03x), slower than a full retrain in 9/20,
+less accurate in 20/20 (-11.5 pts) -> seed 0 replicated. Stopped S0 seed 1 running since 05:45.
+Source raw/cifar100c__S0__resnet20mono__*__s1.
