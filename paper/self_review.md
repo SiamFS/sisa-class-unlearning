@@ -9,7 +9,7 @@ Status: **open** / **experiment queued** / **fixed (where)** / **answered (where
 
 ## Five strongest objections
 
-### O1. Is S0 a weak, untuned baseline? Is "samples processed" a hardware-independent cost metric? — ANSWERED (seed 0; seeds 1–2 running): the objection holds
+### O1. Is S0 a weak, untuned baseline? Is "samples processed" a hardware-independent cost metric? — ANSWERED (F50/F51 at 3 seeds, final): the objection holds
 "S3 processes 2.27 M samples vs S0's 2.34 M (3% less): the wall-clock saving comes from the gate's cheap 16×16
 samples, so the samples count mixes work items of very different cost. And nobody asks how accurate S0 is when
 given S3's time budget."
@@ -36,14 +36,14 @@ Fix: name the regime (exact, per request, one device, 4–7-point accuracy budge
 to every "only". Say in the abstract that S3 misses R-UTIL. Add cap 0.5 and K=5 rows to the traceability table.
 Wording depends on the O1 outcome, so it is done after the O1 runs.
 
-### O3. S5 (ARCANE) is a strawman at chance level; the per-class end of the spectrum is unmeasured — partly open
+### O3. S5 (ARCANE) is a strawman at chance level; the per-class end of the spectrum is unmeasured — text fixed (no-BN number results.tex l.36, method.tex l.15); K=10 point not run
 - results.tex attributes the collapse to the design, not to our reimplementation.
 - The promised no-BN variant (F20: 15.0%) is not reported.
 
 Fix: reword, report the no-BN number in one clause, and mention the backbone difference. Optional experiment: a
 K=10 class-aware point (exact, one class per shard, gate retrained) as a per-class point that works (~1–2 GPU-h).
 
-### O4. The MIA cannot discriminate between exact systems; R-FORGET passes S6, which leaks — open
+### O4. The MIA cannot discriminate between exact systems; R-FORGET passes S6, which leaks — text fixed (method.tex l.45 sanity check; results.tex l.44 tolerance); stronger attack not run
 For row-removing systems the max-confidence MIA is at chance by construction (F10 already says "met trivially").
 S6's +0.034 paired signal passes the loose ±0.05 tolerance.
 
@@ -52,7 +52,7 @@ tolerance was too loose to catch S6).
 Optional, CPU only, needs saved full outputs: a stronger attack (full softmax vector / loss). S2 has no MIA value:
 explain this in the table note (an untrained router has no "deployed confidence" mode recorded).
 
-### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — partly open
+### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — mostly fixed (availability = F15 numbers architecture.tex l.92; Store column in Table I; lineage-as-proof architecture.tex l.74-77; CIFAR-100c F55); OPEN: no build-system/provenance citation (verify before adding, Shift 11)
 - The availability claim (architecture.tex, last sentence) contradicts F15: only 4/9 or 6/9 classes are served,
   with 42–58% retain accuracy over all remaining classes.
 - STORE is marked pass, but no storage number appears in the paper.
@@ -94,6 +94,7 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
       now "77.5-86.0%, CIFAR-10, one device"; GPU bitwise qualified "one seed"; discussion: samples -> FLOPs).
 
 ## Fix log
+- 30 Nov 04:40: status headers of O3-O5 brought in line with the text (fixes were already in; checked by grep).
 - 28 Nov: Table I shows training FLOPs instead of samples (F48) and a store column. The traceability table checks
   R-TTC as pre-registered (wall AND samples; this had silently been wall-clock only), with a dagger for the FLOPs
   reading, and adds rows for S3 cap 0.5 and K=5 (O2, partly).
