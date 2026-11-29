@@ -413,3 +413,5 @@ S3 is 1.03x faster on average, slower than a full retrain in 10/20 requests, and
 full-schedule monolith already dominates, so the CIFAR-10 saving does not carry over to 20 classes at K=2 (longer
 slice chains, more replay, harder routing). Stopped-S0 curve running (10:22). One seed. Macros Cc* (make_tables.cifar100).
 Source: raw/cifar100c__S3cap875nat__*__s0, raw/cifar100c__S0__resnet20mono__*__s0.
+F55 addendum (12:20): stopped S0 on CIFAR-100c seed 0: after 35 epochs 346 s (55% of S3's 629 s) at 73.2%, more
+accurate than S3 in 20/20 paired requests. Source raw/cifar100c__S0budget__*__s0. Macros CcBudget*.
