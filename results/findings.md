@@ -415,3 +415,6 @@ slice chains, more replay, harder routing). Stopped-S0 curve running (10:22). On
 Source: raw/cifar100c__S3cap875nat__*__s0, raw/cifar100c__S0__resnet20mono__*__s0.
 F55 addendum (12:20): stopped S0 on CIFAR-100c seed 0: after 35 epochs 346 s (55% of S3's 629 s) at 73.2%, more
 accurate than S3 in 20/20 paired requests. Source raw/cifar100c__S0budget__*__s0. Macros CcBudget*.
+F55 seed 1, S3 (30 Nov 01:53, all 20 classes): base build 2023 s, test 63.3% (msp 58.0%), routing 83.0%; deletions
+635 s mean (47-1343 s), retain 63.5% -> within 1% / 0.0 pts of seed 0. S0 seed 1 running since 01:53; pooled
+macros update only once S0 + stopped S0 seed 1 are complete. Source raw/cifar100c__S3cap875nat__*__s1.
