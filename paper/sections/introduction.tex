@@ -1,5 +1,5 @@
 \section{Introduction}\label{sec:intro}
-% PROVISIONAL DRAFT (25 Nov). Re-check against results/findings.md and results/gate_b.md before the freeze.
+% Re-checked against findings.md (F1-F55) and gate_b.md, 30 Nov.
 
 A deep learning service that trains on data it does not own must be able to forget. Data-protection law gives
 individuals a right to erasure (GDPR Art.~17), data providers withdraw licences, and labels turn out to be unlawful
@@ -30,14 +30,14 @@ stored under a hash of exactly the data they were trained on, so a deletion is a
 the store. Reuse of unaffected components falls out automatically, and exactness becomes a testable property.
 \item \textbf{C2 Trade-off analysis.} One backbone, one cost accounting and one device for the whole placement
 spectrum: monolithic retraining, SISA with random placement, our class-aware placement with and without a router,
-and per-class placement in the style of ARCANE~\cite{yan2022arcane}. Under a common recipe, class-aware placement is
-the only exact design that answers requests faster than retraining at more than 80\% accuracy
-(\SthreeSpeedup--\DsKfiveSpeedup$\times$), with the replay cap, slice order and shard count as knobs. But a monolithic
+and per-class placement in the style of ARCANE~\cite{yan2022arcane}. Under a common recipe on CIFAR-10 and one device,
+class-aware placement is the only exact design that answers requests faster than retraining at usable accuracy
+(\SthreeSpeedup--\DsKfiveSpeedup$\times$ at \SthreeRetain--\DsKfiveRetain\%), with the replay cap, slice order and shard count as knobs. But a monolithic
 retrain stopped at the same time budget is at least as accurate, except under deadlines of about \TightFracSzero\% of a full retrain:
 placement buys time at the rate of early stopping.
 \item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
 lineage audit, bitwise comparison with a from-scratch build, forget/retain accuracy and membership inference. The
-unlearned system is bitwise identical to a scratch build for all ten classes, on CPU and at full scale on the GPU. We also show why behavioural tests alone are insufficient: a router that saw the deleted class
+unlearned system is bitwise identical to a scratch build for all ten classes, proven on CPU and observed at full scale on the GPU (one seed). We also show why behavioural tests alone are insufficient: a router that saw the deleted class
 and one that never did route its images similarly (\OldStaleRoutedOwner\% vs.\ \OldRetrainedRoutedOwner\% to the former owner shard).
 \item \textbf{C4 Evaluation pitfalls and negative results.} Three accounting choices each changed our
 conclusions: per-slice instead of end-to-end cost (the original evaluation), sample counts that price a $16\times16$

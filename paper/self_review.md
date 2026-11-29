@@ -90,7 +90,8 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [x] (one clause in method.tex: SCRUB/SalUn would not pass a lineage audit either) R2.6 (existing methods): only fine-tuning is run. Either justify it or run SCRUB on the S0 checkpoints (~1 GPU-h).
 - [x] (B2 reframing leads with the non-obvious results) R2.5 ("almost trivial"): lead the introduction with the non-obvious results (F27 slower-than-retrain classes; F3
       invisible stale gate).
-- [ ] Remove "PROVISIONAL DRAFT" comments once each section has been re-checked.
+- [x] (30 Nov) Remove "PROVISIONAL DRAFT" comments once each section has been re-checked (intro: K=5 at 77.5% contradicted ">80%",
+      now "77.5-86.0%, CIFAR-10, one device"; GPU bitwise qualified "one seed"; discussion: samples -> FLOPs).
 
 ## Fix log
 - 28 Nov: Table I shows training FLOPs instead of samples (F48) and a store column. The traceability table checks
