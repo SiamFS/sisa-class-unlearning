@@ -21,7 +21,7 @@ architecture, set its cost. Lineage-keyed storage addresses
 the first by construction: the registry knows what each component was trained on, and the deletion workflow cannot
 reuse a component whose lineage contains the deleted class.
 
-\emph{Threats to validity.} We evaluate CIFAR-10 with ten classes and one backbone, and CIFAR-100 superclasses with one seed;
+\emph{Threats to validity.} We evaluate CIFAR-10 with ten classes and one backbone, and CIFAR-100 superclasses with \CcSeedPhrase;
 with more classes, slice chains and the replay cost of early classes grow, as the 20-class run shows. All timings come from one
 laptop GPU (Apple M5 Pro, PyTorch MPS); absolute times will differ on server GPUs, so we also report training
 FLOPs, and parallel training of shards is analysed, not measured. Bitwise equality on the GPU relied on

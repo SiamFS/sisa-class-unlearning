@@ -95,7 +95,7 @@ about the exchange rate of early stopping. The one exception is the tightest dea
 (\TightTTC\,s; S3 ahead in \TightWins{} of \TightPairs), but one epoch later (\TightNextTTC\,s) \TightNextRetain\%. No other S3 point lies above
 the monolith's accuracy--time curve.
 On a second dataset the saving vanishes even against the full schedule: on CIFAR-100 with its 20 superclasses as
-classes (seed 0, all \CcPairs{} requests), the 12-class shard makes S3 answer in \CcSthreeTTC\,s against
+classes (\CcSeedPhrase, \CcPairs{} paired requests), the 12-class shard makes S3 answer in \CcSthreeTTC\,s against
 \CcSzeroTTC\,s for a full retrain (slower on \CcSlowerThanSzero{} requests) at \CcSthreeRetain\% vs.\ \CcSzeroRetain\%; stopped after \CcBudgetE{} epochs
 the monolith needs \CcBudgetTTC\,s and keeps \CcBudgetRetain\% (more accurate in \CcBudgetWins{} of \CcPairs).
 A deployment that only needs faster exact compliance should shorten the retrain before it changes the architecture.

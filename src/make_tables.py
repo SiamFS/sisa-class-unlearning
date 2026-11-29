@@ -232,21 +232,26 @@ def cifar100(macros):
             out[(seed, d["deleted"][0])] = (d["deletion"]["ttc_seconds"], d["eval"]["gate"]["retain_acc"])
         return out
     s3, s0 = dels("S3cap875nat", "K2sem_cap875_natural"), dels("S0", "resnet20mono")
-    j = sorted(set(s3) & set(s0))
+    pts = {}
+    for f in raw.glob("cifar100c__S0budget__resnet20mono_plateau_trunc__del-*__s*.json"):
+        d = json.loads(f.read_text()); seed = int(f.stem.rsplit("__s", 1)[1])
+        for p in d["points"]:
+            pts.setdefault(p["epochs"], {})[(seed, d["deleted"][0])] = (p["ttc_seconds"], p["retain_acc"])
+    # pool only seeds complete in all three systems (20 requests each), so a half-finished seed never shifts the macros
+    def done(d, s):
+        return sum(k[0] == s for k in d) == 20
+    seeds = sorted(s for s in {k[0] for k in s3} if done(s3, s) and done(s0, s) and any(done(d, s) for d in pts.values()))
+    j = sorted(k for k in set(s3) & set(s0) if k[0] in seeds)
     if not j:
         return
-    macros["CcPairs"] = str(len(j)); macros["CcSeeds"] = str(len({k[0] for k in j}))
+    macros["CcPairs"] = str(len(j)); macros["CcSeeds"] = str(len(seeds))
+    macros["CcSeedPhrase"] = {1: "one seed", 2: "two seeds", 3: "three seeds"}[len(seeds)]
     for tag, d in (("Szero", s0), ("Sthree", s3)):
         macros[f"Cc{tag}TTC"] = fmt(np.mean([d[k][0] for k in j]), 0)
         macros[f"Cc{tag}Retain"] = fmt(np.mean([d[k][1] for k in j]), 1, True)
     macros["CcSpeedup"] = fmt(np.mean([s0[k][0] for k in j]) / np.mean([s3[k][0] for k in j]), 2)
     macros["CcSthreeTTCmin"] = fmt(min(s3[k][0] for k in j), 0); macros["CcSthreeTTCmax"] = fmt(max(s3[k][0] for k in j), 0)
     macros["CcSlowerThanSzero"] = str(sum(s3[k][0] > s0[k][0] for k in j))
-    pts = {}
-    for f in raw.glob("cifar100c__S0budget__resnet20mono_plateau_trunc__del-*__s*.json"):
-        d = json.loads(f.read_text()); seed = int(f.stem.rsplit("__s", 1)[1])
-        for p in d["points"]:
-            pts.setdefault(p["epochs"], {})[(seed, d["deleted"][0])] = (p["ttc_seconds"], p["retain_acc"])
     s3ttc = np.mean([s3[k][0] for k in j])
     ok = [E for E, d in pts.items() if set(j) <= set(d) and np.mean([d[k][0] for k in j]) <= s3ttc]
     if ok:
