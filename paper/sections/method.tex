@@ -17,7 +17,7 @@ and do not change a class-level request, so they are not used. No official code 
 stronger approximate methods~\cite{kurmanji2023scrub,fan2024salun} could not pass a lineage audit either).
 
 \subsection{Backbone, data and recipe}
-CIFAR-10~\cite{krizhevsky2009cifar} with the official 10\,k test set held out; the 50\,k training pool is split
+CIFAR-10~\cite{krizhevsky2009cifar} (and, as a check, CIFAR-100 with its 20 superclasses as classes) with the official 10\,k test set held out; the 50\,k training pool is split
 stratified into 45\,k training and 5\,k validation images with a fixed seed. Every model is a CIFAR ResNet-20
 trunk~\cite{he2016resnet} (16/32/64 channels, 272\,k parameters with a cosine classifier). Recipe for every
 specialist, shard model and S0: AdamW (lr $8\cdot10^{-4}$, weight decay $5\cdot10^{-4}$), batch 64, label smoothing

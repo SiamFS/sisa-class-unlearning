@@ -8,7 +8,7 @@ exact, retrain a monolithic model and choose its stopping rule from the target T
 every class-aware operating point but the tightest deadline (about half a minute), and random-placement SISA gives no saving on class requests at twice the inference
 cost. Class-aware placement is the design that makes per-class requests cheaper than a \emph{full} retrain, with the
 replay cap, slice order and shard count as knobs (Table~\ref{tab:tradeoff}); slice reuse across five-request
-streams did not lift it above a stopped monolith either; whether larger models or class counts do, we did not test. Whatever the
+streams did not lift it above a stopped monolith either, and with 20 classes (CIFAR-100 superclasses) it saved nothing. Whatever the
 placement, retrain the router on every request: a stale router is invisible to every accuracy and behavioural check.
 Per-class placement answers requests instantly, but in our hands its one-class components did not learn usable class
 boundaries on CIFAR-10.
@@ -21,8 +21,8 @@ architecture, set its cost. Lineage-keyed storage addresses
 the first by construction: the registry knows what each component was trained on, and the deletion workflow cannot
 reuse a component whose lineage contains the deleted class.
 
-\emph{Threats to validity.} We evaluate one dataset (CIFAR-10) with ten classes and one backbone; with many more
-classes, per-shard slice chains grow and the replay cost of early classes grows with them. All timings come from one
+\emph{Threats to validity.} We evaluate CIFAR-10 with ten classes and one backbone, and CIFAR-100 superclasses with one seed;
+with more classes, slice chains and the replay cost of early classes grow, as the 20-class run shows. All timings come from one
 laptop GPU (Apple M5 Pro, PyTorch MPS); absolute times will differ on server GPUs, so we also report samples
 processed, and parallel training of shards is analysed, not measured. Bitwise equality on the GPU relied on
 observed determinism of our software stack. ARCANE was reimplemented without official code; our reimplementation

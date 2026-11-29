@@ -404,3 +404,12 @@ Source: raw/cifar10__S0budget__resnet20mono_plateau_trunc_E1-2-3-4__*, raw/cifar
 F54 FINAL (29 Nov 02:05, 3 seeds, 30 paired deletions): S3 K=5 p3 29 s / 73.9% vs S0 E=3 29 s / 70.8% (S3 ahead
 28/30, +3.1 points); S0 E=4 38 s / 75.3% (S3 ahead 6/30). Deadline = 5% of a full-schedule S0 retrain. The only
 measured regime where class-aware placement beats a stopped monolith. Macros Tight* (make_tables.tight_deadline).
+
+## F55 (29 Nov 10:25, seed 0, all 20 classes) — second dataset: on CIFAR-100 superclasses placement saves nothing
+CIFAR-100 with its 20 superclasses as labels (45k/5k/10k, same recipe/backbone, DECISIONS 29 Nov). Semantic
+placement K=2 gives 12 organism / 8 object classes. S3: base build 2049 s, test 63.5%, gate routing 83.5%, store 22 MB;
+deletions 629 s mean (41-1347 s), retain 63.5%. S0: base 74.5% (57 epochs, 592 s); retrains 649 s mean, retain 75.0%.
+S3 is 1.03x faster on average, slower than a full retrain in 10/20 requests, and 11.5 points less accurate: the
+full-schedule monolith already dominates, so the CIFAR-10 saving does not carry over to 20 classes at K=2 (longer
+slice chains, more replay, harder routing). Stopped-S0 curve running (10:22). One seed. Macros Cc* (make_tables.cifar100).
+Source: raw/cifar100c__S3cap875nat__*__s0, raw/cifar100c__S0__resnet20mono__*__s0.
