@@ -37,7 +37,7 @@ retrain stopped at the same time budget is at least as accurate, except under de
 placement buys time at the rate of early stopping.
 \item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
 lineage audit, bitwise comparison with a from-scratch build, forget/retain accuracy and membership inference. The
-unlearned system is bitwise identical to a scratch build for all ten classes, proven on CPU and observed at full scale on the GPU (one seed). We also show why behavioural tests alone are insufficient: a router that saw the deleted class
+unlearned system is bitwise identical to a scratch build for all ten classes, tested on deterministic CPU kernels at reduced scale and observed at full scale on the GPU (one seed). We also show why behavioural tests alone are insufficient: a router that saw the deleted class
 and one that never did route its images similarly (\OldStaleRoutedOwner\% vs.\ \OldRetrainedRoutedOwner\% to the former owner shard).
 \item \textbf{C4 Evaluation pitfalls and negative results.} Three accounting choices each changed our
 conclusions: per-slice instead of end-to-end cost (the original evaluation), sample counts that price a $16\times16$

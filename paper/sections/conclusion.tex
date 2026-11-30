@@ -2,7 +2,7 @@
 We treated class-level erasure as a requirement of a deep learning service and the placement of classes as its
 central design decision. A lineage-keyed component store makes deletions rebuilds through the store, which turns
 exactness into a testable property: the unlearned system was bitwise identical to a from-scratch build for every
-class (on CPU by construction, on the GPU as observed for one seed). Under a common recipe on CIFAR-10, class-aware placement with a retrained router answered class requests faster
+class (tested on deterministic CPU kernels at reduced scale; observed at full scale on the GPU for one seed). Under a common recipe on CIFAR-10, class-aware placement with a retrained router answered class requests faster
 than a full monolithic retrain (\SthreeSpeedup$\times$ at \SthreeRetain\% to \DsKfiveSpeedup$\times$ at
 \DsKfiveRetain\% retain accuracy, vs.\ \SzeroRetain\%), but not on the 20 CIFAR-100 superclasses; random-placement SISA saved nothing on such requests, and our per-class
 reimplementation was fast but inaccurate. Yet a monolithic retrain stopped at the same time budget was at least as
