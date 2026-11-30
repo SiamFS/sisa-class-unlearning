@@ -26,10 +26,9 @@ the original PDF's reference or our own PDF copy. Re-check page numbers before t
 | fan2024salun | SalUn (correct name; the original paper miscited it as "GBAU") | V 25 Nov | ICLR 2024; arXiv:2310.12508 |
 | ruff2018deep | Deep SVDD: bias-free network to avoid hypersphere collapse (S5 remedy) | V 25 Nov | PMLR 80:4393–4402, https://proceedings.mlr.press/v80/ruff18a.html |
 | golatkar2020eternal | weight scrubbing (pages differ between sources: omitted) | V 25 Nov | CVPR 2020 open access |
+| mokhov2018build | store rebuilds only invalidated components, as build systems do (architecture.tex, store subsection; O5) | V 30 Nov + Crossref re-check 1 Dec | doi:10.1145/3236774; PACMPL 2(ICFP), 2018, pp. 1–29 |
 
 Not cited (unverified or unnecessary): Polyzotis et al. SIGMOD Record 2018; Clipper; sparsely-gated MoE; CheckFreq.
 
-Candidates for O5 (build-system/provenance related work), verified 30 Nov via Crossref API, NOT yet in refs.bib
-(paper at 8 pp; add in Shift 11 only if one sentence fits):
-| mokhov2018build | build systems / content-addressed rebuild of only invalidated artefacts | V 30 Nov | Mokhov, Mitchell, Peyton Jones, "Build systems à la carte", Proc. ACM Program. Lang. 2(ICFP), 2018, pp. 1–29, doi:10.1145/3236774 |
+Other O5 candidate, verified 30 Nov via Crossref API, NOT in refs.bib (mokhov2018build was added 1 Dec, 22/22 cited):
 | mokhov2020buildjfp | extended version | V 30 Nov | Mokhov, Mitchell, Peyton Jones, "Build systems à la carte: Theory and practice", J. Funct. Program. 30, e11, 2020, doi:10.1017/S0956796820000088 |

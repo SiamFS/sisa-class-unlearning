@@ -52,7 +52,7 @@ tolerance was too loose to catch S6).
 Optional, CPU only, needs saved full outputs: a stronger attack (full softmax vector / loss). S2 has no MIA value:
 explain this in the table note (an untrained router has no "deployed confidence" mode recorded).
 
-### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — mostly fixed (availability = F15 numbers architecture.tex l.92; Store column in Table I; lineage-as-proof architecture.tex l.74-77; CIFAR-100c F55); OPEN: no build-system/provenance citation (candidate mokhov2018build verified 30 Nov, see reference_audit.md; add in Shift 11 if space)
+### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — mostly fixed (availability = F15 numbers architecture.tex l.92; Store column in Table I; lineage-as-proof architecture.tex l.74-77; CIFAR-100c F55); build-system citation mokhov2018build added 1 Dec (store subsection)
 - The availability claim (architecture.tex, last sentence) contradicts F15: only 4/9 or 6/9 classes are served,
   with 42–58% retain accuracy over all remaining classes.
 - STORE is marked pass, but no storage number appears in the paper.
@@ -102,8 +102,8 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
       recipe" and l.67 points to Sec. VI-E; kept.
 - [x] Response to reviewers: header, stale two-seed F53 sentence, CPU/MPS scope, "in simulation" fixed.
 - [ ] OPEN (author): double-blind status on EDAS (SUBMISSION_CHECKLIST item 1); the PDF cites "our earlier work".
-- [ ] OPEN (Shift 11): O5 provenance citation (mokhov2018build verified) if page 8 has room.
-- [ ] OPEN (seed 2): re-check "no faster" (abstract) / "saved nothing" (discussion) / "vanishes" (results) vs pooled CcSpeedup.
+- [x] O5 provenance citation: mokhov2018build added to the store subsection (architecture.tex), 1 Dec 05:40; still 8 pp.
+- [x] Seed 2: "no faster" / "saved nothing" / "vanishes" re-checked vs pooled CcSpeedup 1.04x (3 seeds), 1 Dec 05:05: hold.
 
 ## Fix log
 - 30 Nov 04:40: status headers of O3-O5 brought in line with the text (fixes were already in; checked by grep).
