@@ -426,3 +426,6 @@ F55 seed 1, stopped S0 (30 Nov 07:41): seeds 0-1 pooled (40 paired requests, mak
 655 s / 75.0% (1.04x, S3 slower in 19/40); S0 stopped at 35 epochs 346 s / 72.9%, more accurate in 40/40. Paper text
 ("two seeds", "no faster", "vanishes") checked in the PDF: holds. Seed 2 running since 07:41.
 Source raw/cifar100c__S0budget__*__s1.
+F55 seed 2, S3 (30 Nov 12:18, all 20 classes): base build 1995 s (specialists 1957 + gate 38), test 62.4%, store
+22 MB; deletions 639 s mean (49-1294 s), retain 63.5% -> within 1.5% TTC / 0.0 pts retain of seeds 0-1. S0 seed 2
+running since 12:18 (pauses 16:00 -> Shift 7), then stopped S0 seed 2. Source raw/cifar100c__S3cap875nat__*__s2.
