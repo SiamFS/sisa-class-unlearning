@@ -429,3 +429,7 @@ Source raw/cifar100c__S0budget__*__s1.
 F55 seed 2, S3 (30 Nov 12:18, all 20 classes): base build 1995 s (specialists 1957 + gate 38), test 62.4%, store
 22 MB; deletions 639 s mean (49-1294 s), retain 63.5% -> within 1.5% TTC / 0.0 pts retain of seeds 0-1. S0 seed 2
 running since 12:18 (pauses 16:00 -> Shift 7), then stopped S0 seed 2. Source raw/cifar100c__S3cap875nat__*__s2.
+F55 seed 2, S0 (1 Dec 03:00, all 20 classes; resumed after the Shift 6 pause at 16/20): retrains 663 s mean (533-853 s),
+retain 75.2%. Paired with S3 seed 2 (20 req): S3 1.04x faster on average (seeds 0/1: 1.03x/1.04x), slower than a full
+retrain in 9/20, less accurate in 20/20 (-11.7 pts) -> seeds 0-1 replicated. Stopped S0 seed 2 running since 03:00.
+Source raw/cifar100c__S0__resnet20mono__*__s2.
