@@ -52,7 +52,7 @@ tolerance was too loose to catch S6).
 Optional, CPU only, needs saved full outputs: a stronger attack (full softmax vector / loss). S2 has no MIA value:
 explain this in the table note (an untrained router has no "deployed confidence" mode recorded).
 
-### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — mostly fixed (availability = F15 numbers architecture.tex l.92; Store column in Table I; lineage-as-proof architecture.tex l.74-77; CIFAR-100c F55); OPEN: no build-system/provenance citation (verify before adding, Shift 11)
+### O5. Systems novelty: content-addressed caching is known; one dataset, one laptop; unsupported availability claim; no storage numbers — mostly fixed (availability = F15 numbers architecture.tex l.92; Store column in Table I; lineage-as-proof architecture.tex l.74-77; CIFAR-100c F55); OPEN: no build-system/provenance citation (candidate mokhov2018build verified 30 Nov, see reference_audit.md; add in Shift 11 if space)
 - The availability claim (architecture.tex, last sentence) contradicts F15: only 4/9 or 6/9 classes are served,
   with 42–58% retain accuracy over all remaining classes.
 - STORE is marked pass, but no storage number appears in the paper.

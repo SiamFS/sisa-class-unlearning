@@ -28,3 +28,8 @@ the original PDF's reference or our own PDF copy. Re-check page numbers before t
 | golatkar2020eternal | weight scrubbing (pages differ between sources: omitted) | V 25 Nov | CVPR 2020 open access |
 
 Not cited (unverified or unnecessary): Polyzotis et al. SIGMOD Record 2018; Clipper; sparsely-gated MoE; CheckFreq.
+
+Candidates for O5 (build-system/provenance related work), verified 30 Nov via Crossref API, NOT yet in refs.bib
+(paper at 8 pp; add in Shift 11 only if one sentence fits):
+| mokhov2018build | build systems / content-addressed rebuild of only invalidated artefacts | V 30 Nov | Mokhov, Mitchell, Peyton Jones, "Build systems à la carte", Proc. ACM Program. Lang. 2(ICFP), 2018, pp. 1–29, doi:10.1145/3236774 |
+| mokhov2020buildjfp | extended version | V 30 Nov | Mokhov, Mitchell, Peyton Jones, "Build systems à la carte: Theory and practice", J. Funct. Program. 30, e11, 2020, doi:10.1017/S0956796820000088 |
