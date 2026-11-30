@@ -13,7 +13,7 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
       remove the author block, replace the repo URL with "available after review", and cite our own arXiv paper
       (mahi2026sisa) in the third person — the introduction currently says "Our earlier work" and "our original
       system"; these must be rephrased ("Mahi et al. proposed ...") for a blind version.
-- [ ] **Author list and order** (7 authors, `paper/main.tex` lines 22–27): Ishrak Hamim Mahi, Siam Ferdous, Md Sakib
+- [ ] **Author list and order** (7 authors, `paper/main.tex` lines 23–28): Ishrak Hamim Mahi, Siam Ferdous, Md Sakib
       Sadman Badhon, Nabid Hasan Omi, Md Habibun Nabi Hemel, Farig Yousuf Sadeque, Md. Tanzim Reza. Confirm names,
       order, affiliations and emails with every co-author. All 7 must be added on EDAS too.
 - [ ] Co-authors have read the final PDF (Siam in particular: the implementation base is his `resnet-backbone` branch).
@@ -27,7 +27,7 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
 ## EDAS form
 - [ ] Track: **Academic** (full manuscript up to 8 pages; an extended abstract must be at least 4 pages).
 - [ ] Topic area (choose ONE): **Systems Architecture** (first choice); alternative: Systems Integration & Verification.
-- [ ] Title: copy from `paper/main.tex` line 20.
+- [ ] Title: copy from `paper/main.tex` line 21.
 - [ ] Short abstract: paste `paper/sections/abstract.tex` without LaTeX macros — use the numbers from the compiled PDF.
 - [ ] Upload `paper/main.pdf`.
 
