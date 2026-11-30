@@ -93,6 +93,18 @@ Scaling (CIFAR-100 superclasses) is out of budget unless GPU time remains after 
 - [x] (30 Nov) Remove "PROVISIONAL DRAFT" comments once each section has been re-checked (intro: K=5 at 77.5% contradicted ">80%",
       now "77.5-86.0%, CIFAR-10, one device"; GPU bitwise qualified "one seed"; discussion: samples -> FLOPs).
 
+## Second pass (1 Dec 2026, Shift 7) — full read of all sections + rendered pp. 6-7
+- [x] "proven on CPU" / "on CPU by construction" (abstract, intro C3, conclusion) overclaimed: the CPU check is a test at
+      reduced scale (150/40/100 images per class, 2 epochs). Now "tested on deterministic CPU kernels at reduced scale".
+- [x] Abstract (~320 words) had one four-line sentence; split into shorter sentences, no claim or qualifier removed.
+- [x] results.tex cap-0.5 sentence rendered "at cap 0.5 0 requests" (macro = 0); now "0 of the ten requests".
+- [x] results.tex l.31 "only exact design that saves time at >80%" vs the stopped S0: qualified by "under this common
+      recipe" and l.67 points to Sec. VI-E; kept.
+- [x] Response to reviewers: header, stale two-seed F53 sentence, CPU/MPS scope, "in simulation" fixed.
+- [ ] OPEN (author): double-blind status on EDAS (SUBMISSION_CHECKLIST item 1); the PDF cites "our earlier work".
+- [ ] OPEN (Shift 11): O5 provenance citation (mokhov2018build verified) if page 8 has room.
+- [ ] OPEN (seed 2): re-check "no faster" (abstract) / "saved nothing" (discussion) / "vanishes" (results) vs pooled CcSpeedup.
+
 ## Fix log
 - 30 Nov 04:40: status headers of O3-O5 brought in line with the text (fixes were already in; checked by grep).
 - 28 Nov: Table I shows training FLOPs instead of samples (F48) and a store column. The traceability table checks
