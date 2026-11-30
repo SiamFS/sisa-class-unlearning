@@ -422,3 +422,7 @@ F55 seed 1, S0 (30 Nov 05:45, all 20 classes): base 74.5% (61 epochs, 633 s); re
 75.0%. Paired with S3 seed 1 (20 req): S3 1.04x faster on average (seed 0: 1.03x), slower than a full retrain in 9/20,
 less accurate in 20/20 (-11.5 pts) -> seed 0 replicated. Stopped S0 seed 1 running since 05:45.
 Source raw/cifar100c__S0__resnet20mono__*__s1.
+F55 seed 1, stopped S0 (30 Nov 07:41): seeds 0-1 pooled (40 paired requests, make_tables): S3 632 s / 63.5% vs S0
+655 s / 75.0% (1.04x, S3 slower in 19/40); S0 stopped at 35 epochs 346 s / 72.9%, more accurate in 40/40. Paper text
+("two seeds", "no faster", "vanishes") checked in the PDF: holds. Seed 2 running since 07:41.
+Source raw/cifar100c__S0budget__*__s1.
