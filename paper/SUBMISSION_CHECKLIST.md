@@ -34,6 +34,8 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
 ## PDF checks (Claude runs these at the freeze; re-check after any edit)
 - [ ] ≤ 8 pages including references (`pdfinfo paper/main.pdf | grep Pages`).
 - [ ] All fonts embedded (`pdffonts paper/main.pdf`: every row "emb yes").
+- [ ] Body font is Times (`pdffonts paper/main.pdf | grep -c LMRoman` prints 0; text = TeXGyreTermesX, math = newtx;
+      DejaVuSans comes only from the matplotlib figure). Fixed 1 Dec: under tectonic the paper had been in Latin Modern.
 - [ ] No red `[..]` placeholders (`\num{}`), no "??" references, no TODO/REVISIT text in the PDF
       (`pdftotext paper/main.pdf - | grep -nE '\?\?|TODO|REVISIT|\[num'`).
 - [ ] US letter, IEEEtran `conference` class (unchanged).
