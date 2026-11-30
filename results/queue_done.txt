@@ -104,3 +104,5 @@ env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s3 --seed 1
 env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s0 --seed 1
 env ERASE_DATASET=cifar100c .venv/bin/python -m src.s0_budget --seed 1
 env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s3 --seed 2
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s0 --seed 2
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.s0_budget --seed 2

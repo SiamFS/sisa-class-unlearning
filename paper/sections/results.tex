@@ -96,7 +96,7 @@ about the exchange rate of early stopping. The one exception is the tightest dea
 the monolith's accuracy--time curve.
 On a second dataset the saving vanishes even against the full schedule: on CIFAR-100 with its 20 superclasses as
 classes (\CcSeedPhrase, \CcPairs{} paired requests), the 12-class shard makes S3 answer in \CcSthreeTTC\,s against
-\CcSzeroTTC\,s for a full retrain (slower on \CcSlowerThanSzero{} requests) at \CcSthreeRetain\% vs.\ \CcSzeroRetain\%; stopped after \CcBudgetE{} epochs
+\CcSzeroTTC\,s for a full retrain (slower on \CcSlowerThanSzero{} of \CcPairs) at \CcSthreeRetain\% vs.\ \CcSzeroRetain\%; stopped after \CcBudgetE{} epochs
 the monolith needs \CcBudgetTTC\,s and keeps \CcBudgetRetain\% (more accurate in \CcBudgetWins{} of \CcPairs).
 A deployment that only needs faster exact compliance should shorten the retrain before it changes the architecture.
 

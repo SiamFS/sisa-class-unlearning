@@ -433,3 +433,7 @@ F55 seed 2, S0 (1 Dec 03:00, all 20 classes; resumed after the Shift 6 pause at 
 retain 75.2%. Paired with S3 seed 2 (20 req): S3 1.04x faster on average (seeds 0/1: 1.03x/1.04x), slower than a full
 retrain in 9/20, less accurate in 20/20 (-11.7 pts) -> seeds 0-1 replicated. Stopped S0 seed 2 running since 03:00.
 Source raw/cifar100c__S0__resnet20mono__*__s2.
+F55 seed 2, stopped S0 (1 Dec 04:56) -> F55 FINAL, 3 seeds pooled (60 paired requests, make_tables): S3 634 s / 63.5% vs
+S0 658 s / 75.1% (1.04x; S3 slower in 28/60, range 41-1347 s); S0 stopped at 35 epochs 346 s / 72.9%, more accurate
+than S3 in 60/60. Paper text ("three seeds" by macro, "no faster", "saved nothing", "vanishes") checked in the PDF:
+holds (pooled speed-up unchanged at 1.04x). Source raw/cifar100c__S0budget__*__s2.
