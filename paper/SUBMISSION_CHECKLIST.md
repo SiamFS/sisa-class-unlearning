@@ -43,6 +43,9 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
 - [ ] No red `[..]` placeholders (`\num{}`), no "??" references, no TODO/REVISIT text in the PDF
       (`pdftotext paper/main.pdf - | grep -nE '\?\?|TODO|REVISIT|\[num'`).
 - [ ] US letter, IEEEtran `conference` class (unchanged).
+- [ ] No stretched columns: `cd paper && tectonic -X compile main.tex 2>&1 | grep -c 'badness 10000'` prints 0. The
+      `\vspace{0pt plus 1fill}` before "Requirement traceability" (results.tex) keeps p. 7's left-column slack at the
+      column foot (added 2 Dec); if text before it changes, remove it and look at p. 7 again.
 - [ ] IEEE PDF eXpress: probably only for the FINAL version (Feb 2027); not needed for the initial submission unless
       EDAS asks.
 
