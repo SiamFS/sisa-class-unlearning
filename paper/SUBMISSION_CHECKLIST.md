@@ -22,6 +22,10 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
       `gh repo edit IshrakHamim/erasure-ready-unlearning --visibility public --accept-visibility-change-consequences`
       License is already MIT (all 7 authors); Siam has agreed to reuse of his code. Check the README renders and that
       no private files (STATE.md, RUNNING.md, logs with local paths) are in the repo — `scripts/check_push.sh` checks this.
+- [ ] **AI-use disclosure.** IEEE's author policy asks that use of AI-generated content (text, figures, code) be
+      disclosed in the Acknowledgments. The paper has no Acknowledgments yet; the author decides the wording (~2 lines).
+      Page 8 is full (2 Dec: ~3 pt free), so adding it needs a matching cut — ask Claude to make the cut once the
+      wording is fixed. Confirm the requirement on the SysCon/EDAS author instructions.
 - [ ] Final commit hash recorded in STATE.md (P4.11).
 
 ## EDAS form

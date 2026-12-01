@@ -55,7 +55,7 @@ and a content-addressed store keyed by that lineage.
   n/.style={anchor=west, align=left, text=black!75}]
   \newcommand{\delx}[1]{\draw[red!70!black, thin, opacity=0.45] (#1.north west) -- (#1.south east) (#1.south west) -- (#1.north east);}
   % (a) random placement
-  \node[h] at (-1, 0) {(a) random placement (SISA, S1)};
+  \node[h] at (-1, 0) {(a) random placement (SISA)};
   \foreach \s/\y in {1/-4, 2/-8} {
     \node[l] at (9, \y) {shard \s};
     \foreach \i in {0,...,3} \node[r] at (13+\i*8, \y) {mixed};
@@ -88,7 +88,7 @@ The placement policy maps classes to $K$ shards and orders the classes inside ea
 Shard $s$ with class order $(c_1,\dots,c_{n_s})$ produces a chain of specialist checkpoints
 $\theta_{s,j}=F(\theta_{s,j-1}; D_{c_j}, B_{c_1..c_{j-1}})$, where $B$ are replay samples of the earlier classes.
 A request for $c_j$ invalidates $\theta_{s,j},\dots,\theta_{s,n_s}$ and nothing else. Three policies span the design
-space (Fig.~\ref{fig:placement}):\emph{random} placement (SISA~\cite{bourtoule2021sisa}: every shard holds every class, so a class request
+space (Fig.~\ref{fig:placement}): \emph{random} placement (SISA~\cite{bourtoule2021sisa}: every shard holds every class, so a class request
 invalidates every shard), \emph{class-aware} placement (ours: one shard per group of classes), and \emph{per-class}
 placement (ARCANE~\cite{yan2022arcane}: one model per class, so a request only drops a model). Inside class-aware
 placement, two decisions matter. \emph{Grouping}: classes are grouped by WordNet similarity of their names, which
