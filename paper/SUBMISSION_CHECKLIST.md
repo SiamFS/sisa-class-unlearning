@@ -8,7 +8,7 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
       Vancouver (12–15 Apr 2027) and presents. Confirm with co-authors who will go and who pays before submitting.
 
 ## Before uploading
-- [ ] **Blind review?** Not stated on the SysCon site (checked 24 Nov). Check the EDAS submission page. The PDF is NOT
+- [ ] **Blind review?** Not stated on the SysCon site (checked 24 Nov; re-checked 2 Dec, still not stated). Check the EDAS submission page. The PDF is NOT
       anonymised (author names, Brac University emails, GitHub URL in "Code availability"). If EDAS says double-blind:
       remove the author block, replace the repo URL with "available after review", and cite our own arXiv paper
       (mahi2026sisa) in the third person — the introduction currently says "Our earlier work" and "our original
@@ -25,14 +25,23 @@ Draft written 28 Nov (Shift 4); re-check every item at the freeze (6 Dec 16:00).
 - [ ] **AI-use disclosure.** IEEE's author policy asks that use of AI-generated content (text, figures, code) be
       disclosed in the Acknowledgments. The paper has no Acknowledgments yet; the author decides the wording (~2 lines).
       Page 8 is full (2 Dec: ~3 pt free), so adding it needs a matching cut — ask Claude to make the cut once the
-      wording is fixed. Confirm the requirement on the SysCon/EDAS author instructions.
+      wording is fixed. SysCon's own author pages do not mention AI (checked 2 Dec), so IEEE's general policy applies;
+      check the EDAS submission form too.
 - [ ] Final commit hash recorded in STATE.md (P4.11).
 
 ## EDAS form
 - [ ] Track: **Academic** (full manuscript up to 8 pages; an extended abstract must be at least 4 pages).
 - [ ] Topic area (choose ONE): **Systems Architecture** (first choice); alternative: Systems Integration & Verification.
 - [ ] Title: copy from `paper/main.tex` line 21.
-- [ ] Short abstract: paste `paper/sections/abstract.tex` without LaTeX macros — use the numbers from the compiled PDF.
+- [ ] Short abstract: paste `paper/abstract_plain.txt` (the abstract with every number macro expanded, plain ASCII;
+      307 words / 1,994 characters on 2 Dec). Regenerate it after any change to the abstract or its numbers:
+      `.venv/bin/python -m src.abstract_text`. SysCon's author instructions and CFP page state no word limit ("a short
+      abstract (for reviewer reference)", checked 2 Dec); if the EDAS field enforces one, ask Claude for a shortened
+      form-only version (the PDF abstract stays as is).
+- [ ] Keywords: SysCon states no requirement and the paper has no "Index Terms" block (the IEEE template has one, but
+      it is optional). Adding one costs ~2 lines on p. 1, and p. 8 is full, so it needs a matching cut. Fill in the
+      EDAS keyword field if it has one, e.g. machine unlearning; right to erasure; SISA; systems architecture;
+      verification and validation.
 - [ ] Upload `paper/main.pdf`.
 
 ## PDF checks (Claude runs these at the freeze; re-check after any edit)
