@@ -36,7 +36,7 @@ the original PDF's reference or our own PDF copy. Re-check page numbers before t
 | ebrahimpour2026leakage | class-unlearning evaluations miss leakage via remaining classes (related, 2 Dec) | V 2 Dec | ICML 2026, PMLR 306:27569–27593 |
 | ding2026ease | concurrent: efficient unlearning vs early-stopped retrain control (related, 2 Dec) | V 2 Dec (preprint, not peer reviewed). The paper is on federated multimodal unlearning; the cited point is its App. D "Compute-Matched Retrain Comparison" (retrain early-stopped at 25/50/75% of rounds vs. the method), checked in the PDF 2 Dec | arXiv:2605.00733 (May 2026) |
 
-Independent re-check of the 8 refs added 2 Dec (shift session, 2 Dec 04:00): Crossref (SAFE, ERASER, Snapcase, Boundary,
+Independent re-check of the 8 refs added 2 Dec (shift session, 2 Dec 03:30): Crossref (SAFE, ERASER, Snapcase, Boundary,
 Eisenhofer), PMLR v306 listing + abstract (Ebrahimpour-Boroojeny), OpenReview venue "ICLR 2025 Poster" (S3T), arXiv API +
 PDF (EASE). Titles, authors, venues, pages match refs.bib; each sentence in related.tex matches the source's abstract.
 30/30 entries cited.
