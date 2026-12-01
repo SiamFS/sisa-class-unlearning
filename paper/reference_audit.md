@@ -28,6 +28,15 @@ the original PDF's reference or our own PDF copy. Re-check page numbers before t
 | golatkar2020eternal | weight scrubbing (pages differ between sources: omitted) | V 25 Nov | CVPR 2020 open access |
 | mokhov2018build | store rebuilds only invalidated components, as build systems do (architecture.tex, store subsection; O5) | V 30 Nov + Crossref re-check 1 Dec | doi:10.1145/3236774; PACMPL 2(ICFP), 2018, pp. 1–29 |
 
+| dukler2023safe | SAFE shard graphs: accuracy vs forgetting cost of shard design (related, 2 Dec) | V 2 Dec (Crossref) | doi:10.1109/ICCV51070.2023.01569; ICCV 2023 pp. 17062–17072 |
+| chowdhury2025s3t | S3T: sequential slices + PEFT layers, exact unlearning (related, 2 Dec) | V 2 Dec | ICLR 2025; arXiv:2406.16257 |
+| hu2024eraser | ERASER: serving-aware unlearning design space in MLaaS (related, 2 Dec) | V 2 Dec (Crossref) | doi:10.1145/3658644.3670398; CCS 2024 pp. 3883–3897 |
+| schelter2024snapcase | Snapcase: model as materialised view over training data (related, 2 Dec) | V 2 Dec (Crossref; Crossref title misspells "Snarcase", paper says Snapcase) | doi:10.14778/3685800.3685853; PVLDB 17(12) pp. 4273–4276 |
+| chen2023boundary | Boundary Unlearning: class-level approximate unlearning (related, 2 Dec) | V 2 Dec (Crossref) | doi:10.1109/CVPR52729.2023.00750; CVPR 2023 pp. 7766–7775 |
+| eisenhofer2025verifiable | cryptographic proofs of unlearning (related, 2 Dec) | V 2 Dec (dblp) | IEEE SaTML 2025 pp. 479–496; arXiv:2210.09126 |
+| ebrahimpour2026leakage | class-unlearning evaluations miss leakage via remaining classes (related, 2 Dec) | V 2 Dec | ICML 2026, PMLR 306:27569–27593 |
+| ding2026ease | concurrent: efficient unlearning vs early-stopped retrain control (related, 2 Dec) | V 2 Dec (preprint, not peer reviewed) | arXiv:2605.00733 (May 2026) |
+
 Not cited (unverified or unnecessary): Polyzotis et al. SIGMOD Record 2018; Clipper; sparsely-gated MoE; CheckFreq.
 
 Other O5 candidate, verified 30 Nov via Crossref API, NOT in refs.bib (mokhov2018build was added 1 Dec, 22/22 cited):

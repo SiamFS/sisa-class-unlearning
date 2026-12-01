@@ -4,13 +4,16 @@
 property: transform learning into a summation form so that removing a sample updates a few summations instead of
 retraining. SISA~\cite{bourtoule2021sisa} generalises the idea to deep networks by \emph{s}harding the data,
 \emph{i}solating one model per shard, \emph{s}licing each shard and saving a checkpoint per slice, and
-\emph{a}ggregating the shard outputs; a deletion retrains one shard from the slice that held the sample. Its cost
-analysis assumes that requests touch few shards. A class-level request violates that assumption under random
-placement: every shard holds the class, so SISA degenerates to retraining all shards. GraphEraser~\cite{chen2022graph}
-and RecEraser~\cite{chen2022rec} keep the partition-and-aggregate pattern but learn the aggregator; KNOT~\cite{su2023knot}
-clusters federated clients so that only one cluster retrains. In all of them the learned aggregator sees every
-partition, so its own lineage must be handled for the system to stay exact---the issue that our original gate
-ignored. ARCANE~\cite{yan2022arcane} is the closest design to ours.
+\emph{a}ggregating the shard outputs; a deletion retrains one shard from the slice that held the sample. Later designs
+change what is isolated: SAFE~\cite{dukler2023safe} lets small shards share data along a shard graph to recover
+accuracy at a higher forgetting cost, and S3T~\cite{chowdhury2025s3t} trains parameter-efficient layers on slices in
+sequence, so a deletion deactivates layers instead of retraining them. These designs target sample-level requests,
+and SISA's cost analysis assumes that a request touches few shards. A class-level request violates that assumption
+under random placement: every shard holds the class, so SISA degenerates to retraining all shards.
+GraphEraser~\cite{chen2022graph} and RecEraser~\cite{chen2022rec} keep the partition-and-aggregate pattern but learn
+the aggregator, which then sees every partition; its own lineage must be handled for the system to stay exact---the
+issue that our original gate ignored. KNOT~\cite{su2023knot} clusters federated clients so that only one cluster
+retrains. ARCANE~\cite{yan2022arcane} is the closest design to ours.
 
 \emph{Relation to ARCANE.} ARCANE partitions the data by class and trains one one-class classifier per class with a
 class-centre objective; the class with the lowest anomaly score wins. A class-level request drops one model and
@@ -20,20 +23,31 @@ accuracy depends on how comparable the anomaly scores of independent models are.
 ARCANE on the placement spectrum (random $\rightarrow$ class groups $\rightarrow$ single classes); we measure all three
 under one backbone and one cost accounting rather than claim that one dominates.
 
-\emph{Deletion as a data-management problem.} The database community treats deletion as a system requirement with
+\emph{Deletion as a systems problem.} The data-management community treats deletion as a requirement with
 latency and cost targets: Amnesia~\cite{schelter2020amnesia} and HedgeCut~\cite{schelter2021hedgecut} design models
-that support low-latency decremental updates, and Shastri et al.~\cite{shastri2020gdpr} translate GDPR articles into
-system capabilities and measure their overhead in database systems. We adopt this view for deep models, where
-decremental updates are not available and the architecture must provide them.
+that support low-latency decremental updates, Snapcase~\cite{schelter2024snapcase} maintains a model as a
+materialised view over its training data, and Shastri et al.~\cite{shastri2020gdpr} translate GDPR articles into
+system capabilities and measure their overhead. ERASER~\cite{hu2024eraser} places unlearning inside an
+inference-serving system and explores when to execute deletions relative to queries. We adopt this view for deep
+classifiers, where decremental updates are not available: our lineage-keyed store applies the materialised-view idea
+at the granularity of trained components.
 
 \emph{Approximate unlearning.} Fine-tuning on the retain data, gradient-based scrubbing~\cite{golatkar2020eternal,graves2021amnesiac},
-teacher--student methods such as SCRUB~\cite{kurmanji2023scrub} and saliency-guided updates such as SalUn~\cite{fan2024salun}
-change a trained model so that it behaves as if the data were absent. They are cheap but give no lineage guarantee:
+teacher--student methods such as SCRUB~\cite{kurmanji2023scrub}, saliency-guided updates such as SalUn~\cite{fan2024salun}
+and, for whole classes, shifting the decision boundary~\cite{chen2023boundary} change a trained model so that it
+behaves as if the data were absent. They are cheap but give no lineage guarantee:
 Thudi et al.~\cite{thudi2022auditable} argue that unlearning can only be audited through the training procedure, not
 from the resulting weights. We include one fine-tuning baseline for context and label it approximate.
 
-\emph{Verification and privacy.} Membership inference~\cite{shokri2017membership,yeom2018privacy} is the usual
+\emph{Verification and evaluation.} Membership inference~\cite{shokri2017membership,yeom2018privacy} is the usual
 behavioural test, and Chen et al.~\cite{chen2021jeopardize} show that comparing a model before and after unlearning can
-itself leak the deleted data. Behavioural tests are necessary but not sufficient: we show on the original system that
-a router which saw the deleted class and one that never did route its images similarly. Our V\&V procedure
-therefore combines a lineage audit, an equivalence test against a from-scratch build, and behavioural checks.
+itself leak the deleted data. Eisenhofer et al.~\cite{eisenhofer2025verifiable} make the training-procedure audit
+verifiable by a third party with cryptographic proofs of unlearning. Recent work also questions how unlearning is
+evaluated: class-unlearning metrics can miss leakage through the remaining classes' outputs~\cite{ebrahimpour2026leakage},
+and concurrent work compares efficient unlearning with retraining stopped early, asking whether a saving only
+reflects a smaller training budget~\cite{ding2026ease}. Our pitfalls concern the cost side of this question: what is
+counted as the time of a request, and which retrain recipe is the baseline.
+
+\emph{Gap.} Prior designs are each evaluated against a full retrain or SISA under their own recipe and cost
+accounting; none compares the whole placement spectrum for class-level requests under one recipe and one accounting,
+or checks exactness with a lineage audit and a from-scratch equivalence test.

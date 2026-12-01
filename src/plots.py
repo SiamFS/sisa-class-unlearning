@@ -34,7 +34,7 @@ def save(fig, name):
 
 def pareto(G):
     """Retain accuracy vs TTC, linear zoom on the competitive region; systems far outside it are listed in a note."""
-    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     ylo, xhi, off = 69.0, 650.0, []
     pts = {}
     for sid, (lab, col, mk) in SYS.items():
@@ -101,15 +101,21 @@ def per_class(D):
     d = D[D.system.isin(["S0", "S3cap875nat", "S1"])]
     if d.empty:
         return
-    fig, ax = plt.subplots(figsize=(3.5, 1.9))
+    fig, ax = plt.subplots(figsize=(3.5, 1.6))
     order = ["S0", "S1", "S3cap875nat"]; w = 0.27
+    names = ["plane", "auto", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+    seq = [0, 1, 8, 9, 2, 3, 4, 5, 6, 7]  # S3's K=2 plan in slice order: vehicle shard, then animal shard
+    xs = np.array([0, 1, 2, 3, 4.6, 5.6, 6.6, 7.6, 8.6, 9.6])
     for i, sid in enumerate([s for s in order if s in set(d.system)]):
-        m = d[d.system == sid].groupby("cls").ttc_s.agg(["mean", "std"]).reindex(range(10))
+        m = d[d.system == sid].groupby("cls").ttc_s.agg(["mean", "std"]).reindex(seq)
         lab, col, _ = SYS[sid]
-        ax.bar(np.arange(10) + (i - 1) * w, m["mean"], w * 0.92, yerr=m["std"].fillna(0), color=col, label=lab,
+        ax.bar(xs + (i - 1) * w, m["mean"], w * 0.92, yerr=m["std"].fillna(0), color=col, label=lab,
                error_kw={"elinewidth": 0.6, "capsize": 1})
-    ax.set_xticks(range(10)); ax.set_xticklabels(["plane", "auto", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"], rotation=0)
-    ax.set_ylabel("TTC (s)"); ax.legend(frameon=False, ncol=3, loc="upper left"); ax.grid(axis="x", visible=False)
+    ax.axvline(3.8, color=INK2, lw=0.6, ls=":")
+    for xc, t in ((1.5, "vehicle shard, slice 1$\\rightarrow$4"), (7.1, "animal shard, slice 1$\\rightarrow$6")):
+        ax.text(xc, -0.21, t, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=6, color=INK2)
+    ax.set_xticks(xs); ax.set_xticklabels([names[c] for c in seq], rotation=0)
+    ax.set_ylabel("TTC (s)"); ax.legend(frameon=False, ncol=3, loc="upper right", bbox_to_anchor=(1, 1.12)); ax.grid(axis="x", visible=False)
     save(fig, "per_class_ttc")
 
 
@@ -162,9 +168,45 @@ def inference(G):
     save(fig, "inference_storage")
 
 
+def original_audit():
+    """Original system (2x5, delete 'dog'; same raw files as make_tables.p1a): (a) what the speed-up divided by,
+    (b) a stale vs a retrained gate under the behavioural tests."""
+    raw = RES / "raw"
+    so, m1 = raw / "p1a__f8b5c9f__K2R5solo__del-dog__s0.json", raw / "p1a__model1__sisanet__del-dog__s0.json"
+    ga = raw / "p1a__f8b5c9f__K2R5__gate-audit-dog__s0.json"
+    if not (so.exists() and m1.exists() and ga.exists()):
+        return
+    s, m, g = (json.loads(p.read_text()) for p in (so, m1, ga))
+    sl, gt = s["after"]["retrain_s_pure"], s["before"]["gate_train_s_pure"]
+    full, n = m["retrain_without"]["cost"]["wall_seconds"], len(s["after"]["retrained_slice_models_saved"])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.5, 1.3), gridspec_kw={"width_ratios": [1.15, 1]})
+    a.barh(2, full, 0.6, color=SYS["S0"][1])
+    a.barh(1, sl, 0.6, color=SYS["S3cap875nat"][1]); a.barh(1, gt, 0.6, left=sl, color=SYS["S4cap875"][1])
+    a.barh(0, sl / n, 0.6, color=SYS["S3cap875nat"][1], hatch="////", edgecolor="white", lw=0)
+    a.annotate("slices", (sl / 2, 1), ha="center", va="center", fontsize=5.8, color=INK)
+    a.annotate("gate", (sl + gt / 2, 1), ha="center", va="center", fontsize=5.8, color=INK)
+    a.annotate(f"{full / (sl + gt):.1f}$\\times$", (sl + gt, 1), xytext=(3, 0), textcoords="offset points", va="center", fontsize=6.5)
+    a.annotate(f"{full / (sl / n):.1f}$\\times$ claimed", (sl / n, 0), xytext=(3, 0), textcoords="offset points", va="center", fontsize=6.5)
+    a.set_yticks([0, 1, 2]); a.set_yticklabels(["per slice\n(original)", "end to end", "full retrain"])
+    a.set_xlabel("Seconds to delete one class"); a.grid(axis="y", visible=False); a.set_title("(a) cost accounting", fontsize=6.5)
+    st, rt = g["stale_gate"], g["retrained_gate"]
+    keys = [("deleted_routed_to_former_owner", "class to\nold shard"), ("deleted_class_acc", "forget\nacc."),
+            ("retain_acc_no_rejection", "retain\nacc.")]
+    x = np.arange(len(keys)); w = 0.38
+    for off, d, lab, col in ((-w / 2, st, "stale gate", SYS["S4cap875"][1]), (w / 2, rt, "retrained", SYS["S3cap875nat"][1])):
+        v = [100 * d[k] for k, _ in keys]
+        b.bar(x + off, v, w * 0.95, color=col, label=lab)
+        for xi, vi in zip(x + off, v):
+            b.annotate(f"{vi:.0f}", (xi, vi), xytext=(0, 1), textcoords="offset points", ha="center", fontsize=5.5, color=INK2)
+    b.set_xticks(x); b.set_xticklabels([l for _, l in keys]); b.set_ylim(0, 128); b.set_yticks([0, 25, 50, 75, 100]); b.set_ylabel("%")
+    b.grid(axis="x", visible=False); b.legend(frameon=False, fontsize=5.8, loc="upper center", bbox_to_anchor=(0.5, 1.0), handlelength=1)
+    b.set_title("(b) behavioural tests", fontsize=6.5)
+    save(fig, "original_audit")
+
+
 def main():
     G = pd.read_csv(RES / "summary_systems.csv"); D = pd.read_csv(RES / "summary_deletions.csv")
-    pareto(G); per_class(D); sequential(); inference(G)
+    pareto(G); per_class(D); sequential(); inference(G); original_audit()
 
 
 if __name__ == "__main__":
