@@ -95,6 +95,8 @@ Prefix every command with `.venv/bin/`. To run a campaign unattended, put one co
   MIA AUC, lineage audit), tables, figures.
 - `results/raw/` — one JSON per experiment; `results/*.md` — reproduction report, requirements, Gate B decision,
   findings; `figs/` — figures; `paper/` — LaTeX source and PDF.
+- `paper_elements/` — editable single-file copy of the paper (`main.tex` + figures as PDF/SVG/PNG + standalone
+  figure script); see its README.
 - `docs/explainer_bn/` — plain-language Bangla explainer of the original and the revised work (PDF; `build.py`
   writes the HTML, printed to PDF with headless Chrome).
 
