@@ -1,0 +1,63 @@
+\section{Verification and Evaluation Method}\label{sec:method}
+
+\subsection{Systems under test}
+All systems share one backbone, recipe, data split and seed set, so differences come from the architecture.
+\textbf{S0} monolithic ResNet-20, retrained from scratch without $c$ (gold standard and TTC baseline).
+\textbf{S1} SISA with random placement~\cite{bourtoule2021sisa}, $K=2$ shards, one ResNet-20 per shard, mean-softmax
+aggregation; a class request retrains every shard. We use one slice per shard: under random placement every slice
+contains $c$, so slicing cannot reduce the cost of a class request and only adds training cost.
+\textbf{S2} our class-aware placement with an untrained max-softmax router.
+\textbf{S3} our class-aware placement with the gate, retrained on every deletion (the main system).
+\textbf{S4} as S3 but the gate is never retrained (the original paper's Model~4; approximate).
+\textbf{S5} ARCANE-style per-class placement~\cite{yan2022arcane}: one one-class network per class, trained with the
+class-centre objective of ARCANE's Eq.~(1) and aggregated by the lowest anomaly score; deletion drops the model of $c$.
+ARCANE's training-state saving is implemented; its data selection and erasure-probability sorting act inside a class
+and do not change a class-level request, so they are not used. No official code was available; we reimplemented it. Because the one-class representations collapsed, we also report a bias-free variant without batch normalisation, the standard remedy for this failure mode~\cite{ruff2018deep}.
+\textbf{S6} fine-tuning the S0 model on the retain data after removing the class row (approximate, for context;
+stronger approximate methods~\cite{kurmanji2023scrub,fan2024salun} could not pass a lineage audit either).
+
+\subsection{Backbone, data and recipe}
+CIFAR-10~\cite{krizhevsky2009cifar} (and, as a check, CIFAR-100 with its 20 superclasses as classes) with the official 10\,k test set held out; the 50\,k training pool is split
+stratified into 45\,k training and 5\,k validation images with a fixed seed. Every model is a CIFAR ResNet-20
+trunk~\cite{he2016resnet} (16/32/64 channels, 272\,k parameters with a cosine classifier). Recipe for every
+specialist, shard model and S0: AdamW (lr $8\cdot10^{-4}$, weight decay $5\cdot10^{-4}$), batch 64, label smoothing
+0.15, random crop and flip, reduce-on-plateau (factor 0.5, patience 3), early stopping on validation accuracy (patience
+10, at least 10 epochs, at most 100), best checkpoint restored. The gate uses the same recipe with batch 128 and
+flip-only augmentation on $16\times16$ inputs. S5 follows ARCANE's reported setting (50 epochs, batch 64, Adam).
+Seeds 0, 1, 2; every system deletes each of the 10 classes, each deletion starting from the original system.
+Early stopping validates each component on its own classes only; the recipe and replay cap were chosen on earlier
+runs that saw every class, so exactness covers training, not hyperparameter selection.
+
+\subsection{Verification procedure}\label{sec:method-vv}
+\emph{Lineage audit (R-ERASE).} After every deletion the registry lists, for every deployed component, the classes it
+was trained on; the audit passes if none contains $c$.
+\emph{Exactness test.} On deterministic CPU kernels (\CpuProofScale{} train/val/test images per class, at most \CpuProofEpochs{} epochs per component, all 10 classes) we compare the unlearned system with
+a system built from an empty store on $D\setminus D_c$: every parameter and buffer of every component and every
+test prediction must be identical. Negative controls check that the test can fail: S4's gate must differ from the
+scratch gate; the shard that never held $c$ must be bit-identical to the original; the retrained shard must differ
+from the original. On the MPS accelerator, whose kernels PyTorch does not guarantee to be bit-reproducible, we
+repeat the comparison at full scale for every class: the unlearned system against a scratch build, at the level of
+weights and test predictions. For two classes we build a second scratch system; the criterion that does not rely on
+determinism is that the unlearned-vs-scratch disagreement is no larger than the scratch-vs-scratch disagreement.
+\emph{Forgetting (R-FORGET).} Forget accuracy on the test images of $c$, and a membership-inference attack: a
+logistic-regression attack model on the deployed system's confidence~\cite{yeom2018privacy,shokri2017membership},
+members are 1\,000 training images of $c$ and non-members its 1\,000 test images, five-fold cross-validated AUC;
+S0's AUC is the target. For systems that drop the deleted class's output this attack is a sanity check, at chance by
+construction; the erasure guarantee rests on the lineage audit.
+\emph{Utility (R-UTIL).} Retain accuracy on the test set without $c$ (every image counted; no rejection option) and
+agreement with S0's predictions on those images.
+
+\subsection{System metrics}
+\emph{TTC} is the wall-clock time from the request to a servable compliant system, including gate retraining, on
+one Apple M5 Pro (PyTorch MPS backend; the timer synchronises the device; two seed-0 S3 deletions overlapped another
+GPU job and are slightly inflated). We also report training FLOPs per deletion
+(forward and backward, from the samples each component type processes; a gate sample costs \GateFlopShare{} of a
+specialist sample), which do not depend on hardware. \emph{Storage} is the size of the component store and
+registry. \emph{Inference} cost is batch-1 latency and batch-1000 throughput of each architecture. \emph{Training cost}
+is the initial build time, sequential and ideal-parallel (shards are independent; we ran on one device and report the
+parallel makespan as analysis, not as a measured cluster result).
+\emph{Workload.} Five requests in a row, in three random orders, are replayed through S3 and S5, each run starting from a store
+that holds only the original system's components; for S0 every request is a full retrain, so its sequence cost is
+modelled from its measured single retrains (not run). A Poisson workload (0.5--8 requests/h) is simulated on a single
+deletion server with measured per-request costs, processing each request on arrival or in fixed batching windows;
+for S3 the cost of a batch is modelled from the measured slice and gate times of the original build.

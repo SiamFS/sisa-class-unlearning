@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "erasure-ready-unlearning: class-aware sharded architecture for class-level machine unlearning"
+license: MIT
+repository-code: "https://github.com/IshrakHamim/erasure-ready-unlearning"
+authors:
+  - given-names: Ishrak Hamim
+    family-names: Mahi
+  - given-names: Siam
+    family-names: Ferdous
+  - given-names: Md Sakib Sadman
+    family-names: Badhon
+  - given-names: Nabid Hasan
+    family-names: Omi
+  - given-names: Md Habibun Nabi
+    family-names: Hemel
+  - given-names: Farig Yousuf
+    family-names: Sadeque
+  - given-names: Md. Tanzim
+    family-names: Reza
+preferred-citation:
+  type: article
+  title: "Machine Unlearning for Class Removal through SISA-based Deep Neural Network Architectures"
+  authors:
+    - given-names: Ishrak Hamim
+      family-names: Mahi
+    - given-names: Siam
+      family-names: Ferdous
+    - given-names: Md Sakib Sadman
+      family-names: Badhon
+    - given-names: Nabid Hasan
+      family-names: Omi
+    - given-names: Md Habibun Nabi
+      family-names: Hemel
+    - given-names: Farig Yousuf
+      family-names: Sadeque
+    - given-names: Md. Tanzim
+      family-names: Reza
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2604.27804"
+  url: "https://arxiv.org/abs/2604.27804"

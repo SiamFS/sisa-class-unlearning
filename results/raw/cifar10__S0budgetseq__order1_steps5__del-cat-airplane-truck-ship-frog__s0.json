@@ -1,0 +1,175 @@
+{
+  "exp_id": "cifar10__S0budgetseq__order1_steps5__del-cat-airplane-truck-ship-frog__s0",
+  "git_commit": "7681ee2246bf77dabda8695699dc967a891b3a77",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-28T11:24:30+0600",
+  "recipe": {
+    "batch_size": 64,
+    "lr": 0.0008,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.15,
+    "max_epochs": 20,
+    "min_epochs": 20,
+    "patience": 10,
+    "min_delta": 0.001,
+    "plateau_factor": 0.5,
+    "plateau_patience": 3,
+    "augment": true
+  },
+  "source_sequence": "cifar10__seqS3__order1_steps5__del-cat-airplane-truck-ship-frog__s0.json",
+  "budgets_epochs": [
+    10,
+    15,
+    20
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "deleted": [
+        3
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 98.82240916798764,
+          "retain_acc": 0.8574444651603699,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 148.24697162800294,
+          "retain_acc": 0.875,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 197.6896208370017,
+          "retain_acc": 0.894444465637207,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "deleted": [
+        3,
+        0
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 87.93830245899153,
+          "retain_acc": 0.8683750033378601,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 131.95564671000466,
+          "retain_acc": 0.8786249756813049,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 175.882757001993,
+          "retain_acc": 0.9102500081062317,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "deleted": [
+        3,
+        0,
+        9
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 76.91844191700511,
+          "retain_acc": 0.8792856931686401,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 115.35462604100758,
+          "retain_acc": 0.8934285640716553,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 153.83156395700644,
+          "retain_acc": 0.8937143087387085,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "deleted": [
+        3,
+        0,
+        9,
+        8
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 65.78442141797859,
+          "retain_acc": 0.8615000247955322,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 98.62976645999879,
+          "retain_acc": 0.8884999752044678,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 131.512155917997,
+          "retain_acc": 0.8976666927337646,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "deleted": [
+        3,
+        0,
+        9,
+        8,
+        6
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 54.746232626988785,
+          "retain_acc": 0.868399977684021,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 82.13730933499755,
+          "retain_acc": 0.896399974822998,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 109.27100975096982,
+          "retain_acc": 0.9067999720573425,
+          "forget_acc_max": 0.0
+        }
+      ]
+    }
+  ]
+}

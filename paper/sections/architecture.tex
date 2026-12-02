@@ -1,0 +1,132 @@
+\section{Architecture}\label{sec:arch}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3mm and 9mm,
+  comp/.style={draw, rounded corners=2pt, align=center, minimum height=6.5mm, inner sep=2pt, fill=white},
+  store/.style={draw, cylinder, shape border rotate=90, aspect=0.18, align=center, minimum height=9mm, inner sep=2pt, fill=gray!8},
+  flow/.style={-{Latex[length=1.6mm]}, semithick},
+  ctl/.style={-{Latex[length=1.6mm]}, semithick, dashed}]
+  \node[comp] (req) {deletion\\request $\mathrm{del}(c)$};
+  \node[comp, right=of req, fill=blue!6] (ctrl) {deletion\\controller};
+  \node[comp, right=of ctrl] (ver) {verifier\\(audit, MIA,\\scratch test)};
+  \node[comp, below=6mm of req] (data) {training\\data $D$};
+  \node[comp, below=6mm of ctrl, fill=blue!6] (place) {placement\\policy};
+  \node[store, right=of place] (reg) {metadata\\registry};
+  \node[comp, below=6mm of data] (buf) {per-class\\replay buffers};
+  \node[comp, below=6mm of place, fill=blue!6] (train) {slice trainers\\+ gate trainer};
+  \node[store, right=of train] (cas) {lineage-keyed\\component store};
+  \node[comp, below=6mm of train, fill=green!6] (gate) {gate\\(router)};
+  \node[comp, right=of gate, fill=green!6] (spec) {specialist $s$\\(1 of $K$)};
+  \node[comp, left=6mm of gate] (query) {query $x$};
+  \draw[flow] (req) -- (ctrl);
+  \draw[ctl] (ctrl) -- node[left, pos=0.4]{plan $\setminus c$} (place);
+  \draw[flow] (ctrl) -- (ver);
+  \draw[flow] (data) -- (place);
+  \draw[flow] (place) -- node[above]{map} (reg);
+  \draw[flow] (place) -- (train);
+  \draw[flow] (buf) -- (train);
+  \draw[flow, <->] (train) -- node[below]{get/put} (cas);
+  \draw[flow] (reg) -- node[right]{lineage} (cas);
+  \draw[flow] (train) -- node[left]{deploy} (gate);
+  \draw[flow] (query) -- (gate);
+  \draw[flow] (gate) -- (spec);
+  \draw[ctl] (ver.south) -- (reg.north);
+\end{tikzpicture}
+\caption{Reference architecture. Blue: control and training plane; green: serving plane. A deletion request
+changes the placement plan; the system is rebuilt through the lineage-keyed store, so every component whose
+lineage excludes $c$ is reused and every other one is retrained without $c$.}\label{fig:arch}
+\end{figure}
+
+Figure~\ref{fig:arch} shows the components and their interfaces. The design keeps the three ideas of our original
+system~\cite{mahi2026sisa}---class-aware sequential slicing, replay, and a gating router---and adds the two
+components that make deletions verifiable: a metadata registry that records the lineage of every trained component,
+and a content-addressed store keyed by that lineage.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1mm, y=1mm, font=\tiny,
+  c/.style={draw=black!60, minimum width=7.4mm, minimum height=3.6mm, inner sep=0pt, fill=white},
+  r/.style={c, fill=orange!40},
+  d/.style={c, fill=red!10, text=red!60!black},
+  h/.style={anchor=west, font=\scriptsize\bfseries},
+  l/.style={anchor=east, text=black!70},
+  n/.style={anchor=west, align=left, text=black!75}]
+  \newcommand{\delx}[1]{\draw[red!70!black, thin, opacity=0.45] (#1.north west) -- (#1.south east) (#1.south west) -- (#1.north east);}
+  % (a) random placement
+  \node[h] at (-1, 0) {(a) random placement (SISA)};
+  \foreach \s/\y in {1/-4, 2/-8} {
+    \node[l] at (9, \y) {shard \s};
+    \foreach \i in {0,...,3} \node[r] at (13+\i*8, \y) {mixed};
+  }
+  \node[n] at (44, -6) {every slice holds \textit{dog}:\\both shards retrain from\\slice 1 (no saving)};
+  % (b) class-aware placement
+  \node[h] at (-1, -12.5) {(b) class-aware slices (ours, S3, $K{=}2$)};
+  \node[l] at (9, -16.5) {vehicles};
+  \foreach \i/\t in {0/plane, 1/auto, 2/ship, 3/truck} \node[c] at (13+\i*8, -16.5) {\t};
+  \node[l] at (9, -20.5) {animals};
+  \foreach \i/\t in {0/bird, 1/cat, 2/deer} \node[c] at (13+\i*8, -20.5) {\t};
+  \node[d] (dg) at (37, -20.5) {dog}; \delx{dg}
+  \foreach \i/\t in {4/frog, 5/horse} \node[r] at (13+\i*8, -20.5) {\t};
+  \node[r, minimum width=6mm] at (65.5, -18.5) {gate};
+  \draw[-{Latex[length=1.2mm]}, black!50] (9.5, -23.4) -- node[below, text=black!60, inner sep=1pt] {slice order (training sequence)} (57, -23.4);
+  \node[n] at (70, -18.5) {retrain only\\slices after \textit{dog}\\+ the gate};
+  % (c) per-class placement
+  \node[h] at (-1, -29.5) {(c) per-class models (ARCANE-style, S5)};
+  \foreach \i/\t in {0/plane, 1/auto, 2/bird, 3/cat, 4/deer} \node[c] at (3+\i*8, -33.5) {\t};
+  \node[d] (dc) at (43, -33.5) {dog}; \delx{dc}
+  \foreach \i/\t in {6/frog, 7/horse, 8/ship, 9/truck} \node[c] at (3+\i*8, -33.5) {\t};
+  \node[n, anchor=north west] at (-1, -35.8) {drop \textit{dog}'s model: no training, but every query runs all ten models};
+\end{tikzpicture}
+\caption{What $\mathrm{del}(\textit{dog})$ retrains under each placement policy (CIFAR-10). Boxes: slices with a
+saved checkpoint, or per-class models; orange: retrained without \textit{dog}; crossed: removed; white: reused.}\label{fig:placement}
+\end{figure}
+
+\subsection{Placement policy}
+The placement policy maps classes to $K$ shards and orders the classes inside each shard; each slice adds one class.
+Shard $s$ with class order $(c_1,\dots,c_{n_s})$ produces a chain of specialist checkpoints
+$\theta_{s,j}=F(\theta_{s,j-1}; D_{c_j}, B_{c_1..c_{j-1}})$, where $B$ are replay samples of the earlier classes.
+A request for $c_j$ invalidates $\theta_{s,j},\dots,\theta_{s,n_s}$ and nothing else. Three policies span the design
+space (Fig.~\ref{fig:placement}): \emph{random} placement (SISA~\cite{bourtoule2021sisa}: every shard holds every class, so a class request
+invalidates every shard), \emph{class-aware} placement (ours: one shard per group of classes), and \emph{per-class}
+placement (ARCANE~\cite{yan2022arcane}: one model per class, so a request only drops a model). Inside class-aware
+placement, two decisions matter. \emph{Grouping}: classes are grouped by WordNet similarity of their names, which
+uses no image data and makes the router's task easier (vehicles vs.\ animals for $K=2$). \emph{Order}: a request
+costs the retraining of all slices after the deleted class, so classes that are more likely to be deleted are placed
+last when a request distribution is known (the slice analogue of ARCANE's erasure-probability sorting).
+
+\subsection{Replay buffers}
+Class-disjoint slices cause catastrophic forgetting: a specialist trained on slice $j$ sees only $c_j$ unless earlier
+classes are replayed. Each batch therefore mixes new-class samples with a class-balanced draw from per-class buffers
+of earlier classes; the replay share grows as $j/(j+1)$ up to a cap $\rho_{\max}$ (the replay cap: 0.875 by default; 0.5 and 0.3 in Section~\ref{sec:res-tradeoff}). The cap is the main cost knob:
+replay samples are processed again in every later slice, so a higher cap improves accuracy and makes deletions of
+early classes expensive (Section~\ref{sec:res-tradeoff}). Buffers are drawn per class with a seed derived from the
+class alone, so removing a class removes its buffer and changes nothing else.
+
+\subsection{Lineage-keyed component store}
+Every trained component is stored under a key that hashes its complete lineage: seed, shard, the ordered list of
+classes it was trained on, and the training recipe; the gate's key hashes the full remaining placement plan. All
+randomness a component uses (initialisation, data order, augmentation, replay draws, classifier rows) is derived from
+the same lineage, and the classifier has one row per class it has seen, keyed by the global class id. A build walks
+the placement plan and fetches each component from the store if its key exists, otherwise trains and stores it, as a build system rebuilds only invalidated artefacts~\cite{mokhov2018build}.
+\emph{Deletion is a rebuild of the plan without $c$ through the store.} Retraining ``from the first affected slice''
+is not a special code path: it is what the store returns. Training from scratch on $D\setminus D_c$ is the same
+rebuild with an empty store, so if the trainers are deterministic the unlearned and the scratch system are
+identical. This turns exactness from a claim into a testable property (Section~\ref{sec:method-vv}).
+
+\subsection{Router and aggregation}
+The gate is a small CNN (77.5\,k parameters, a quarter of one specialist) that maps an image to one of $K$ shards; only
+the chosen specialist is evaluated, and the prediction is its arg-max over the classes it owns. Because the gate is
+trained on all remaining classes, its lineage contains every class: \emph{it must be retrained on every deletion},
+or the system is only ``exact except the gate''. The cheaper alternative is an untrained router that evaluates every
+specialist and picks the most confident one (max-softmax, Eq.~3 of~\cite{mahi2026sisa}); it needs no retraining but evaluates
+$K$ models per query.
+
+\subsection{Deletion controller}
+On $\mathrm{del}(c)$ the controller (1) records the request and removes $c$ from the plan in the registry; (2)
+rebuilds the specialists through the store (reusing every component whose lineage excludes $c$); (3) retrains the
+gate on the remaining plan; (4) runs the verifier: lineage audit of every deployed component and the forget/retain
+checks; (5) swaps the new components into serving. Time-to-compliance (TTC) is measured from (1) to (5). While (2)--(3)
+run, only the shards that never held $c$ can serve compliantly: \AvailClasses{} of the 9 remaining classes
+(\AvailAccAvailMin--\AvailAccAvailMax\% accuracy on them, \AvailAccAllMin--\AvailAccAllMax\% over all remaining classes; seed 0).

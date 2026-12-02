@@ -1,0 +1,262 @@
+{
+  "exp_id": "cifar10__S3cap875nat__K2sem_cap875_natural__del-none__s0",
+  "git_commit": "e22e68655c2de74dac60917e85c3c037b5bceefa",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T00:23:01+0600",
+  "config": {
+    "seed": 0,
+    "num_shards": 2,
+    "placement": "semantic",
+    "explicit_shards": null,
+    "slice_order": "natural",
+    "deletion_likelihood": null,
+    "replay_cap": 0.875,
+    "replay_per_class": 5000,
+    "n_blocks": 3,
+    "gate_input": 16,
+    "retrain_gate": true,
+    "specialist": {
+      "batch_size": 64,
+      "lr": 0.0008,
+      "weight_decay": 0.0005,
+      "label_smoothing": 0.15,
+      "max_epochs": 100,
+      "min_epochs": 10,
+      "patience": 10,
+      "min_delta": 0.001,
+      "plateau_factor": 0.5,
+      "plateau_patience": 3,
+      "augment": true
+    },
+    "gate": {
+      "batch_size": 128,
+      "lr": 0.0008,
+      "weight_decay": 0.0005,
+      "label_smoothing": 0.15,
+      "max_epochs": 100,
+      "min_epochs": 10,
+      "patience": 10,
+      "min_delta": 0.001,
+      "plateau_factor": 0.5,
+      "plateau_patience": 3,
+      "augment": true
+    }
+  },
+  "plan": [
+    [
+      0,
+      1,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "build": {
+    "slices_trained": 10,
+    "slices_reused": 0,
+    "specialist_samples": 4653394,
+    "specialist_steps": 72781,
+    "specialist_seconds": 1252.662850460003,
+    "gate_trained": true,
+    "gate_seconds": 67.21851950000018,
+    "gate_samples": 1035000,
+    "slices": [
+      {
+        "shard": 0,
+        "lineage": [
+          0
+        ],
+        "epochs": 11,
+        "seconds": 14.552821499999482,
+        "samples": 49500,
+        "best_val_acc": 1.0
+      },
+      {
+        "shard": 0,
+        "lineage": [
+          0,
+          1
+        ],
+        "epochs": 27,
+        "seconds": 59.77880379100134,
+        "samples": 243324,
+        "best_val_acc": 0.987
+      },
+      {
+        "shard": 0,
+        "lineage": [
+          0,
+          1,
+          8
+        ],
+        "epochs": 40,
+        "seconds": 134.84323887500068,
+        "samples": 549800,
+        "best_val_acc": 0.968
+      },
+      {
+        "shard": 0,
+        "lineage": [
+          0,
+          1,
+          8,
+          9
+        ],
+        "epochs": 39,
+        "seconds": 190.81323633400098,
+        "samples": 703404,
+        "best_val_acc": 0.963
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2
+        ],
+        "epochs": 11,
+        "seconds": 13.914788374999262,
+        "samples": 49500,
+        "best_val_acc": 1.0
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2,
+          3
+        ],
+        "epochs": 48,
+        "seconds": 109.49315562499942,
+        "samples": 432576,
+        "best_val_acc": 0.933
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2,
+          3,
+          4
+        ],
+        "epochs": 41,
+        "seconds": 131.3384589590005,
+        "samples": 563545,
+        "best_val_acc": 0.9233333333333333
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "epochs": 36,
+        "seconds": 162.8783715419995,
+        "samples": 649296,
+        "best_val_acc": 0.878
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "epochs": 27,
+        "seconds": 166.88924525000039,
+        "samples": 599319,
+        "best_val_acc": 0.8736
+      },
+      {
+        "shard": 1,
+        "lineage": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "epochs": 31,
+        "seconds": 268.1607302090015,
+        "samples": 813130,
+        "best_val_acc": 0.878
+      }
+    ],
+    "gate_epochs": 23,
+    "gate_val_acc": 0.9444,
+    "wall_seconds": 1321.0407104590013
+  },
+  "eval": {
+    "gate": {
+      "test_acc_all": 0.8551999926567078,
+      "retain_acc": 0.8551999926567078,
+      "per_class_acc": [
+        0.8259999752044678,
+        0.9210000038146973,
+        0.8050000071525574,
+        0.765999972820282,
+        0.8460000157356262,
+        0.8199999928474426,
+        0.8899999856948853,
+        0.8619999885559082,
+        0.9110000133514404,
+        0.9049999713897705
+      ],
+      "routing_acc_retain": 0.941100001335144
+    },
+    "msp": {
+      "test_acc_all": 0.6837000250816345,
+      "retain_acc": 0.6837000250816345,
+      "per_class_acc": [
+        0.7860000133514404,
+        0.8679999709129333,
+        0.5070000290870667,
+        0.5699999928474426,
+        0.5320000052452087,
+        0.5699999928474426,
+        0.7329999804496765,
+        0.5590000152587891,
+        0.8379999995231628,
+        0.8740000128746033
+      ]
+    },
+    "cosine": {
+      "test_acc_all": 0.3808000087738037,
+      "retain_acc": 0.3808000087738037,
+      "per_class_acc": [
+        0.9459999799728394,
+        0.949999988079071,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9580000042915344,
+        0.9539999961853027
+      ]
+    }
+  },
+  "store_mb": 11.162030220031738,
+  "params": {
+    "specialist_0": 272081,
+    "specialist_1": 272209,
+    "gate": 77522
+  }
+}

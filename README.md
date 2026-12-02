@@ -1,251 +1,107 @@
-<div align="center">
+# erasure-ready-unlearning
 
-# Machine Unlearning for Class Removal through SISA-based Deep Neural Network Architectures
+Class-aware sharded architecture for class-level machine unlearning: code, experiments and paper
+(IEEE SysCon 2027 submission). Paper source and compiled PDF: [`paper/main.pdf`](paper/main.pdf).
 
-</div>
+## What this is
+A deep-learning service that must honour class-deletion requests ("forget every sample of class c", GDPR Art. 17-style)
+under accuracy, latency, cost and storage constraints. This repo compares data-placement designs (random SISA shards,
+class-aware sequential slices with replay and a gate, one model per class as in ARCANE) using system-level metrics:
+time-to-compliance, retraining cost, storage, inference cost, availability, and a verification procedure for erasure.
 
-An implementation of **class-level** machine unlearning built on a modified SISA
-(Sharded, Isolated, Sliced, Aggregated) framework. The original SISA framework of
-Bourtoule et al. targets removal of individual **data points**; this implementation
-targets removal of an entire **class**, which is the situation organisations actually
-face when they must delete every record belonging to a category for privacy
-compliance.
+Architecture (Fig. 1 of the paper): a deletion controller turns `del(c)` into a placement plan without `c`; the system
+is rebuilt through a **lineage-keyed component store** (`src/system.py`), so every component whose training lineage
+excludes `c` is reused and every other one (affected specialists and the gate) is retrained without `c`. Deleting a
+class and training from scratch on the remaining data are the same rebuild, which makes exactness testable
+(`src/exactness_proof.py`, `src/scratch_ref.py`, `src/mps_weight_check.py`).
 
----
+Systems under test (same ResNet-20 trunk, 45k/5k/10k split of CIFAR-10, seeds 0–2):
 
-## How it works
+| ID | System | Code |
+|---|---|---|
+| S0 | monolithic model, retrained from scratch without `c` (gold standard) | `src/run_s0.py` |
+| S1 | SISA, random placement, mean-softmax aggregation | `src/sisa_random.py` |
+| S2 | ours without a learned router (read from the S3 runs) | `src/summarize.py` |
+| S3 | ours: class-aware sequential slices + replay + gate retrained on every deletion | `src/run_s3.py` |
+| S4 | as S3 but the gate is never retrained (approximate) | `src/run_s3.py --retrain-gate 0` |
+| S5 | ARCANE-style: one one-class model per class (reimplementation) | `src/arcane.py` |
+| S6 | approximate baseline: fine-tune S0 on the retain data | `src/s6_finetune.py` |
 
-The pipeline departs from vanilla SISA in three structural ways:
+## Attribution
+This repository builds on the original thesis code at https://github.com/SiamFS/sisa-class-unlearning
+(Siam Ferdous et al.), reused with permission. The ResNet-20 backbone, recipe and gate retraining follow Siam Ferdous's
+`resnet-backbone` branch of that repository; the core here is a reimplementation around a lineage-keyed store.
 
-1. **Class-isolated sharding** — each shard receives *whole classes* rather than a
-   random subset of points, so every shard becomes a specialist over its own classes.
-   A load-balancing heuristic keeps shard sizes within a bounded imbalance ratio.
-   With `NUM_SHARDS = 2`, CIFAR-10 splits 5 classes per shard.
+Paper (preprint of the earlier version): *Machine Unlearning for Class Removal through SISA-based Deep Neural Network
+Architectures*, arXiv:2604.27804 — https://arxiv.org/abs/2604.27804
 
-2. **Class-sequential slicing** — within a shard, slice *k* is filled with one class
-   until full before spilling into slice *k+1*. Because a class occupies a contiguous
-   run of slices, deleting it only invalidates checkpoints from its **first** slice
-   onward; everything before that is reused untouched. This is what makes unlearning
-   cheap.
+Authors: Ishrak Hamim Mahi, Siam Ferdous, Md Sakib Sadman Badhon, Nabid Hasan Omi, Md Habibun Nabi Hemel,
+Farig Yousuf Sadeque, Md. Tanzim Reza.
 
-3. **Learned gating instead of aggregation** — a small CNN routes each sample to
-   exactly **one** shard, and only that specialist runs. The router predicts a *shard
-   index*; it stores no class information.
-
-**Unlearning** removes the class from every slice, finds the first affected slice per
-shard, rolls back to that slice's checkpoint (which provably never saw the class),
-and replay-retrains forward. Shards that never held the class are not touched at all.
-
----
-
-## Prerequisites
-
-- Python 3.9+
-- (Optional) An NVIDIA GPU with drivers, for CUDA-accelerated training
-
-## Installation
-
-Run the setup script from the project root. It creates a `.venv`, detects an NVIDIA
-GPU via `nvidia-smi`, installs the matching CUDA build of PyTorch (or the CPU-only
-build if no GPU is found), then installs the remaining dependencies from
-`requirements.txt`.
-
-**Windows (PowerShell):**
-```powershell
-.\setup.ps1
-```
-If PowerShell blocks the script with an execution-policy error:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
-
-**Linux / macOS:**
+## Setup (Apple silicon)
 ```bash
-./setup.sh
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.lock.txt
+mkdir -p data && cd data
+curl -O https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz && tar xzf cifar-10-python.tar.gz
+curl -O https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz && tar xzf cifar-100-python.tar.gz   # generality check only
+cd ..
 ```
+PyTorch uses the MPS backend on Apple silicon; on NVIDIA machines install the matching CUDA build of torch instead.
+`ERASE_DEVICE=cpu` forces the CPU (used for the deterministic exactness proof); `ERASE_DATASET=cifar100c` switches to
+CIFAR-100 with its 20 superclasses as labels.
 
-Activate the environment before running anything below:
+## Hardware and runtimes
+All results were measured on one MacBook Pro, Apple M5 Pro (15 cores, 24 GB), macOS 27.2, Python 3.12.15,
+PyTorch 2.15.0 (MPS); details in [`results/hardware.md`](results/hardware.md). Measured wall-clock per seed
+(10 CIFAR-10 class deletions, including the original training): S0 ~1.7 h, S1 ~1.8 h, S3 ~1.2 h, S5 ~8 min,
+S6 ~8 min; on CIFAR-100 superclasses (20 deletions) S0 and S3 ~4 h each. The deletion runs recorded in `results/raw/` alone add up to about 55 GPU-hours.
+Each experiment writes one JSON file per (system, configuration, deleted class, seed) to `results/raw/` and skips work
+whose result file already exists, so runs can be interrupted and resumed.
 
-```powershell
-.venv\Scripts\activate          # Windows
-```
+## Reproducing the paper
+Every number in the paper is a LaTeX macro written by `src/make_tables.py` from `results/raw/*.json`; nothing is typed
+by hand. The raw results are committed, so tables and figures can be regenerated without any training:
 ```bash
-source .venv/bin/activate       # Linux / macOS
+.venv/bin/python -m src.make_tables   # runs src.summarize first; writes paper/generated/macros.tex and paper/tables/*.tex
+.venv/bin/python -m src.plots         # writes figs/*.pdf
+cd paper && tectonic main.tex         # compiles paper/main.pdf
 ```
 
----
+Experiments behind each table and figure (one command per seed; `--seed 0|1|2`):
 
-## Where output goes
-
-All generated files are written **inside the repository**, under paths anchored to
-`config.REPO_ROOT` (the directory containing `config.py`). The scripts therefore work
-from any working directory, and everything they produce is covered by `.gitignore`:
-
-```
-sisa-class-unlearning/
-├── data/                              downloaded dataset cache (config.DATA_DIR)
-└── projects/cifar10_sisa_pytorch/     all run artifacts (config.PROJECTS_DIR / PROJECT_NAME)
-    ├── sisa_data/                     shards, slices, test/validation splits, metadata.json
-    ├── models/                        per-slice + final shard checkpoints, gating_model.pth
-    ├── data_info/                     all figures (confusion matrices, ROC, timings)
-    └── training_metrics.json          machine-readable baseline read by the unlearning stage
-```
-
-These directories hold hundreds of megabytes and are regenerated by the pipeline, so
-they are intentionally not committed.
-
----
-
-## Usage
-
-### 1. Data processing
-
-Downloads the dataset, builds the splits, and partitions into shards and slices.
-
-```bash
-python data_processing/entry_data_processing.py
-```
-Optional: `--num-shards N`, `--num-slices N` (default to the `config.py` values).
-
-CIFAR-10's **official test set is held out untouched** (10,000 images, never merged or
-reshuffled). Validation is carved out of the official 50,000-image training pool only,
-as a stratified 90-10 split of that pool, giving 45,000 / 5,000 / 10,000 train /
-validation / test. Normalisation statistics are
-computed from the training split alone and stored in `metadata.json`.
-
-### 2. Training
-
-Trains the gating network first, then each shard incrementally slice by slice.
-
-```bash
-python training/entry_training.py
-```
-
-Writes per-slice checkpoints (needed for unlearning rollback), a final model per
-shard, all figures, and `training_metrics.json`.
-
-> To retrain from scratch, delete `projects/<project>/models/` first — the script
-> reuses an existing final shard model if it finds one.
-
-### 3. Unlearning
-
-```bash
-# Single class
-python unlearning/sisa_unlearning.py --class-name cat
-
-# Several classes at once
-python unlearning/sisa_unlearning.py --class-name cat dog ship
-```
-Optional: `--project-name NAME`, `--model-name NAME`.
-
-Reports data-removal time, retraining time, before/after accuracy, deleted-class
-accuracy, and a membership-inference AUC.
-
-### 4. Prediction analysis
-
-Inspects how the current system behaves on a given class.
-
-```bash
-python search.py --class-name cat
-python search.py --class-name dog --threshold 0.3 --samples 16   # max 16
-```
-
----
-
-## Verifying that unlearning worked
-
-Two checks run automatically at the end of unlearning:
-
-**Deleted-class accuracy** — compared against a model retrained from scratch without
-the class. Such a model still has an output unit for the deleted class, but never
-receives it as a training target, so it predicts it ~never. The target is therefore
-**~0%**, not `1/num_classes`, and only an upper bound
-(`UNLEARNING_DELETED_CLASS_MAX_ACCURACY`) is meaningful.
-
-**Membership inference (MIA)** — a loss-threshold attack that tries to distinguish
-deleted-class *training* samples (members) from held-out *test* samples of the same
-class (non-members). If the class has genuinely been forgotten, the model treats both
-alike and the attack scores **AUC ≈ 0.5**. AUC well above 0.5 means membership is
-still detectable, i.e. deletion is incomplete. Groups are balanced and drawn from up
-to `MIA_MAX_MEMBER_SAMPLES` members so the estimate is not dominated by small-sample
-noise.
-
----
-
-## Reproducibility
-
-`config.set_seed()` is called by all three entry points and seeds Python's `random`,
-NumPy's global RNG, and torch on CPU and GPU — covering weight initialisation, dropout
-masks, augmentation, and replay sampling. `DETERMINISTIC_CUDNN` additionally forces
-deterministic cuDNN kernels.
-
-With `RANDOM_SEED = 42` unchanged, repeated runs reproduce bit-identically. Set
-`DETERMINISTIC_CUDNN = False` to trade exact reproducibility for speed.
-
----
-
-## Configuration
-
-All parameters live in `config.py`. The ones worth knowing:
-
-| Parameter | Meaning |
+| Paper element | Commands |
 |---|---|
-| `NUM_SHARDS`, `NUM_SLICES_PER_SHARD` | SISA partitioning. `NUM_SHARDS` cannot exceed the class count under class isolation. |
-| `BATCH_SIZE`, `MAX_EPOCHS`, `LEARNING_RATE` | Shard-model training. |
-| `TRAINING_PATIENCE`, `TRAINING_MIN_DELTA` | Early stopping on validation loss. |
-| `GATING_*` | Router training. Defaults mirror the shard-model settings so the two are directly comparable. |
-| `REPLAY_RATIO` | Fraction of each batch drawn from the replay buffer (0.3 = 70% new data + 30% replay). |
-| `USE_SMART_REPLAY` | `True` uses the importance + temporal-decay buffer; `False` uses uniform random replay. |
-| `LABEL_SMOOTHING` / `UNLEARNING_LABEL_SMOOTHING` | Must stay equal, or the before/after comparison is confounded by the objective changing rather than by unlearning. |
-| `UNLEARNING_RETRAIN_GATING` | `False` (default) keeps the existing router — it emits shard indices only, and the shards it routes into have already forgotten the class. `True` refits it from the surviving slices, so no component of the ensemble has weights fitted on the deleted images; its cost is added to the reported unlearning time. |
-| `CONFIDENCE_THRESHOLD`, `GATING_MARGIN_THRESHOLD` | Routing confidence gates. Predictions below them are returned as `-1` (rejected). |
-| `DATASET_NAME`, `SUPPORTED_DATASETS` | Dataset selection. |
-| `RANDOM_SEED`, `DETERMINISTIC_CUDNN` | Reproducibility. |
+| Table I (requirements) | pre-registered thresholds, [`results/requirements.md`](results/requirements.md) |
+| Table II (main comparison) | `python -m src.run_s0 --seed 0`; `python -m src.run_s3 --seed 0`; `python -m src.run_s3 --seed 0 --retrain-gate 0`; `python -m src.sisa_random --seed 0`; `python -m src.arcane --seed 0`; `python -m src.s6_finetune --seed 0`; inference and storage: `python -m src.bench_inference`; FLOPs: `ERASE_DEVICE=cpu python -m src.bench_flops` |
+| Table III (replay cap, slice order) | `python -m src.run_s3 --seed 0 --replay-cap 0.5` (also `0.3`, `0.0`); `python -m src.run_s3 --seed 0 --slice-order by_deletion_likelihood` |
+| Fig. 5 (Pareto front) | design space: `python -m src.run_s3 --seed 0 --shards 3` (also `5`); `--placement balanced`; `--patience 3`; `python -m src.sisa_random --seed 0 --shards 5`; stopped monolith: `python -m src.s0_budget --seed 0` and `--budgets 1,2,3,4`; `python -m src.run_s0 --seed 0 --patience 3` |
+| Fig. 3 (original-system audit), Fig. 4 (TTC per class) | `python -m src.plots` from the reproduction and main-comparison runs above (Fig. 2 is a TikZ diagram) |
+| Table IV (traceability) | derived from the runs above by `src.make_tables` |
+| Exactness (Sec. VI-B) | CPU, reduced scale: `ERASE_DEVICE=cpu python -m src.exactness_proof`; GPU, full scale: `python -m src.scratch_ref --seed 0 --cls 5 --rep 0` (all classes), then `python -m src.mps_weight_check` |
+| Sequential requests | `python -m src.run_sequential --system S3 --seed 0 --order 0` (orders 0–2; also `--system S5`); stopped monolith on the same sequences: `python -m src.s0_budget_seq --seed 0` |
+| Request streams | `python -m src.workload --seed 0` (model-based, from measured costs) |
+| Availability during a deletion | `python -m src.availability --seed 0` |
+| CIFAR-100 superclasses | `ERASE_DATASET=cifar100c python -m src.run_s3 --seed 0`; same for `src.run_s0` and `src.s0_budget` |
+| Reproduction of the original paper | `bash scripts/p1a_repro.sh 2 5 dog` (original code at commit f8b5c9f, needs a worktree of the original repo); `python -m src.p1a_collect 2 5 dog`; `python -m src.p1a_gate_audit 2 5 dog`; `python -m src.p1a_aggregation 2 5 dog`; `python -m src.p1a_table` |
 
-### Using a different dataset
+Prefix every command with `.venv/bin/`. To run a campaign unattended, put one command per line in
+`results/queue.txt` and start `python -m src.run_queue`; it runs them top to bottom, one job at a time.
 
-Class count, image size and channel count are all derived from the data at runtime,
-so switching datasets is a one-line change:
+## Repository layout
+- `src/system.py` — placement policies, slice trainers with replay, gate, lineage-keyed store, deletion = rebuild.
+- `src/run_*.py`, `src/sisa_random.py`, `src/arcane.py`, `src/s6_finetune.py` — systems S0–S6.
+- `src/summarize.py`, `src/make_tables.py`, `src/plots.py` — metrics (retain/forget accuracy, agreement with S0,
+  MIA AUC, lineage audit), tables, figures.
+- `results/raw/` — one JSON per experiment; `results/*.md` — reproduction report, requirements, Gate B decision,
+  findings; `figs/` — figures; `paper/` — LaTeX source and PDF.
+- `paper_elements/` — editable single-file copy of the paper (`main.tex` + figures as PDF/SVG/PNG + standalone
+  figure script); see its README.
+- `docs/explainer_bn/` — plain-language Bangla explainer of the original and the revised work (PDF; `build.py`
+  writes the HTML, printed to PDF with headless Chrome).
 
-```python
-DATASET_NAME = "CIFAR-100"
-```
+## License
+MIT — see [LICENSE](LICENSE).
 
-CIFAR-10 and CIFAR-100 are supported out of the box. To add another, add one entry to
-`SUPPORTED_DATASETS` — any torchvision dataset exposing `.data`, `.targets` and
-`.classes` will work.
-
----
-
-## Project structure
-
-```
-sisa-class-unlearning/
-├── config.py                 Global configuration, seeding, dataset registry
-├── data_processing/
-│   ├── entry_data_processing.py   Entry point: load, split, shard, slice
-│   ├── sharding.py                Class-isolated sharding with load balancing
-│   └── slicing.py                 Class-sequential slicing
-├── training/
-│   ├── entry_training.py          Entry point: gating + per-shard training
-│   ├── create_model.py            SISANet and GatingNetwork definitions
-│   ├── train_model.py             Shard training loop with replay
-│   ├── train_gating_model.py      Router training
-│   ├── smart_replay.py            Importance + temporal-decay replay buffer
-│   └── early_stopping.py          Shared early-stopping utility
-├── unlearning/
-│   └── sisa_unlearning.py         Entry point: removal, retraining, verification
-├── plots.py                  All figure generation and SISA inference routing
-├── search.py                 Per-class prediction analysis tool
-├── setup_env.py              Environment bootstrapper (setup.ps1 / setup.sh call this)
-└── requirements.txt
-```
-
----
-
-## References
-
-Bourtoule, L., Chandrasekaran, V., Choquette-Choo, C. A., Jia, H., Travers, A.,
-Zhang, B., Lie, D., & Papernot, N. (2021). Machine Unlearning. In *2021 IEEE
-Symposium on Security and Privacy (SP)*. arXiv:1912.03817 [cs.CR].
-https://arxiv.org/abs/1912.03817
+## How to cite
+See [CITATION.cff](CITATION.cff).

@@ -1,0 +1,577 @@
+{
+  "exp_id": "exactness_proof__cpu__seed0",
+  "git_commit": "8514c2bde252c5631464c0c71b25801efe30a04c",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "written_at": "2026-11-24T20:13:54+0600",
+  "config": {
+    "seed": 0,
+    "num_shards": 2,
+    "placement": "semantic",
+    "explicit_shards": null,
+    "slice_order": "natural",
+    "deletion_likelihood": null,
+    "replay_cap": 0.875,
+    "replay_per_class": 5000,
+    "n_blocks": 3,
+    "gate_input": 16,
+    "retrain_gate": true,
+    "specialist": {
+      "batch_size": 64,
+      "lr": 0.0008,
+      "weight_decay": 0.0005,
+      "label_smoothing": 0.15,
+      "max_epochs": 2,
+      "min_epochs": 1,
+      "patience": 1,
+      "min_delta": 0.001,
+      "plateau_factor": 0.5,
+      "plateau_patience": 3,
+      "augment": true
+    },
+    "gate": {
+      "batch_size": 128,
+      "lr": 0.0008,
+      "weight_decay": 0.0005,
+      "label_smoothing": 0.15,
+      "max_epochs": 2,
+      "min_epochs": 1,
+      "patience": 1,
+      "min_delta": 0.001,
+      "plateau_factor": 0.5,
+      "plateau_patience": 3,
+      "augment": true
+    }
+  },
+  "scale": "tiny: 150/40/100 per class",
+  "device": "cpu deterministic",
+  "rows": [
+    {
+      "deleted_class": 0,
+      "name": "airplane",
+      "affected_shard": 0,
+      "slice_position": 0,
+      "slices_reused": 6,
+      "slices_trained": 3,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 130,
+          "n_values": 273606
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 133,
+          "n_values": 273798
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 13.0,
+      "NC1_S4_gate_float_maxabs": 1.157047688961029,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": "head changed (retrained)",
+        "specialist_1_vs_original": 0.0
+      },
+      "seconds": 51.9808828830719
+    },
+    {
+      "deleted_class": 1,
+      "name": "automobile",
+      "affected_shard": 0,
+      "slice_position": 1,
+      "slices_reused": 7,
+      "slices_trained": 2,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 130,
+          "n_values": 273606
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 133,
+          "n_values": 273798
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.2429931163787842,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": "head changed (retrained)",
+        "specialist_1_vs_original": 0.0
+      },
+      "seconds": 49.27292275428772
+    },
+    {
+      "deleted_class": 2,
+      "name": "bird",
+      "affected_shard": 1,
+      "slice_position": 0,
+      "slices_reused": 4,
+      "slices_trained": 5,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.2259544134140015,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 61.702234745025635
+    },
+    {
+      "deleted_class": 3,
+      "name": "cat",
+      "affected_shard": 1,
+      "slice_position": 1,
+      "slices_reused": 5,
+      "slices_trained": 4,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.511847972869873,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 58.184781074523926
+    },
+    {
+      "deleted_class": 4,
+      "name": "deer",
+      "affected_shard": 1,
+      "slice_position": 2,
+      "slices_reused": 6,
+      "slices_trained": 3,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.1424412429332733,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 56.06544089317322
+    },
+    {
+      "deleted_class": 5,
+      "name": "dog",
+      "affected_shard": 1,
+      "slice_position": 3,
+      "slices_reused": 7,
+      "slices_trained": 2,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.520462989807129,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 50.804993867874146
+    },
+    {
+      "deleted_class": 6,
+      "name": "frog",
+      "affected_shard": 1,
+      "slice_position": 4,
+      "slices_reused": 8,
+      "slices_trained": 1,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.4074792563915253,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 45.08235001564026
+    },
+    {
+      "deleted_class": 7,
+      "name": "horse",
+      "affected_shard": 1,
+      "slice_position": 5,
+      "slices_reused": 9,
+      "slices_trained": 0,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 131,
+          "n_values": 273670
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 132,
+          "n_values": 273734
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.4146936535835266,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": 0.0,
+        "specialist_1_vs_original": "head changed (retrained)"
+      },
+      "seconds": 38.971205949783325
+    },
+    {
+      "deleted_class": 8,
+      "name": "ship",
+      "affected_shard": 0,
+      "slice_position": 2,
+      "slices_reused": 8,
+      "slices_trained": 1,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 130,
+          "n_values": 273606
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 133,
+          "n_values": 273798
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.3856666684150696,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": "head changed (retrained)",
+        "specialist_1_vs_original": 0.0
+      },
+      "seconds": 45.994793176651
+    },
+    {
+      "deleted_class": 9,
+      "name": "truck",
+      "affected_shard": 0,
+      "slice_position": 3,
+      "slices_reused": 9,
+      "slices_trained": 0,
+      "gate_retrained": true,
+      "unlearned_vs_scratch": {
+        "specialist_0": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 130,
+          "n_values": 273606
+        },
+        "specialist_1": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 133,
+          "n_values": 273798
+        },
+        "gate": {
+          "keys_match": true,
+          "shapes_match": true,
+          "max_abs": 0.0,
+          "max_abs_float": 0.0,
+          "n_values_differing": 0,
+          "n_tensors": 56,
+          "n_values": 78203
+        },
+        "test_predictions_identical": true,
+        "exact": true
+      },
+      "NC1_S4_gate_maxabs_vs_scratch": 2.0,
+      "NC1_S4_gate_float_maxabs": 1.3097925782203674,
+      "NC1_S4_gate_values_differing": 78203,
+      "NC2": {
+        "specialist_0_vs_original": "head changed (retrained)",
+        "specialist_1_vs_original": 0.0
+      },
+      "seconds": 41.6076443195343
+    }
+  ],
+  "sequential": {
+    "classes": [
+      0,
+      1
+    ],
+    "specialist_0": {
+      "keys_match": true,
+      "shapes_match": true,
+      "max_abs": 0.0,
+      "max_abs_float": 0.0,
+      "n_values_differing": 0,
+      "n_tensors": 129,
+      "n_values": 273542
+    },
+    "specialist_1": {
+      "keys_match": true,
+      "shapes_match": true,
+      "max_abs": 0.0,
+      "max_abs_float": 0.0,
+      "n_values_differing": 0,
+      "n_tensors": 133,
+      "n_values": 273798
+    },
+    "gate": {
+      "keys_match": true,
+      "shapes_match": true,
+      "max_abs": 0.0,
+      "max_abs_float": 0.0,
+      "n_values_differing": 0,
+      "n_tensors": 56,
+      "n_values": 78203
+    },
+    "test_predictions_identical": true,
+    "exact": true
+  },
+  "summary": {
+    "all_exact": true,
+    "S4_flagged_not_exact": true,
+    "n_classes": 10
+  }
+}

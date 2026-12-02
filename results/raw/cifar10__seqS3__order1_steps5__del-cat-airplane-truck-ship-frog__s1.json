@@ -1,0 +1,919 @@
+{
+  "exp_id": "cifar10__seqS3__order1_steps5__del-cat-airplane-truck-ship-frog__s1",
+  "git_commit": "e38b2765324a69aa0e320f134de86e380c160112",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-26T12:51:43+0600",
+  "system": "S3",
+  "seed": 1,
+  "order": [
+    3,
+    0,
+    9,
+    8,
+    6
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "request": 3,
+      "deleted": [
+        3
+      ],
+      "deletion": {
+        "slices_trained": 4,
+        "slices_reused": 5,
+        "specialist_samples": 2380640,
+        "specialist_steps": 37226,
+        "specialist_seconds": 554.3430657909921,
+        "gate_trained": true,
+        "gate_seconds": 39.22642804100178,
+        "gate_samples": 1053000,
+        "slices": [
+          {
+            "shard": 1,
+            "lineage": [
+              2,
+              4
+            ],
+            "epochs": 38,
+            "seconds": 79.24076820799382,
+            "samples": 342456,
+            "best_val_acc": 0.938
+          },
+          {
+            "shard": 1,
+            "lineage": [
+              2,
+              4,
+              5
+            ],
+            "epochs": 31,
+            "seconds": 99.07691612499912,
+            "samples": 426095,
+            "best_val_acc": 0.9266666666666666
+          },
+          {
+            "shard": 1,
+            "lineage": [
+              2,
+              4,
+              5,
+              6
+            ],
+            "epochs": 34,
+            "seconds": 142.57802224999614,
+            "samples": 613224,
+            "best_val_acc": 0.923
+          },
+          {
+            "shard": 1,
+            "lineage": [
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "epochs": 45,
+            "seconds": 233.44735920800304,
+            "samples": 998865,
+            "best_val_acc": 0.9276
+          }
+        ],
+        "gate_epochs": 26,
+        "gate_val_acc": 0.9422222222222222,
+        "wall_seconds": 594.2265552919998,
+        "ttc_seconds": 594.2265677079995
+      },
+      "eval": {
+        "gate": {
+          "test_acc_all": 0.7932999730110168,
+          "retain_acc": 0.8814444541931152,
+          "per_class_acc": [
+            0.8500000238418579,
+            0.9229999780654907,
+            0.8080000281333923,
+            0.0,
+            0.8679999709129333,
+            0.8830000162124634,
+            0.9039999842643738,
+            0.8989999890327454,
+            0.9179999828338623,
+            0.8799999952316284
+          ],
+          "routing_acc_retain": 0.9416666626930237,
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            50,
+            7,
+            122,
+            0,
+            83,
+            484,
+            136,
+            83,
+            17,
+            18
+          ]
+        },
+        "msp": {
+          "test_acc_all": 0.6485999822616577,
+          "retain_acc": 0.7206666469573975,
+          "per_class_acc": [
+            0.7400000095367432,
+            0.8349999785423279,
+            0.5299999713897705,
+            0.0,
+            0.6320000290870667,
+            0.6919999718666077,
+            0.7120000123977661,
+            0.6800000071525574,
+            0.8339999914169312,
+            0.8309999704360962
+          ],
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            273,
+            13,
+            51,
+            0,
+            39,
+            323,
+            71,
+            33,
+            77,
+            120
+          ]
+        }
+      },
+      "dependency_audit": {
+        "specialist_0": [
+          0,
+          1,
+          8,
+          9
+        ],
+        "specialist_1": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "gate": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "request": 0,
+      "deleted": [
+        3,
+        0
+      ],
+      "deletion": {
+        "slices_trained": 3,
+        "slices_reused": 5,
+        "specialist_samples": 939486,
+        "specialist_steps": 14704,
+        "specialist_seconds": 219.52309758300544,
+        "gate_trained": true,
+        "gate_seconds": 38.92160129200056,
+        "gate_samples": 1044000,
+        "slices": [
+          {
+            "shard": 0,
+            "lineage": [
+              1
+            ],
+            "epochs": 11,
+            "seconds": 11.5398762909972,
+            "samples": 49500,
+            "best_val_acc": 1.0
+          },
+          {
+            "shard": 0,
+            "lineage": [
+              1,
+              8
+            ],
+            "epochs": 53,
+            "seconds": 111.4489217090013,
+            "samples": 477636,
+            "best_val_acc": 0.988
+          },
+          {
+            "shard": 0,
+            "lineage": [
+              1,
+              8,
+              9
+            ],
+            "epochs": 30,
+            "seconds": 96.53429958300694,
+            "samples": 412350,
+            "best_val_acc": 0.9666666666666667
+          }
+        ],
+        "gate_epochs": 29,
+        "gate_val_acc": 0.959,
+        "wall_seconds": 258.6658761669969,
+        "ttc_seconds": 258.66589679200115
+      },
+      "eval": {
+        "gate": {
+          "test_acc_all": 0.7149999737739563,
+          "retain_acc": 0.893750011920929,
+          "per_class_acc": [
+            0.0,
+            0.890999972820282,
+            0.8600000143051147,
+            0.0,
+            0.8899999856948853,
+            0.8889999985694885,
+            0.9070000052452087,
+            0.9200000166893005,
+            0.9010000228881836,
+            0.8920000195503235
+          ],
+          "routing_acc_retain": 0.9606249928474426,
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            6,
+            126,
+            0,
+            85,
+            505,
+            135,
+            87,
+            32,
+            24
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            22,
+            291,
+            0,
+            53,
+            20,
+            20,
+            33,
+            414,
+            147
+          ]
+        },
+        "msp": {
+          "test_acc_all": 0.5938000082969666,
+          "retain_acc": 0.7422500252723694,
+          "per_class_acc": [
+            0.0,
+            0.8650000095367432,
+            0.628000020980835,
+            0.0,
+            0.6949999928474426,
+            0.6539999842643738,
+            0.656000018119812,
+            0.7390000224113464,
+            0.847000002861023,
+            0.8539999723434448
+          ],
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            25,
+            63,
+            0,
+            30,
+            298,
+            60,
+            30,
+            242,
+            252
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            19,
+            301,
+            0,
+            28,
+            3,
+            14,
+            61,
+            457,
+            117
+          ]
+        }
+      },
+      "dependency_audit": {
+        "specialist_0": [
+          1,
+          8,
+          9
+        ],
+        "specialist_1": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "gate": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "request": 9,
+      "deleted": [
+        3,
+        0,
+        9
+      ],
+      "deletion": {
+        "slices_trained": 0,
+        "slices_reused": 7,
+        "specialist_samples": 0,
+        "specialist_steps": 0,
+        "specialist_seconds": 0.0,
+        "gate_trained": true,
+        "gate_seconds": 36.67197945800581,
+        "gate_samples": 976500,
+        "slices": [],
+        "gate_epochs": 31,
+        "gate_val_acc": 0.9628571428571429,
+        "wall_seconds": 36.84713162499975,
+        "ttc_seconds": 36.84714650000387
+      },
+      "eval": {
+        "gate": {
+          "test_acc_all": 0.6330000162124634,
+          "retain_acc": 0.904285728931427,
+          "per_class_acc": [
+            0.0,
+            0.9169999957084656,
+            0.875,
+            0.0,
+            0.8949999809265137,
+            0.8960000276565552,
+            0.9179999828338623,
+            0.925000011920929,
+            0.9039999842643738,
+            0.0
+          ],
+          "routing_acc_retain": 0.9648571610450745,
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            11,
+            135,
+            0,
+            85,
+            510,
+            138,
+            92,
+            29,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            79,
+            333,
+            0,
+            58,
+            24,
+            20,
+            58,
+            428,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            597,
+            52,
+            0,
+            20,
+            48,
+            32,
+            90,
+            161,
+            0
+          ]
+        },
+        "msp": {
+          "test_acc_all": 0.376800000667572,
+          "retain_acc": 0.5382857322692871,
+          "per_class_acc": [
+            0.0,
+            0.9700000286102295,
+            0.28200000524520874,
+            0.0,
+            0.3959999978542328,
+            0.3479999899864197,
+            0.40400001406669617,
+            0.41100001335144043,
+            0.9570000171661377,
+            0.0
+          ],
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            231,
+            35,
+            0,
+            11,
+            141,
+            33,
+            14,
+            535,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            103,
+            83,
+            0,
+            9,
+            2,
+            8,
+            29,
+            766,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            694,
+            28,
+            0,
+            4,
+            13,
+            10,
+            73,
+            178,
+            0
+          ]
+        }
+      },
+      "dependency_audit": {
+        "specialist_0": [
+          1,
+          8
+        ],
+        "specialist_1": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "gate": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "request": 8,
+      "deleted": [
+        3,
+        0,
+        9,
+        8
+      ],
+      "deletion": {
+        "slices_trained": 0,
+        "slices_reused": 6,
+        "specialist_samples": 0,
+        "specialist_steps": 0,
+        "specialist_seconds": 0.0,
+        "gate_trained": true,
+        "gate_seconds": 32.29191775000072,
+        "gate_samples": 864000,
+        "slices": [],
+        "gate_epochs": 32,
+        "gate_val_acc": 0.9793333333333333,
+        "wall_seconds": 32.444819875003304,
+        "ttc_seconds": 32.44483612500335
+      },
+      "eval": {
+        "gate": {
+          "test_acc_all": 0.5482000112533569,
+          "retain_acc": 0.9136666655540466,
+          "per_class_acc": [
+            0.0,
+            0.9020000100135803,
+            0.8960000276565552,
+            0.0,
+            0.9110000133514404,
+            0.9079999923706055,
+            0.9290000200271606,
+            0.9359999895095825,
+            0.0,
+            0.0
+          ],
+          "routing_acc_retain": 0.9808333516120911,
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            12,
+            142,
+            0,
+            87,
+            523,
+            140,
+            96,
+            0,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            198,
+            545,
+            0,
+            105,
+            32,
+            36,
+            84,
+            0,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            654,
+            74,
+            0,
+            27,
+            61,
+            36,
+            148,
+            0,
+            0
+          ],
+          "forget_acc_8": 0.0,
+          "forget_pred_hist_8": [
+            0,
+            367,
+            329,
+            0,
+            98,
+            24,
+            90,
+            92,
+            0,
+            0
+          ]
+        },
+        "msp": {
+          "test_acc_all": 0.10000000149011612,
+          "retain_acc": 0.1666666716337204,
+          "per_class_acc": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_8": 0.0,
+          "forget_pred_hist_8": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "dependency_audit": {
+        "specialist_0": [
+          1
+        ],
+        "specialist_1": [
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "gate": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "request": 6,
+      "deleted": [
+        3,
+        0,
+        9,
+        8,
+        6
+      ],
+      "deletion": {
+        "slices_trained": 1,
+        "slices_reused": 4,
+        "specialist_samples": 541080,
+        "specialist_steps": 8460,
+        "specialist_seconds": 126.29594095799985,
+        "gate_trained": true,
+        "gate_seconds": 28.903970583000046,
+        "gate_samples": 765000,
+        "slices": [
+          {
+            "shard": 1,
+            "lineage": [
+              2,
+              4,
+              5,
+              7
+            ],
+            "epochs": 30,
+            "seconds": 126.29594095799985,
+            "samples": 541080,
+            "best_val_acc": 0.9185
+          }
+        ],
+        "gate_epochs": 34,
+        "gate_val_acc": 0.9832,
+        "wall_seconds": 155.33310287499626,
+        "ttc_seconds": 155.33311854200292
+      },
+      "eval": {
+        "gate": {
+          "test_acc_all": 0.45840001106262207,
+          "retain_acc": 0.9168000221252441,
+          "per_class_acc": [
+            0.0,
+            0.9459999799728394,
+            0.8889999985694885,
+            0.0,
+            0.906000018119812,
+            0.921999990940094,
+            0.0,
+            0.9210000038146973,
+            0.0,
+            0.0
+          ],
+          "routing_acc_retain": 0.9824000000953674,
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            30,
+            181,
+            0,
+            104,
+            628,
+            0,
+            57,
+            0,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            265,
+            527,
+            0,
+            82,
+            43,
+            0,
+            83,
+            0,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            771,
+            58,
+            0,
+            17,
+            50,
+            0,
+            104,
+            0,
+            0
+          ],
+          "forget_acc_8": 0.0,
+          "forget_pred_hist_8": [
+            0,
+            480,
+            326,
+            0,
+            59,
+            52,
+            0,
+            83,
+            0,
+            0
+          ],
+          "forget_acc_6": 0.0,
+          "forget_pred_hist_6": [
+            0,
+            37,
+            501,
+            0,
+            212,
+            217,
+            0,
+            33,
+            0,
+            0
+          ]
+        },
+        "msp": {
+          "test_acc_all": 0.10000000149011612,
+          "retain_acc": 0.20000000298023224,
+          "per_class_acc": [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "forget_acc_3": 0.0,
+          "forget_pred_hist_3": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_0": 0.0,
+          "forget_pred_hist_0": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_9": 0.0,
+          "forget_pred_hist_9": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_8": 0.0,
+          "forget_pred_hist_8": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forget_acc_6": 0.0,
+          "forget_pred_hist_6": [
+            0,
+            1000,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "dependency_audit": {
+        "specialist_0": [
+          1
+        ],
+        "specialist_1": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "gate": [
+          1,
+          2,
+          4,
+          5,
+          7
+        ]
+      }
+    }
+  ]
+}

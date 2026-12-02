@@ -1,0 +1,51 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% Times text + math: under tectonic (XeTeX) IEEEtran's ptm request falls back to Latin Modern otherwise.
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% Numbers in the text come from generated/macros.tex (written by src/make_tables.py from results/raw/).
+\InputIfFileExists{generated/macros.tex}{}{}
+\providecommand{\num}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Data Placement as a Design Decision in Erasure-Capable Deep Learning Systems: A Trade-off and Verification Study of Class-Level Unlearning}
+
+\author{%
+\IEEEauthorblockN{Ishrak Hamim Mahi, Siam Ferdous, Md Sakib Sadman Badhon, Nabid Hasan Omi,\\
+Md Habibun Nabi Hemel, Farig Yousuf Sadeque, Md.\ Tanzim Reza}
+\IEEEauthorblockA{Department of Computer Science and Engineering, Brac University, Dhaka, Bangladesh\\
+\{ishrak.hamim.mahi, siam.ferdous, sakib.sadman.badhon, nabid.hasan.omi, habibun.nabi.hemel\}@g.bracu.ac.bd,\\
+\{farig.sadeque, tanzim.reza\}@bracu.ac.bd}}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/requirements}
+\input{sections/architecture}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\emph{Code availability.} Code, configurations, experiment logs and raw results are available under the MIT license at
+\url{https://github.com/IshrakHamim/erasure-ready-unlearning}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

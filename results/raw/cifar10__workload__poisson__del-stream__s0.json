@@ -1,0 +1,670 @@
+{
+  "exp_id": "cifar10__workload__poisson__del-stream__s0",
+  "git_commit": "3ecd13485a6cc36a663bb4427fa2f71c565277b8",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-26T06:14:46+0600",
+  "seed": 0,
+  "horizon_h": 48.0,
+  "s3_model_validation": [
+    {
+      "class": 0,
+      "measured_s": 371.228818874999,
+      "model_s": 429.54693535840306
+    },
+    {
+      "class": 1,
+      "measured_s": 301.9481440840009,
+      "model_s": 369.7681315674017
+    },
+    {
+      "class": 2,
+      "measured_s": 689.3940631670011,
+      "model_s": 882.8716179434014
+    },
+    {
+      "class": 3,
+      "measured_s": 616.4331712080002,
+      "model_s": 773.378462318402
+    },
+    {
+      "class": 4,
+      "measured_s": 614.5843598330011,
+      "model_s": 642.0400033594015
+    },
+    {
+      "class": 5,
+      "measured_s": 346.4496017090005,
+      "model_s": 479.16163181740194
+    },
+    {
+      "class": 6,
+      "measured_s": 209.39679162500033,
+      "model_s": 312.27238656740155
+    },
+    {
+      "class": 7,
+      "measured_s": 45.41168354100046,
+      "model_s": 44.11165635840007
+    },
+    {
+      "class": 8,
+      "measured_s": 128.64746979200027,
+      "model_s": 234.92489269240104
+    },
+    {
+      "class": 9,
+      "measured_s": 42.3320265830007,
+      "model_s": 44.11165635840007
+    }
+  ],
+  "runs": [
+    {
+      "system": "S0",
+      "rate_per_h": 0.5,
+      "policy": "immediate",
+      "n_requests": 27,
+      "mean_latency_s": 557.0297957178724,
+      "p95_latency_s": 545.1068006155459,
+      "utilisation": 0.08383274599621304,
+      "compute_s": 14524.345711466109
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 0.5,
+      "policy": "immediate",
+      "n_requests": 27,
+      "mean_latency_s": 582.3477369647397,
+      "p95_latency_s": 597.2119831276475,
+      "utilisation": 0.08716271005104537,
+      "compute_s": 15103.143295313423
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 0.5,
+      "policy": "immediate",
+      "n_requests": 27,
+      "mean_latency_s": 1.725830198093145e-05,
+      "p95_latency_s": 1.7258309526368976e-05,
+      "utilisation": 2.6966090445057476e-09,
+      "compute_s": 0.0004659740428905932
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 0.5,
+      "policy": "immediate",
+      "n_requests": 27,
+      "mean_latency_s": 464.56474679424326,
+      "p95_latency_s": 882.8716179433977,
+      "utilisation": 0.07114057156530496,
+      "compute_s": 12313.413917613841
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 0.5,
+      "policy": "window 1800",
+      "n_requests": 27,
+      "mean_latency_s": 1427.2821653845156,
+      "p95_latency_s": 2112.3727906407926,
+      "utilisation": 0.07448184520879333,
+      "compute_s": 12910.529521303208
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 0.5,
+      "policy": "window 1800",
+      "n_requests": 27,
+      "mean_latency_s": 1448.7191129344126,
+      "p95_latency_s": 2133.809738190691,
+      "utilisation": 0.07744038192354404,
+      "compute_s": 13425.01626250082
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 0.5,
+      "policy": "window 1800",
+      "n_requests": 27,
+      "mean_latency_s": 889.3434525885154,
+      "p95_latency_s": 1574.4340778447972,
+      "utilisation": 2.396985817099045e-09,
+      "compute_s": 0.0004141991492360829
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 0.5,
+      "policy": "window 1800",
+      "n_requests": 27,
+      "mean_latency_s": 1445.2474344256143,
+      "p95_latency_s": 2122.340137812674,
+      "utilisation": 0.07034183321931776,
+      "compute_s": 12181.078948538641
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 0.5,
+      "policy": "window 7200",
+      "n_requests": 27,
+      "mean_latency_s": 4360.615498717849,
+      "p95_latency_s": 7267.813909633599,
+      "utilisation": 0.05275797368956195,
+      "compute_s": 9144.958410923105
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 0.5,
+      "policy": "window 7200",
+      "n_requests": 27,
+      "mean_latency_s": 4382.052446267746,
+      "p95_latency_s": 7289.250857183496,
+      "utilisation": 0.054853603862510356,
+      "compute_s": 9509.386519271413
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 0.5,
+      "policy": "window 7200",
+      "n_requests": 27,
+      "mean_latency_s": 3822.676785921849,
+      "p95_latency_s": 6729.875196837603,
+      "utilisation": 1.6978649537784904e-09,
+      "compute_s": 0.0002933910640422254
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 0.5,
+      "policy": "window 7200",
+      "n_requests": 27,
+      "mean_latency_s": 4523.331045447356,
+      "p95_latency_s": 7370.508925177963,
+      "utilisation": 0.05819733307388989,
+      "compute_s": 10116.295476400832
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 1,
+      "policy": "immediate",
+      "n_requests": 52,
+      "mean_latency_s": 623.7090570990848,
+      "p95_latency_s": 1083.7383302104583,
+      "utilisation": 0.1614420848195634,
+      "compute_s": 27972.813962823653
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 1,
+      "policy": "immediate",
+      "n_requests": 52,
+      "mean_latency_s": 654.8925748551604,
+      "p95_latency_s": 1155.552104502613,
+      "utilisation": 0.16785481148575265,
+      "compute_s": 29087.535235418407
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 1,
+      "policy": "immediate",
+      "n_requests": 52,
+      "mean_latency_s": 1.725829773791842e-05,
+      "p95_latency_s": 1.7258309526368976e-05,
+      "utilisation": 5.193469270899966e-09,
+      "compute_s": 0.0008974314900115141
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 1,
+      "policy": "immediate",
+      "n_requests": 52,
+      "mean_latency_s": 504.7113694478759,
+      "p95_latency_s": 1027.147713575116,
+      "utilisation": 0.12638511482059508,
+      "compute_s": 21860.251938630874
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 1,
+      "policy": "window 1800",
+      "n_requests": 52,
+      "mean_latency_s": 1355.5097880361895,
+      "p95_latency_s": 2191.7751170267625,
+      "utilisation": 0.11792958824725618,
+      "compute_s": 20441.671742063423
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 1,
+      "policy": "window 1800",
+      "n_requests": 52,
+      "mean_latency_s": 1376.9467355860868,
+      "p95_latency_s": 2213.2120645766595,
+      "utilisation": 0.12261393804561131,
+      "compute_s": 21256.27574895962
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 1,
+      "policy": "window 1800",
+      "n_requests": 52,
+      "mean_latency_s": 817.5710752401852,
+      "p95_latency_s": 1653.8364042307553,
+      "utilisation": 3.795227543740157e-09,
+      "compute_s": 0.0006558153196237984
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 1,
+      "policy": "window 1800",
+      "n_requests": 52,
+      "mean_latency_s": 1381.788763802752,
+      "p95_latency_s": 2336.0176216530217,
+      "utilisation": 0.11401623986681347,
+      "compute_s": 19728.79150190127
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 1,
+      "policy": "window 7200",
+      "n_requests": 52,
+      "mean_latency_s": 3605.509788036189,
+      "p95_latency_s": 6945.414396517217,
+      "utilisation": 0.06827502477472723,
+      "compute_s": 11834.652061194607
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 1,
+      "policy": "window 7200",
+      "n_requests": 52,
+      "mean_latency_s": 3626.9467355860866,
+      "p95_latency_s": 6966.851344067114,
+      "utilisation": 0.0709870167632487,
+      "compute_s": 12306.264907292418
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 1,
+      "policy": "window 7200",
+      "n_requests": 52,
+      "mean_latency_s": 3067.5710752401856,
+      "p95_latency_s": 6407.475683721224,
+      "utilisation": 2.1972369990074577e-09,
+      "compute_s": 0.0003796825534664093
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 1,
+      "policy": "window 7200",
+      "n_requests": 52,
+      "mean_latency_s": 3866.272590799098,
+      "p95_latency_s": 6957.93777016161,
+      "utilisation": 0.08628598255767148,
+      "compute_s": 14930.48851115885
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 2,
+      "policy": "immediate",
+      "n_requests": 94,
+      "mean_latency_s": 694.9574312582362,
+      "p95_latency_s": 1498.0133268082693,
+      "utilisation": 0.2926287073212057,
+      "compute_s": 50566.24062510434
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 2,
+      "policy": "immediate",
+      "n_requests": 94,
+      "mean_latency_s": 731.7405221417227,
+      "p95_latency_s": 1585.792445021086,
+      "utilisation": 0.3042900098078401,
+      "compute_s": 52581.31369479477
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 2,
+      "policy": "immediate",
+      "n_requests": 94,
+      "mean_latency_s": 1.725829783839451e-05,
+      "p95_latency_s": 1.7258309526368976e-05,
+      "utilisation": 9.388194451242251e-09,
+      "compute_s": 0.001622280001174661
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 2,
+      "policy": "immediate",
+      "n_requests": 94,
+      "mean_latency_s": 545.3949497205532,
+      "p95_latency_s": 1230.0737137931937,
+      "utilisation": 0.23359520553389318,
+      "compute_s": 40365.25151625674
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 2,
+      "policy": "window 1800",
+      "n_requests": 94,
+      "mean_latency_s": 1553.446326866008,
+      "p95_latency_s": 2279.8067346366197,
+      "utilisation": 0.18678428126885457,
+      "compute_s": 32276.32380325807
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 2,
+      "policy": "window 1800",
+      "n_requests": 94,
+      "mean_latency_s": 1574.8832744159054,
+      "p95_latency_s": 2301.2436821865167,
+      "utilisation": 0.19422766583479167,
+      "compute_s": 33562.540656252
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 2,
+      "policy": "window 1800",
+      "n_requests": 94,
+      "mean_latency_s": 1015.507614070004,
+      "p95_latency_s": 1741.8680218406178,
+      "utilisation": 5.992464543346115e-09,
+      "compute_s": 0.0010354978730902087
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 2,
+      "policy": "window 1800",
+      "n_requests": 94,
+      "mean_latency_s": 1677.7806819903633,
+      "p95_latency_s": 2529.4138739018385,
+      "utilisation": 0.19368402144035954,
+      "compute_s": 33468.59890489413
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 2,
+      "policy": "window 7200",
+      "n_requests": 94,
+      "mean_latency_s": 4061.9569651638813,
+      "p95_latency_s": 7338.1181004777445,
+      "utilisation": 0.07137843499176028,
+      "compute_s": 12372.590791248907
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 2,
+      "policy": "window 7200",
+      "n_requests": 94,
+      "mean_latency_s": 4083.393912713778,
+      "p95_latency_s": 7359.5550480276415,
+      "utilisation": 0.07421369934339636,
+      "compute_s": 12865.640584896619
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 2,
+      "policy": "window 7200",
+      "n_requests": 94,
+      "mean_latency_s": 3524.018252367877,
+      "p95_latency_s": 6800.179387681752,
+      "utilisation": 2.2971114080532515e-09,
+      "compute_s": 0.0003969408513512461
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 2,
+      "policy": "window 7200",
+      "n_requests": 94,
+      "mean_latency_s": 4564.373351841483,
+      "p95_latency_s": 7608.950936479401,
+      "utilisation": 0.13037689644310163,
+      "compute_s": 22634.057392363276
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 4,
+      "policy": "immediate",
+      "n_requests": 188,
+      "mean_latency_s": 914.2253418589495,
+      "p95_latency_s": 2197.2425569646443,
+      "utilisation": 0.5828822397138311,
+      "compute_s": 101132.48125020874
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 4,
+      "policy": "immediate",
+      "n_requests": 188,
+      "mean_latency_s": 972.0239164569373,
+      "p95_latency_s": 2365.840025939703,
+      "utilisation": 0.6058856167137816,
+      "compute_s": 105162.6273895895
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 4,
+      "policy": "immediate",
+      "n_requests": 188,
+      "mean_latency_s": 1.7258299350187565e-05,
+      "p95_latency_s": 1.7258309526368976e-05,
+      "utilisation": 1.877638890248442e-08,
+      "compute_s": 0.0032445600023493074
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 4,
+      "policy": "immediate",
+      "n_requests": 188,
+      "mean_latency_s": 662.634392898939,
+      "p95_latency_s": 1557.4097441751237,
+      "utilisation": 0.4590461977982631,
+      "compute_s": 79752.52356342853
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 4,
+      "policy": "window 1800",
+      "n_requests": 188,
+      "mean_latency_s": 1477.1733760736347,
+      "p95_latency_s": 2208.560479930741,
+      "utilisation": 0.26689327866484336,
+      "compute_s": 46262.730784669926
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 4,
+      "policy": "window 1800",
+      "n_requests": 188,
+      "mean_latency_s": 1498.6103236235317,
+      "p95_latency_s": 2229.997427480638,
+      "utilisation": 0.2774947018926989,
+      "compute_s": 48106.30827396118
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 4,
+      "policy": "window 1800",
+      "n_requests": 188,
+      "mean_latency_s": 939.234663277632,
+      "p95_latency_s": 1670.621767134739,
+      "utilisation": 8.58919917793826e-09,
+      "compute_s": 0.0014842136180959664
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 4,
+      "policy": "window 1800",
+      "n_requests": 188,
+      "mean_latency_s": 1671.7394757508052,
+      "p95_latency_s": 2546.495279320774,
+      "utilisation": 0.3087836917758663,
+      "compute_s": 53715.6447239946
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 4,
+      "policy": "window 7200",
+      "n_requests": 188,
+      "mean_latency_s": 4129.301035648103,
+      "p95_latency_s": 7171.046619692172,
+      "utilisation": 0.07448184520879333,
+      "compute_s": 12910.529521303208
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 4,
+      "policy": "window 7200",
+      "n_requests": 188,
+      "mean_latency_s": 4150.737983198,
+      "p95_latency_s": 7192.483567242069,
+      "utilisation": 0.07744038192354404,
+      "compute_s": 13425.01626250082
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 4,
+      "policy": "window 7200",
+      "n_requests": 188,
+      "mean_latency_s": 3591.3623228520996,
+      "p95_latency_s": 6633.107906896169,
+      "utilisation": 2.396985817099045e-09,
+      "compute_s": 0.0004141991492360829
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 4,
+      "policy": "window 7200",
+      "n_requests": 188,
+      "mean_latency_s": 4725.5050161500385,
+      "p95_latency_s": 7737.029917743335,
+      "utilisation": 0.15327499629607294,
+      "compute_s": 26680.319094892686
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 8,
+      "policy": "immediate",
+      "n_requests": 396,
+      "mean_latency_s": 18111.1027124937,
+      "p95_latency_s": 38626.2348106072,
+      "utilisation": 0.9961721683519899,
+      "compute_s": 213023.7371015036
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 8,
+      "policy": "immediate",
+      "n_requests": 396,
+      "mean_latency_s": 22134.385410081464,
+      "p95_latency_s": 46561.033077772605,
+      "utilisation": 0.997392841623043,
+      "compute_s": 221512.76833126292
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 8,
+      "policy": "immediate",
+      "n_requests": 396,
+      "mean_latency_s": 1.725829982049875e-05,
+      "p95_latency_s": 1.7258309526368976e-05,
+      "utilisation": 3.9550265986084055e-08,
+      "compute_s": 0.006834285962395325
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 8,
+      "policy": "immediate",
+      "n_requests": 396,
+      "mean_latency_s": 4481.912101087413,
+      "p95_latency_s": 13574.932063315951,
+      "utilisation": 0.9008995887143294,
+      "compute_s": 167852.07438166425
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 8,
+      "policy": "window 1800",
+      "n_requests": 396,
+      "mean_latency_s": 1439.041828988183,
+      "p95_latency_s": 2228.1131480525582,
+      "utilisation": 0.2917205604011079,
+      "compute_s": 50566.24062510434
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 8,
+      "policy": "window 1800",
+      "n_requests": 396,
+      "mean_latency_s": 1460.4787765380802,
+      "p95_latency_s": 2249.5500956024553,
+      "utilisation": 0.3033081625338802,
+      "compute_s": 52581.31369479477
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 8,
+      "policy": "window 1800",
+      "n_requests": 396,
+      "mean_latency_s": 901.1031161921809,
+      "p95_latency_s": 1690.174435256562,
+      "utilisation": 9.38819445030461e-09,
+      "compute_s": 0.001622280001174661
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 8,
+      "policy": "window 1800",
+      "n_requests": 396,
+      "mean_latency_s": 1846.0566939414373,
+      "p95_latency_s": 2760.60594138506,
+      "utilisation": 0.47143619894472333,
+      "compute_s": 82033.91906820187
+    },
+    {
+      "system": "S0",
+      "rate_per_h": 8,
+      "policy": "window 7200",
+      "n_requests": 396,
+      "mean_latency_s": 4202.678192624547,
+      "p95_latency_s": 7290.956154327014,
+      "utilisation": 0.07448184520879333,
+      "compute_s": 12910.529521303208
+    },
+    {
+      "system": "S1",
+      "rate_per_h": 8,
+      "policy": "window 7200",
+      "n_requests": 396,
+      "mean_latency_s": 4224.115140174444,
+      "p95_latency_s": 7312.393101876911,
+      "utilisation": 0.07744038192354404,
+      "compute_s": 13425.01626250082
+    },
+    {
+      "system": "S5",
+      "rate_per_h": 8,
+      "policy": "window 7200",
+      "n_requests": 396,
+      "mean_latency_s": 3664.739479828544,
+      "p95_latency_s": 6753.01744153101,
+      "utilisation": 2.396985817099045e-09,
+      "compute_s": 0.0004141991492360829
+    },
+    {
+      "system": "S3",
+      "rate_per_h": 8,
+      "policy": "window 7200",
+      "n_requests": 396,
+      "mean_latency_s": 4910.943490542934,
+      "p95_latency_s": 7974.833233289384,
+      "utilisation": 0.17154179600830038,
+      "compute_s": 29859.98999322569
+    }
+  ]
+}

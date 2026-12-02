@@ -1,0 +1,59 @@
+{
+  "exp_id": "bench__inference__K5",
+  "git_commit": "6729975693a9f69e3140d6a709c35c5aa0bee5ba",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-28T10:58:44+0600",
+  "shards": "S5",
+  "systems": {
+    "S0": {
+      "latency_b1_ms_median": 1.8012919972534291,
+      "latency_b1_ms_p95": 2.5795229528739583,
+      "throughput_b1000_img_s": 35098.49515299843,
+      "params": 272465,
+      "model_mb": 1.0455131530761719,
+      "evaluations_per_query": "1 ResNet-20"
+    },
+    "S1": {
+      "latency_b1_ms_median": 9.02133349882206,
+      "latency_b1_ms_p95": 10.33635240237345,
+      "throughput_b1000_img_s": 7198.53006024021,
+      "params": 1362325,
+      "model_mb": 5.227565765380859,
+      "evaluations_per_query": "5 ResNet-20"
+    },
+    "S2": {
+      "latency_b1_ms_median": 9.004917003039736,
+      "latency_b1_ms_p95": 10.076339602528607,
+      "throughput_b1000_img_s": 7206.948588049971,
+      "params": 1359765,
+      "model_mb": 5.217800140380859,
+      "evaluations_per_query": "5 ResNet-20"
+    },
+    "S3": {
+      "latency_b1_ms_median": 2.7333540056133643,
+      "latency_b1_ms_p95": 3.7019336537923673,
+      "throughput_b1000_img_s": 27201.75529355117,
+      "params": 1437482,
+      "model_mb": 5.516899108886719,
+      "evaluations_per_query": "gate + 1 ResNet-20"
+    },
+    "S5": {
+      "latency_b1_ms_median": 16.80497899360489,
+      "latency_b1_ms_p95": 19.609006849350408,
+      "throughput_b1000_img_s": 3635.7763989610926,
+      "params": 2723040,
+      "model_mb": 10.450248718261719,
+      "evaluations_per_query": "10 one-class ResNet-20"
+    },
+    "mps_driver_allocated_mb": 1155.8125
+  },
+  "note": "S4 has the same inference path as S3; S2 cost excludes the gate"
+}

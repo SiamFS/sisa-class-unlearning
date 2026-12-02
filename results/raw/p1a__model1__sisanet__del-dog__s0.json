@@ -1,0 +1,51 @@
+{
+  "exp_id": "p1a__model1__sisanet__del-dog__s0",
+  "git_commit": "38f536f5ff06affad7cb382451664c587cb29b83",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T03:13:56+0600",
+  "config": {
+    "epochs": 80,
+    "batch_size": 64,
+    "lr": 0.0008,
+    "weight_decay": 0.0005,
+    "optimizer": "adam",
+    "schedule": "none",
+    "label_smoothing": 0.15,
+    "patience": 7,
+    "min_delta": 0.0005,
+    "augment": true
+  },
+  "split": "paper",
+  "full": {
+    "cost": {
+      "samples_processed": 1806000,
+      "epochs": 43,
+      "optimizer_steps": 28251,
+      "wall_seconds": 129.98462683101025
+    },
+    "epochs": 43,
+    "test_acc_all": 0.8240833333333333,
+    "retain_acc": 0.8332407407407407,
+    "deleted_class_acc": 0.7416666666666667
+  },
+  "retrain_without": {
+    "cost": {
+      "samples_processed": 1474200,
+      "epochs": 39,
+      "optimizer_steps": 23049,
+      "wall_seconds": 106.24454920601784
+    },
+    "epochs": 39,
+    "test_acc_all": 0.7666666666666667,
+    "retain_acc": 0.8518518518518519,
+    "deleted_class_acc": 0.0
+  }
+}

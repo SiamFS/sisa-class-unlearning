@@ -1,0 +1,370 @@
+{
+  "exp_id": "cifar10__availability__S3cap875nat__del-all__s0",
+  "git_commit": "5cf7b23d37ef0aebcc2a290f7e0758817cc66011",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T04:18:03+0600",
+  "seed": 0,
+  "plan": [
+    [
+      0,
+      1,
+      8,
+      9
+    ],
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  ],
+  "rows": [
+    {
+      "deleted": 0,
+      "mode": "unaffected_shards",
+      "affected_shard": 0,
+      "available_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.5838888883590698,
+      "degraded_acc_available": 0.8758333325386047,
+      "degraded_window_s": 371.228818874999
+    },
+    {
+      "deleted": 0,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 0,
+      "available_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.5838888883590698,
+      "degraded_acc_available": 0.8758333325386047,
+      "degraded_window_s": 371.228818874999
+    },
+    {
+      "deleted": 1,
+      "mode": "unaffected_shards",
+      "affected_shard": 0,
+      "available_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.5838888883590698,
+      "degraded_acc_available": 0.8758333325386047,
+      "degraded_window_s": 301.9481440840009
+    },
+    {
+      "deleted": 1,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 0,
+      "available_classes": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.7777777777777778,
+      "degraded_acc_all_retain": 0.1111111119389534,
+      "degraded_acc_available": 0.1428571492433548,
+      "degraded_window_s": 301.9481440840009
+    },
+    {
+      "deleted": 2,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 689.3940631670011
+    },
+    {
+      "deleted": 2,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 689.3940631670011
+    },
+    {
+      "deleted": 3,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 616.4331712080002
+    },
+    {
+      "deleted": 3,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        2,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.5555555555555556,
+      "degraded_acc_all_retain": 0.1111111119389534,
+      "degraded_acc_available": 0.20000000298023224,
+      "degraded_window_s": 616.4331712080002
+    },
+    {
+      "deleted": 4,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 614.5843598330011
+    },
+    {
+      "deleted": 4,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.3924444317817688,
+      "degraded_acc_available": 0.5886666774749756,
+      "degraded_window_s": 614.5843598330011
+    },
+    {
+      "deleted": 5,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 346.4496017090005
+    },
+    {
+      "deleted": 5,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.7777777777777778,
+      "degraded_acc_all_retain": 0.5464444160461426,
+      "degraded_acc_available": 0.702571451663971,
+      "degraded_window_s": 346.4496017090005
+    },
+    {
+      "deleted": 6,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 209.39679162500033
+    },
+    {
+      "deleted": 6,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.8888888888888888,
+      "degraded_acc_all_retain": 0.621666669845581,
+      "degraded_acc_available": 0.6993749737739563,
+      "degraded_window_s": 209.39679162500033
+    },
+    {
+      "deleted": 7,
+      "mode": "unaffected_shards",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 0.4444444444444444,
+      "degraded_acc_all_retain": 0.42311111092567444,
+      "degraded_acc_available": 0.9520000219345093,
+      "degraded_window_s": 45.41168354100046
+    },
+    {
+      "deleted": 7,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 1,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "frac_remaining_classes_available": 1.0,
+      "degraded_acc_all_retain": 0.7132222056388855,
+      "degraded_acc_available": 0.7132222056388855,
+      "degraded_window_s": 45.41168354100046
+    },
+    {
+      "deleted": 8,
+      "mode": "unaffected_shards",
+      "affected_shard": 0,
+      "available_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.5838888883590698,
+      "degraded_acc_available": 0.8758333325386047,
+      "degraded_window_s": 128.64746979200027
+    },
+    {
+      "deleted": 8,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 0,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.8888888888888888,
+      "degraded_acc_all_retain": 0.4036666750907898,
+      "degraded_acc_available": 0.45412498712539673,
+      "degraded_window_s": 128.64746979200027
+    },
+    {
+      "deleted": 9,
+      "mode": "unaffected_shards",
+      "affected_shard": 0,
+      "available_classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frac_remaining_classes_available": 0.6666666666666666,
+      "degraded_acc_all_retain": 0.5838888883590698,
+      "degraded_acc_available": 0.8758333325386047,
+      "degraded_window_s": 42.3320265830007
+    },
+    {
+      "deleted": 9,
+      "mode": "plus_prefix_checkpoint",
+      "affected_shard": 0,
+      "available_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frac_remaining_classes_available": 1.0,
+      "degraded_acc_all_retain": 0.6309999823570251,
+      "degraded_acc_available": 0.6309999823570251,
+      "degraded_window_s": 42.3320265830007
+    }
+  ]
+}

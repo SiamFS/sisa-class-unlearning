@@ -1,32 +1,66 @@
-# Virtual environment (created by setup_env.py)
+# --- private working files: NEVER push ---
+PROMPT.md
+CLAUDE.md
+STATE.md
+DECISIONS.md
+run_loop.sh
+start_shift.sh
+.end_at
+RUNNING.md
+.started
+reviews/
+papers/
+work/
+/logs/
+results/.pids
+results/queue.txt
+results/PAUSE
+results/SHIFT
+results/COOLDOWN
+results/EMERGENCY_STOP
+results/COOLDOWN_NEXT
+SHIFT_REPORT.md
+
+# --- data, checkpoints, environments ---
+data/
+projects/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.npz
 .venv/
 venv/
-env/
-
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
+*.pyc
 .ipynb_checkpoints/
 
-# Downloaded datasets (config.DATA_DIR)
-data/
+# --- secrets ---
+.env
+.env.*
+*.pem
+*.key
+*token*
+credentials*
 
-# Generated run artifacts: shards, slices, models, figures, metrics.
-# config.PROJECTS_DIR resolves to ../projects by default, i.e. OUTSIDE this repo.
-# This rule covers the case where PROJECTS_DIR is pointed inside the repo instead.
-projects/
+# --- OS / LaTeX build junk ---
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+scripts/status_publisher.py
+scripts/phone_bridge.py
 
-# Run logs written to the working directory by the entry points
-training.txt
-unlearning.txt
-data_processing.txt
-
-# Metrics written by the training run (normally inside projects/)
-training_metrics.json
-
-# Editor / OS
+# --- Python / editor / OS (from the original sisa-class-unlearning repo) ---
+env/
+*.py[cod]
+*.egg-info/
 .vscode/
 .idea/
-.DS_Store
 Thumbs.db
+.claude/settings.local.json

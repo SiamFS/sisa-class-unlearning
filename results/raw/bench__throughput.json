@@ -1,0 +1,82 @@
+{
+  "exp_id": "bench__throughput",
+  "git_commit": "3fc0c52c60eda7ba1457fa0d17f22cdd18b2d3ba",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-24T19:17:20+0600",
+  "train": [
+    {
+      "arch": "sisanet",
+      "batch": 64,
+      "train_samples_per_s": 9495.314161368584,
+      "epoch_s_42k": 4.423234375001073
+    },
+    {
+      "arch": "sisanet",
+      "batch": 128,
+      "train_samples_per_s": 19329.671895818123,
+      "epoch_s_42k": 2.172825292967673
+    },
+    {
+      "arch": "sisanet",
+      "batch": 256,
+      "train_samples_per_s": 21168.830206792725,
+      "epoch_s_42k": 1.9840491699216756
+    },
+    {
+      "arch": "resnet18_half",
+      "batch": 128,
+      "train_samples_per_s": 3455.7688959730726,
+      "epoch_s_42k": 12.153590492970068
+    },
+    {
+      "arch": "resnet18_half",
+      "batch": 256,
+      "train_samples_per_s": 2625.6872368384893,
+      "epoch_s_42k": 15.995812224220174
+    },
+    {
+      "arch": "resnet18",
+      "batch": 128,
+      "train_samples_per_s": 836.6248050457204,
+      "epoch_s_42k": 50.20171497031427
+    },
+    {
+      "arch": "resnet18",
+      "batch": 256,
+      "train_samples_per_s": 886.9339386657471,
+      "epoch_s_42k": 47.35414687499997
+    }
+  ],
+  "data_path_samples_per_s": {
+    "128": 123066.62205071564,
+    "256": 196534.52032948236
+  },
+  "inference": {
+    "sisanet": {
+      "latency_ms_b1": 0.6788722900000721,
+      "throughput_img_s_b1000": 103416.18082834501,
+      "params": 621322
+    },
+    "resnet18_half": {
+      "latency_ms_b1": 3.1789662499977567,
+      "throughput_img_s_b1000": 16216.811189099162,
+      "params": 2797610
+    },
+    "resnet18": {
+      "latency_ms_b1": 3.8443091649969574,
+      "throughput_img_s_b1000": 3524.4952484975674,
+      "params": 11173962
+    }
+  },
+  "split": "paper",
+  "steps": 60,
+  "warmup": 10
+}

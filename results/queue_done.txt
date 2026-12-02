@@ -1,0 +1,108 @@
+.venv/bin/python -m src.run_s3 --seed 0
+.venv/bin/python -m src.run_s0 --seed 0
+.venv/bin/python -m src.bench_inference
+bash scripts/p1a_repro.sh 2 5 dog solo
+bash scripts/p1a_repro.sh 2 3 dog solo
+.venv/bin/python -m src.p1a_model1 dog
+.venv/bin/python -m src.run_s3 --seed 0 --retrain-gate 0
+.venv/bin/python -m src.availability --seed 0
+.venv/bin/python -m src.backfill_preds --seed 0
+.venv/bin/python -m src.run_s3 --seed 0 --replay-cap 0.5
+.venv/bin/python -m src.run_s3 --seed 0 --replay-cap 0.3
+.venv/bin/python -m src.run_s3 --seed 0 --slice-order by_deletion_likelihood
+.venv/bin/python -m src.arcane --seed 0
+.venv/bin/python -m src.sisa_random --seed 0
+.venv/bin/python -m src.arcane --seed 0 --variant nobn
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 5 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 5 --rep 1
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 0 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 0 --rep 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 0
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 0 --order 2
+.venv/bin/python -m src.run_s3 --seed 1
+.venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 0
+.venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 1
+.venv/bin/python -m src.run_sequential --system S3 --seed 0 --order 2
+.venv/bin/python -m src.run_s0 --seed 1
+.venv/bin/python -m src.run_s3 --seed 2
+.venv/bin/python -m src.run_s0 --seed 2
+.venv/bin/python -m src.run_s3 --seed 1 --retrain-gate 0
+.venv/bin/python -m src.run_s3 --seed 2 --retrain-gate 0
+.venv/bin/python -m src.arcane --seed 1
+.venv/bin/python -m src.arcane --seed 2
+.venv/bin/python -m src.sisa_random --seed 1
+.venv/bin/python -m src.sisa_random --seed 2
+.venv/bin/python -m src.run_s3 --seed 1 --replay-cap 0.5
+.venv/bin/python -m src.run_s3 --seed 2 --replay-cap 0.5
+.venv/bin/python -m src.run_s3 --seed 1 --replay-cap 0.3
+.venv/bin/python -m src.run_s3 --seed 2 --replay-cap 0.3
+.venv/bin/python -m src.run_s3 --seed 1 --slice-order by_deletion_likelihood
+.venv/bin/python -m src.run_s3 --seed 2 --slice-order by_deletion_likelihood
+.venv/bin/python -m src.run_sequential --system S3 --seed 1 --order 0
+.venv/bin/python -m src.run_sequential --system S3 --seed 1 --order 1
+.venv/bin/python -m src.run_sequential --system S3 --seed 1 --order 2
+.venv/bin/python -m src.run_sequential --system S3 --seed 2 --order 0
+.venv/bin/python -m src.run_sequential --system S3 --seed 2 --order 1
+.venv/bin/python -m src.run_sequential --system S3 --seed 2 --order 2
+.venv/bin/python -m src.run_sequential --system S5 --seed 1 --order 0
+.venv/bin/python -m src.run_sequential --system S5 --seed 1 --order 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 1 --order 2
+.venv/bin/python -m src.run_sequential --system S5 --seed 2 --order 0
+.venv/bin/python -m src.run_sequential --system S5 --seed 2 --order 1
+.venv/bin/python -m src.run_sequential --system S5 --seed 2 --order 2
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 1 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 2 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 3 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 4 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 6 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 7 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 8 --rep 0
+.venv/bin/python -m src.scratch_ref --seed 0 --cls 9 --rep 0
+.venv/bin/python -m src.s6_finetune --seed 0
+.venv/bin/python -m src.s6_finetune --seed 1
+.venv/bin/python -m src.s6_finetune --seed 2
+.venv/bin/python -m src.run_s3 --seed 0 --placement balanced
+.venv/bin/python -m src.run_s3 --seed 0 --shards 3
+.venv/bin/python -m src.run_s3 --seed 0 --shards 5
+.venv/bin/python -m src.run_s3 --seed 0 --replay-cap 0.0
+.venv/bin/python -m src.sisa_random --seed 0 --shards 5
+.venv/bin/python -m src.run_s3 --seed 1 --shards 5
+.venv/bin/python -m src.run_s3 --seed 2 --shards 5
+.venv/bin/python -m src.run_s3 --seed 1 --replay-cap 0.0
+.venv/bin/python -m src.run_s3 --seed 2 --replay-cap 0.0
+.venv/bin/python -m src.run_s3 --seed 1 --placement balanced
+.venv/bin/python -m src.run_s3 --seed 2 --placement balanced
+.venv/bin/python -m src.run_s3 --seed 1 --shards 3
+.venv/bin/python -m src.run_s3 --seed 2 --shards 3
+.venv/bin/python -m src.sisa_random --seed 1 --shards 5
+.venv/bin/python -m src.s0_budget --seed 0
+.venv/bin/python -m src.run_s0 --seed 0 --patience 3
+.venv/bin/python -m src.run_s3 --seed 0 --patience 3
+.venv/bin/python -m src.s0_budget --seed 1
+.venv/bin/python -m src.s0_budget --seed 2
+.venv/bin/python -m src.run_s0 --seed 1 --patience 3
+.venv/bin/python -m src.run_s3 --seed 1 --patience 3
+.venv/bin/python -m src.run_s0 --seed 2 --patience 3
+.venv/bin/python -m src.run_s3 --seed 2 --patience 3
+.venv/bin/python -m src.sisa_random --seed 2 --shards 5
+.venv/bin/python -m src.bench_inference --shards 5
+.venv/bin/python -m src.s0_budget_seq --seed 0
+.venv/bin/python -m src.s0_budget_seq --seed 1
+.venv/bin/python -m src.s0_budget_seq --seed 2
+.venv/bin/python -m src.s0_budget --seed 0 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 0 --shards 5 --patience 3
+.venv/bin/python -m src.run_s3 --seed 0 --shards 5 --replay-cap 0.5
+.venv/bin/python -m src.s0_budget --seed 1 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 1 --shards 5 --patience 3
+.venv/bin/python -m src.s0_budget --seed 2 --budgets 1,2,3,4
+.venv/bin/python -m src.run_s3 --seed 2 --shards 5 --patience 3
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s3 --seed 0
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s0 --seed 0
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.s0_budget --seed 0
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s3 --seed 1
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s0 --seed 1
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.s0_budget --seed 1
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s3 --seed 2
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.run_s0 --seed 2
+env ERASE_DATASET=cifar100c .venv/bin/python -m src.s0_budget --seed 2

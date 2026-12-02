@@ -1,0 +1,47 @@
+\section{Introduction}\label{sec:intro}
+% Re-checked against findings.md (F1-F55) and gate_b.md, 30 Nov.
+
+A deep learning service that trains on data it does not own must be able to forget. Data-protection law gives
+individuals a right to erasure (GDPR Art.~17), data providers withdraw licences, and labels turn out to be unlawful
+or harmful. For a deep network, deleting the records from the training database is not enough: the trained model
+still depends on them, and the only universally accepted way to remove that dependency is to retrain without them.
+Retraining a large model for every request is expensive, so the question becomes an architectural one: \emph{how
+should the training data and the models be organised so that a deletion request can be honoured completely, quickly
+and verifiably, without giving up too much accuracy, storage or inference speed?}
+
+Partition-and-aggregate architectures such as SISA~\cite{bourtoule2021sisa} answer this question for requests that
+touch a few samples: shard the data, train one model per shard, and retrain only the shard that held the sample.
+\emph{Class-level} requests---forget every image of a class---break that answer. Under random placement every shard
+holds every class, so a class request retrains every shard and saves nothing. Placing classes deliberately avoids
+this, but creates new problems: models trained on class-disjoint slices forget earlier classes, a learned router that
+picks the right shard is itself trained on every class, and the cost of a request depends on where its class sits.
+Our earlier work~\cite{mahi2026sisa} proposed class-aware sequential slicing with replay and a gating router for this
+setting; its evaluation did not hold up. The router was never retrained, so the system was not exact; savings were
+computed per slice against a full retrain; and no other unlearning architecture was compared.
+
+This paper treats class-level erasure as a \emph{system requirement} and the placement of classes as the central
+design decision. We do not claim that class-disjoint placement is algorithmically deep. We claim that it has
+measurable, non-obvious system consequences, and that an engineer choosing an erasure-capable architecture needs the
+architecture, the trade-off data and a verification procedure to decide. Concretely:
+\begin{itemize}
+\item \textbf{C1 Architecture.} A reference architecture for an erasure-capable classification service
+(Section~\ref{sec:arch}). Its key component is a \emph{lineage-keyed component store}: every model and the router are
+stored under a hash of exactly the data they were trained on, so a deletion is a rebuild of the placement plan through
+the store. Reuse of unaffected components falls out automatically, and exactness becomes a testable property.
+\item \textbf{C2 Trade-off analysis.} One backbone, one cost accounting and one device for the whole placement
+spectrum (Fig.~\ref{fig:placement}): monolithic retraining, SISA with random placement, our class-aware placement with
+and without a router, and per-class placement in the style of ARCANE~\cite{yan2022arcane}. Class-aware placement is the
+only exact design that answers requests faster than retraining at usable accuracy, with the replay cap, slice order
+and shard count as knobs. But a monolithic retrain stopped at the same time budget is at least as accurate, except
+under deadlines of about \TightFracSzero\% of a full retrain: placement buys time at the rate of early stopping.
+\item \textbf{C3 Verification and validation.} A procedure that traces the erasure requirement to tests: a component
+lineage audit, bitwise comparison with a from-scratch build, forget/retain accuracy and membership inference. The
+unlearned system passes for all ten classes. Behavioural tests alone are insufficient: a router that saw the deleted
+class and one that never did route its images similarly (\OldStaleRoutedOwner\% vs.\ \OldRetrainedRoutedOwner\% to the
+former owner shard).
+\item \textbf{C4 Evaluation pitfalls and negative results.} Three accounting choices each changed our
+conclusions: per-slice instead of end-to-end cost (the original evaluation), sample counts that price a $16\times16$
+router image like a full one, and a baseline retrain that runs its full early-stopping schedule. We report where our
+design misses our own pre-registered targets, and that fine-tuning beats every exact design when exactness is not
+required. We also re-run the original system and correct its claims.
+\end{itemize}

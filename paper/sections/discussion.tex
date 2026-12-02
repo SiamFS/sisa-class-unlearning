@@ -1,0 +1,30 @@
+\section{Discussion and Limitations}\label{sec:disc}
+% Re-checked against findings.md (F1-F55) and gate_b.md, 30 Nov.
+
+\emph{Design guidance.} The placement policy decides what a class request costs, but on our data it does not beat a
+cheaper recipe (Section~\ref{sec:res-stop}). The first decision is whether erasure must be exact: if not, fine-tuning
+(S6) is faster and more accurate than any exact design we measured. If it must be, retrain a monolithic model and
+choose its stopping rule from the target TTC: on CIFAR-10 that matched or beat every class-aware operating point but
+the tightest deadline (about half a minute), also over five-request streams. Random-placement SISA gives no saving on
+class requests at twice the inference cost; class-aware placement makes them cheaper than a \emph{full} retrain, with
+the replay cap, slice order and shard count as knobs (Table~\ref{tab:tradeoff}), but saved nothing with 20 classes.
+Whatever the placement, retrain the router on every request: a stale router is invisible to every accuracy and
+behavioural check. Per-class placement answers requests instantly, but in our hands its one-class components did not
+learn usable class boundaries.
+
+\emph{Why the systems view matters.} Three of the four problems in our original evaluation (the fourth: no other
+architecture was compared) were systems problems, not learning problems: a component (the router) whose lineage was
+ignored, a cost metric that left out part of the deletion workflow, and an accuracy metric that silently dropped
+inputs. The revision found two more of the same kind: a sample count that hid the router's cheap inputs, and a
+baseline whose stopping rule, not its architecture, set its cost. Lineage-keyed storage removes the first by
+construction: the deletion workflow cannot reuse a component whose lineage contains the deleted class.
+
+\emph{Threats to validity.} We evaluate CIFAR-10 with ten classes and one backbone, and CIFAR-100 superclasses with
+\CcSeedPhrase; with more classes, slice chains and the replay cost of early classes grow, as the 20-class run shows.
+All timings come from one laptop GPU (Apple M5 Pro, PyTorch MPS), so we also report training FLOPs; parallel training
+of shards is analysed, not measured. Bitwise equality on the GPU relied on observed determinism of our software stack.
+ARCANE was reimplemented without official code and reaches far below the accuracy reported by its authors, so S5's
+accuracy is a property of our reimplementation of the one-class design, not of ARCANE as published. Placement used
+class names; a taxonomy without meaningful names would need another grouping rule. The request model is class-level
+only; sample-level requests inside a class would retrain from that class's slice, which our cost model covers but we
+did not measure. A natural next step is a larger class count on server hardware.

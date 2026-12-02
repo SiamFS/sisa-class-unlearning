@@ -1,0 +1,175 @@
+{
+  "exp_id": "cifar10__S0budgetseq__order2_steps5__del-dog-deer-bird-airplane-truck__s0",
+  "git_commit": "7681ee2246bf77dabda8695699dc967a891b3a77",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-28T11:37:16+0600",
+  "recipe": {
+    "batch_size": 64,
+    "lr": 0.0008,
+    "weight_decay": 0.0005,
+    "label_smoothing": 0.15,
+    "max_epochs": 20,
+    "min_epochs": 20,
+    "patience": 10,
+    "min_delta": 0.001,
+    "plateau_factor": 0.5,
+    "plateau_patience": 3,
+    "augment": true
+  },
+  "source_sequence": "cifar10__seqS3__order2_steps5__del-dog-deer-bird-airplane-truck__s0.json",
+  "budgets_epochs": [
+    10,
+    15,
+    20
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "deleted": [
+        5
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 98.12594099802664,
+          "retain_acc": 0.8408889174461365,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 147.21991870702186,
+          "retain_acc": 0.8768888711929321,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 196.18871887400746,
+          "retain_acc": 0.8768888711929321,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "deleted": [
+        5,
+        4
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 87.10218879202148,
+          "retain_acc": 0.8503749966621399,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 130.65899495902704,
+          "retain_acc": 0.8827499747276306,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 174.19685154203034,
+          "retain_acc": 0.8988749980926514,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "deleted": [
+        5,
+        4,
+        2
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 76.24182737398951,
+          "retain_acc": 0.8967142701148987,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 114.29721662501106,
+          "retain_acc": 0.9044285416603088,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 152.3565631230158,
+          "retain_acc": 0.9231428503990173,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "deleted": [
+        5,
+        4,
+        2,
+        0
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 65.04034108300402,
+          "retain_acc": 0.8771666884422302,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 97.5696678749955,
+          "retain_acc": 0.9096666574478149,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 130.03319458299666,
+          "retain_acc": 0.9148333072662354,
+          "forget_acc_max": 0.0
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "deleted": [
+        5,
+        4,
+        2,
+        0,
+        9
+      ],
+      "points": [
+        {
+          "epochs": 10,
+          "ttc_seconds": 54.21716754298541,
+          "retain_acc": 0.8902000188827515,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 15,
+          "ttc_seconds": 81.3041572929942,
+          "retain_acc": 0.9276000261306763,
+          "forget_acc_max": 0.0
+        },
+        {
+          "epochs": 20,
+          "ttc_seconds": 108.39522649999708,
+          "retain_acc": 0.9276000261306763,
+          "forget_acc_max": 0.0
+        }
+      ]
+    }
+  ]
+}

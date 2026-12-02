@@ -1,0 +1,482 @@
+================================================================================
+SISA MACHINE UNLEARNING
+================================================================================
+Project: cifar10_sisa_pytorch
+Model: custom_cnn
+Target: Forget class 'dog'
+================================================================================
+Initializing SISA Unlearning for project: 'cifar10_sisa_pytorch' with model: 'custom_cnn'
+Global validation data loaded.
+Loaded normalization stats from metadata.
+   - Created backup of original test set
+
+Step 0: Saving 16 samples of 'dog' for final verification...
+   - Saved 16 samples for verification. Total samples: 16
+
+============================================================
+TRAINING BASELINE METRICS (Before Unlearning)
+============================================================
+Training Accuracy: 0.7189
+Gating Network Training Time: 30.09 seconds
+Base Model Training Time (with eval): 99.19 seconds
+Base Model Training Time (pure): 84.34 seconds
+Total Training Time: 129.28 seconds
+============================================================
+
+Step 1: Removing data for class 'dog'...
+   - Shard 2, Slice 3: Removed 4200 samples (slice now EMPTY - will be deleted)
+      - Deleted empty slice data: slice_2_x.npy
+      - Deleted empty slice data: slice_2_y.npy
+      - Deleted model weights: slice_2_model_custom_cnn.pth
+
+   Summary for Shard 2:
+   - Total samples removed: 4200
+   - Slices affected: [3]
+   - Slices completely deleted (empty): 1
+   - Updated metadata for Shard 2. New active classes: ['automobile', 'cat', 'horse', 'truck']
+Data Removal Time: 0.08 seconds
+
+Step 2: Retraining affected shards incrementally...
+
+==================== Incremental Retraining for Shard 2 ====================
+
+--- Checking Class Balance for Unlearning Shard 2 ---
+   Total samples: 16800
+   Class distribution:
+     automobile: 4200 samples (25.0%)
+     cat: 4200 samples (25.0%)
+     horse: 4200 samples (25.0%)
+     truck: 4200 samples (25.0%)
+   Balance ratio: 1.000
+   Standard deviation: 0.000
+   Min/Max percentages: 25.000% / 25.000%
+   Classes are perfectly balanced for unlearning - NO AUGMENTATION
+   - Deleted stale model: slice_3_model_custom_cnn.pth
+   - Deleted stale model: slice_4_model_custom_cnn.pth
+   - Loaded base model from previous available Slice 2
+
+   🚫 UNLEARNING MODE: Will filter deleted classes set() from replay buffer
+   - Using smart replay buffer for unlearning
+   - Added Slice 1 data to smart replay buffer
+   - Added Slice 2 data to smart replay buffer
+
+   🔍 FILTERING REPLAY BUFFER: Removing deleted classes set()
+   ✓ Replay buffer already clean (no deleted classes found)
+   ✓ VERIFIED: Replay buffer is clean (contains 2 classes, no deleted classes)
+   - Slice 3 is deleted, skipping...
+
+   --- Retraining Slice 4 (Incremental Logic) ---
+   - Current model state: Available
+   - Replay buffer status: 2 classes available
+   - Cumulative classes for validation: ['automobile', 'cat', 'horse']
+   Validation: 3 classes, 1800 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 1800 samples from 3 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.050 (unlearning mode)
+   - Using smart replay buffer with 8400 previous samples from 2 classes.
+   Epoch 1/80 -> Train Loss: 1.5174, Train Acc: 0.4969, Val Loss: 0.5980, Val Acc: 0.7867
+   Epoch 2/80 -> Train Loss: 0.6566, Train Acc: 0.8481, Val Loss: 0.5552, Val Acc: 0.8122
+  val_loss decreased by 0.042748 - saving best model
+   Epoch 3/80 -> Train Loss: 0.5735, Train Acc: 0.8810, Val Loss: 0.5359, Val Acc: 0.8311
+  val_loss decreased by 0.019318 - saving best model
+   Epoch 4/80 -> Train Loss: 0.5360, Train Acc: 0.9017, Val Loss: 0.5247, Val Acc: 0.8411
+  val_loss decreased by 0.011268 - saving best model
+   Epoch 5/80 -> Train Loss: 0.5122, Train Acc: 0.9083, Val Loss: 0.5518, Val Acc: 0.8394
+  No improvement for 1/7 epochs
+   Epoch 6/80 -> Train Loss: 0.5061, Train Acc: 0.9126, Val Loss: 0.4376, Val Acc: 0.8950
+  val_loss decreased by 0.087100 - saving best model
+   Epoch 7/80 -> Train Loss: 0.4804, Train Acc: 0.9320, Val Loss: 0.4657, Val Acc: 0.8689
+  No improvement for 1/7 epochs
+   Epoch 8/80 -> Train Loss: 0.4741, Train Acc: 0.9301, Val Loss: 0.4353, Val Acc: 0.8894
+  val_loss decreased by 0.002271 - saving best model
+   Epoch 9/80 -> Train Loss: 0.4675, Train Acc: 0.9287, Val Loss: 0.4274, Val Acc: 0.8950
+  val_loss decreased by 0.007842 - saving best model
+   Epoch 10/80 -> Train Loss: 0.4629, Train Acc: 0.9336, Val Loss: 0.4624, Val Acc: 0.8844
+  No improvement for 1/7 epochs
+   Epoch 11/80 -> Train Loss: 0.4498, Train Acc: 0.9365, Val Loss: 0.4223, Val Acc: 0.9006
+  val_loss decreased by 0.005179 - saving best model
+   Epoch 12/80 -> Train Loss: 0.4504, Train Acc: 0.9410, Val Loss: 0.4471, Val Acc: 0.8828
+  No improvement for 1/7 epochs
+   Epoch 13/80 -> Train Loss: 0.4389, Train Acc: 0.9438, Val Loss: 0.4485, Val Acc: 0.8833
+  No improvement for 2/7 epochs
+   Epoch 14/80 -> Train Loss: 0.4367, Train Acc: 0.9474, Val Loss: 0.4168, Val Acc: 0.9028
+  val_loss decreased by 0.005465 - saving best model
+   Epoch 15/80 -> Train Loss: 0.4403, Train Acc: 0.9445, Val Loss: 0.4330, Val Acc: 0.8917
+  No improvement for 1/7 epochs
+   Epoch 16/80 -> Train Loss: 0.4261, Train Acc: 0.9524, Val Loss: 0.4257, Val Acc: 0.9011
+  No improvement for 2/7 epochs
+   Epoch 17/80 -> Train Loss: 0.4282, Train Acc: 0.9491, Val Loss: 0.4596, Val Acc: 0.8850
+  No improvement for 3/7 epochs
+   Epoch 18/80 -> Train Loss: 0.4274, Train Acc: 0.9536, Val Loss: 0.3747, Val Acc: 0.9139
+  val_loss decreased by 0.042102 - saving best model
+   Epoch 19/80 -> Train Loss: 0.4242, Train Acc: 0.9502, Val Loss: 0.3637, Val Acc: 0.9250
+  val_loss decreased by 0.011019 - saving best model
+   Epoch 20/80 -> Train Loss: 0.4049, Train Acc: 0.9614, Val Loss: 0.4617, Val Acc: 0.8883
+  No improvement for 1/7 epochs
+   Epoch 21/80 -> Train Loss: 0.4141, Train Acc: 0.9564, Val Loss: 0.4287, Val Acc: 0.8978
+  No improvement for 2/7 epochs
+   Epoch 22/80 -> Train Loss: 0.4113, Train Acc: 0.9562, Val Loss: 0.3904, Val Acc: 0.9100
+  No improvement for 3/7 epochs
+   Epoch 23/80 -> Train Loss: 0.4063, Train Acc: 0.9616, Val Loss: 0.4270, Val Acc: 0.9006
+  No improvement for 4/7 epochs
+   Epoch 24/80 -> Train Loss: 0.3984, Train Acc: 0.9633, Val Loss: 0.3663, Val Acc: 0.9278
+  No improvement for 5/7 epochs
+   Epoch 25/80 -> Train Loss: 0.4051, Train Acc: 0.9618, Val Loss: 0.4396, Val Acc: 0.8961
+  No improvement for 6/7 epochs
+   Epoch 26/80 -> Train Loss: 0.3970, Train Acc: 0.9645, Val Loss: 0.3945, Val Acc: 0.9150
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 25
+   Best val_loss: 0.363673 at epoch 18
+   - Early stopping triggered.
+   Restored best model from epoch 18
+      ✓ Updated smart replay buffer (filtered out deleted classes)
+   - Shard-level confusion matrix saved to: shard_2_confusion_matrix.png
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/slice_3_model_custom_cnn.pth
+
+   --- Retraining Slice 5 (Incremental Logic) ---
+   - Current model state: Available
+   - Replay buffer status: 3 classes available
+   - Cumulative classes for validation: ['automobile', 'cat', 'horse', 'truck']
+   Validation: 4 classes, 2400 samples
+   - Using replay ratio: 0.3
+   - No augmentation applied (balanced classes)
+   - Validating on 2400 samples from 4 active classes.
+Early stopping configured: patience=7, min_delta=0.0005
+   - Using label smoothing: 0.050 (unlearning mode)
+   - Using smart replay buffer with 12600 previous samples from 3 classes.
+   Epoch 1/80 -> Train Loss: 2.2571, Train Acc: 0.2656, Val Loss: 0.8498, Val Acc: 0.6675
+   Epoch 2/80 -> Train Loss: 0.9308, Train Acc: 0.7142, Val Loss: 0.7812, Val Acc: 0.7467
+  val_loss decreased by 0.068682 - saving best model
+   Epoch 3/80 -> Train Loss: 0.6716, Train Acc: 0.8711, Val Loss: 0.7164, Val Acc: 0.7817
+  val_loss decreased by 0.064760 - saving best model
+   Epoch 4/80 -> Train Loss: 0.6161, Train Acc: 0.8803, Val Loss: 0.6742, Val Acc: 0.7925
+  val_loss decreased by 0.042177 - saving best model
+   Epoch 5/80 -> Train Loss: 0.5908, Train Acc: 0.8955, Val Loss: 0.6689, Val Acc: 0.8050
+  val_loss decreased by 0.005293 - saving best model
+   Epoch 6/80 -> Train Loss: 0.5729, Train Acc: 0.8974, Val Loss: 0.6530, Val Acc: 0.8013
+  val_loss decreased by 0.015929 - saving best model
+   Epoch 7/80 -> Train Loss: 0.5369, Train Acc: 0.9107, Val Loss: 0.5748, Val Acc: 0.8467
+  val_loss decreased by 0.078194 - saving best model
+   Epoch 8/80 -> Train Loss: 0.5290, Train Acc: 0.9166, Val Loss: 0.5333, Val Acc: 0.8612
+  val_loss decreased by 0.041462 - saving best model
+   Epoch 9/80 -> Train Loss: 0.5176, Train Acc: 0.9137, Val Loss: 0.5739, Val Acc: 0.8425
+  No improvement for 1/7 epochs
+   Epoch 10/80 -> Train Loss: 0.5223, Train Acc: 0.9159, Val Loss: 0.5165, Val Acc: 0.8667
+  val_loss decreased by 0.016894 - saving best model
+   Epoch 11/80 -> Train Loss: 0.5082, Train Acc: 0.9192, Val Loss: 0.5139, Val Acc: 0.8704
+  val_loss decreased by 0.002525 - saving best model
+   Epoch 12/80 -> Train Loss: 0.4903, Train Acc: 0.9296, Val Loss: 0.5411, Val Acc: 0.8575
+  No improvement for 1/7 epochs
+   Epoch 13/80 -> Train Loss: 0.4919, Train Acc: 0.9261, Val Loss: 0.5413, Val Acc: 0.8621
+  No improvement for 2/7 epochs
+   Epoch 14/80 -> Train Loss: 0.4897, Train Acc: 0.9299, Val Loss: 0.5426, Val Acc: 0.8588
+  No improvement for 3/7 epochs
+   Epoch 15/80 -> Train Loss: 0.4868, Train Acc: 0.9308, Val Loss: 0.5111, Val Acc: 0.8717
+  val_loss decreased by 0.002805 - saving best model
+   Epoch 16/80 -> Train Loss: 0.4761, Train Acc: 0.9339, Val Loss: 0.5096, Val Acc: 0.8654
+  val_loss decreased by 0.001565 - saving best model
+   Epoch 17/80 -> Train Loss: 0.4609, Train Acc: 0.9453, Val Loss: 0.5412, Val Acc: 0.8658
+  No improvement for 1/7 epochs
+   Epoch 18/80 -> Train Loss: 0.4578, Train Acc: 0.9408, Val Loss: 0.5236, Val Acc: 0.8671
+  No improvement for 2/7 epochs
+   Epoch 19/80 -> Train Loss: 0.4566, Train Acc: 0.9450, Val Loss: 0.5100, Val Acc: 0.8729
+  No improvement for 3/7 epochs
+   Epoch 20/80 -> Train Loss: 0.4651, Train Acc: 0.9405, Val Loss: 0.5274, Val Acc: 0.8683
+  No improvement for 4/7 epochs
+   Epoch 21/80 -> Train Loss: 0.4470, Train Acc: 0.9479, Val Loss: 0.5193, Val Acc: 0.8738
+  No improvement for 5/7 epochs
+   Epoch 22/80 -> Train Loss: 0.4459, Train Acc: 0.9524, Val Loss: 0.5494, Val Acc: 0.8604
+  No improvement for 6/7 epochs
+   Epoch 23/80 -> Train Loss: 0.4477, Train Acc: 0.9491, Val Loss: 0.5478, Val Acc: 0.8592
+  No improvement for 7/7 epochs
+   Early stopping triggered at epoch 22
+   Best val_loss: 0.509557 at epoch 15
+   - Early stopping triggered.
+   Restored best model from epoch 15
+   - Generating unlearning visualizations for final slice of Shard 2...
+   - Training curves saved to: unlearning_shard2_slice5_curves.png
+   - Shard-level confusion matrix saved to: shard_2_confusion_matrix.png
+      ✓ Updated smart replay buffer (filtered out deleted classes)
+   - Shard-level confusion matrix saved to: shard_2_confusion_matrix.png
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/slice_4_model_custom_cnn.pth
+ Model saved: ../projects/cifar10_sisa_pytorch/models/shard_2/final_model_shard2_custom_cnn.pth
+Retraining Time (with eval): 20.98 seconds
+Retraining Time (pure): 18.49 seconds
+
+   - Tracking unlearned class: dog
+   - Updated metadata with unlearned classes: ['dog']
+   - Updated unlearned classes list: ['dog']
+
+   - Skipping gating network retraining: Using existing gating network with confidence threshold
+
+==================== Final Evaluation with Gating Network ====================
+
+==================== Production Evaluation with Confidence Threshold=0.60 ====================
+
+--- PRODUCTION EVALUATION WITH CONFIDENCE THRESHOLDING ---
+Total Test Samples: 12000
+Rejected Predictions (low confidence): 1250 (10.42%)
+Accepted Predictions: 10750 (89.58%)
+
+--- COMPREHENSIVE UNLEARNING EVALUATION (On Accepted Predictions) ---
+Evaluating on 10750 accepted predictions
+
+Per-Class Sample Distribution:
+  airplane: 1144 samples
+  automobile: 1110 samples
+  bird: 1073 samples
+  cat: 942 samples
+  deer: 1088 samples
+  dog: 1020 samples
+  frog: 1149 samples
+  horse: 988 samples
+  ship: 1148 samples
+  truck: 1088 samples
+
+------------------------------------------------------------
+Classification Report (All Classes - Including Deleted for Unlearning Analysis):
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    airplane       0.77      0.79      0.78      1144
+  automobile       0.94      0.72      0.81      1110
+        bird       0.63      0.73      0.68      1073
+         cat       0.39      0.62      0.48       942
+        deer       0.62      0.78      0.70      1088
+         dog       0.00      0.00      0.00      1020
+        frog       0.79      0.81      0.80      1149
+       horse       0.78      0.72      0.75       988
+        ship       0.77      0.91      0.84      1148
+       truck       0.80      0.85      0.82      1088
+
+    accuracy                           0.70     10750
+   macro avg       0.65      0.69      0.67     10750
+weighted avg       0.66      0.70      0.67     10750
+
+SISA Overall Accuracy (All Classes): 0.7014
+------------------------------------------------------------
+Using True SISA Gating Method (specialist routing)
+
+================================================================================
+DELETED CLASS PERFORMANCE ANALYSIS (Raw Model Behavior)
+================================================================================
+Evaluating raw model predictions on ALL test samples (including deleted classes)...
+
+DELETED CLASS: 'DOG'
+   Test Samples: 1200
+   Raw Accuracy: 0.0000 (0/1200)
+   Most Confused With: cat
+   Prediction Distribution:
+     airplane: 8 samples (0.7%)
+     automobile: 4 samples (0.3%)
+     bird: 104 samples (8.7%)
+     cat: 801 samples (66.8%)
+     deer: 90 samples (7.5%)
+     frog: 40 samples (3.3%)
+     horse: 124 samples (10.3%)
+     ship: 14 samples (1.2%)
+     truck: 15 samples (1.2%)
+
+ OVERALL DELETED CLASS ANALYSIS:
+   Total Deleted Class Samples: 1200
+   Average Raw Accuracy on Deleted Classes: 0.0000
+   Expected: Near 0.0 (random chance) for successful unlearning
+   Model shows strong unlearning effects
+
+================================================================================
+ACTIVE CLASSES EVALUATION (Excluding Deleted Classes - NO Confidence Masking)
+================================================================================
+Evaluating model performance on remaining/active classes only...
+Note: Using ALL test samples (no confidence thresholding) for active class evaluation
+
+Re-evaluating with NO confidence threshold for clean active class metrics...
+
+Active Classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'frog', 'horse', 'ship', 'truck']
+Deleted Classes (indices): [5]
+Deleted Classes (names): ['dog']
+Total Active Class Samples (true labels only): 10800
+Samples for classification report (after filtering deleted class predictions): 10800
+
+Per-Class Sample Distribution (Active Classes Only - True Labels):
+  airplane: 1200 samples
+  automobile: 1200 samples
+  bird: 1200 samples
+  cat: 1200 samples
+  deer: 1200 samples
+  frog: 1200 samples
+  horse: 1200 samples
+  ship: 1200 samples
+  truck: 1200 samples
+
+------------------------------------------------------------
+Classification Report (Active Classes Only):
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    airplane       0.75      0.78      0.77      1200
+  automobile       0.93      0.69      0.79      1200
+        bird       0.64      0.70      0.67      1200
+         cat       0.68      0.61      0.64      1200
+        deer       0.62      0.75      0.68      1200
+        frog       0.79      0.79      0.79      1200
+       horse       0.85      0.69      0.76      1200
+        ship       0.75      0.89      0.82      1200
+       truck       0.78      0.82      0.80      1200
+
+    accuracy                           0.75     10800
+   macro avg       0.76      0.75      0.75     10800
+weighted avg       0.76      0.75      0.75     10800
+
+Active Classes Overall Accuracy: 0.7462
+------------------------------------------------------------
+
+==================================================
+CREATING ACTIVE CLASSES ONLY VISUALIZATIONS
+==================================================
+   Creating ROC curves for active classes only...
+   Creating overall SISA system ROC curve...
+   Using 9 active classes for ROC (excluding 1 unlearned classes)
+   Excluded classes: ['dog']
+   Active classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'frog', 'horse', 'ship', 'truck']
+   - Overall SISA ROC curves saved to: overall_sisa_roc_curves_active_classes_only.png
+   Creating confusion matrix for active classes only...
+   Creating overall SISA system confusion matrix (using same logic as evaluation)...
+   Filtering out unlearned classes: ['dog']
+   Confusion matrix will show 10800 samples from active classes only
+   - Overall SISA confusion matrix saved to: overall_sisa_confusion_matrix_active_classes_only.png
+   - Normalized confusion matrix saved to: overall_sisa_confusion_matrix_normalized_active_classes_only.png
+   - Class distribution saved to: overall_sisa_distribution_active_classes_only.png
+   - Overall SISA system accuracy: 0.7462
+   Creating training curves for active classes...
+   Creating overall SISA system training curves...
+   - Overall SISA training curves saved to: overall_sisa_training_curves_active_classes_only.png
+
+==================================================
+CREATING VISUALIZATIONS WITH ALL CLASSES (INCLUDING DELETED)
+These plots show ALL 10 classes to demonstrate unlearning effectiveness
+==================================================
+   Creating ROC curves with ALL classes (including deleted)...
+   Creating overall SISA system ROC curve...
+   Using ALL 10 classes (INCLUDING deleted) to show unlearning effect
+   - Overall SISA ROC curves saved to: overall_sisa_roc_curves_with_deleted_classes.png
+   Creating confusion matrix with ALL classes (including deleted)...
+   Creating overall SISA system confusion matrix (using same logic as evaluation)...
+   Showing ALL classes (INCLUDING deleted) in confusion matrix
+   - Overall SISA confusion matrix saved to: overall_sisa_confusion_matrix_with_deleted_classes.png
+   - Normalized confusion matrix saved to: overall_sisa_confusion_matrix_normalized_with_deleted_classes.png
+   - Class distribution saved to: overall_sisa_distribution_with_deleted_classes.png
+   - Overall SISA system accuracy: 0.6716
+
+==================================================
+CREATING VISUALIZATIONS FOR UNLEARNING EVALUATION (ACTIVE CLASSES)
+==================================================
+   Creating overall SISA system ROC curve...
+   Using 9 active classes for ROC (excluding 1 unlearned classes)
+   Excluded classes: ['dog']
+   Active classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'frog', 'horse', 'ship', 'truck']
+   - Overall SISA ROC curves saved to: overall_sisa_roc_curves_unlearning_evaluation.png
+
+==================================================
+CREATING OVERALL SISA SYSTEM CONFUSION MATRIX (AFTER UNLEARNING)
+==================================================
+   Creating overall SISA system confusion matrix (using same logic as evaluation)...
+   Filtering out unlearned classes: ['dog']
+   Confusion matrix will show 10800 samples from active classes only
+   - Overall SISA confusion matrix saved to: overall_sisa_confusion_matrix_unlearning_evaluation.png
+   - Normalized confusion matrix saved to: overall_sisa_confusion_matrix_normalized_unlearning_evaluation.png
+   - Class distribution saved to: overall_sisa_distribution_unlearning_evaluation.png
+   - Overall SISA system accuracy: 0.7462
+
+==================================================
+CREATING OVERALL SISA SYSTEM TRAINING CURVES (AFTER UNLEARNING)
+==================================================
+   Creating overall SISA system training curves...
+   - Overall SISA training curves saved to: overall_sisa_training_curves_unlearning_evaluation.png
+
+==================================================
+CREATING TRAINING VS UNLEARNING COMPARISON CHARTS
+==================================================
+   Creating accuracy comparison chart...
+   - Accuracy comparison chart saved: accuracy_comparison_unlearned_dog.png
+   Creating time comparison chart with real timing data...
+   Gating network training: 30.09s
+   Base model training+eval: 99.19s
+   Unlearning total: 21.05s
+   Retraining+eval : 20.98s
+   - Time comparison chart saved: time_comparison_training_vs_unlearning.png
+   Creating PURE training time comparison chart (no evaluation time)...
+   Gating network training: 30.09s
+   Base model training : 84.34s
+   Unlearning Operations (Find+Delete+Retrain): 18.56s
+     - Find + Delete: 0.08s
+     - Retraining: 18.49s
+   - Pure training time chart saved: pure_training_time_breakdown.png
+   - Pure training time chart saved: pure_training_time_breakdown.png
+   Creating classification metrics comparison chart...
+   - Classification metrics comparison chart saved: classification_metrics_comparison_unlearned_dog.png
+
+   Creating active classes only comparison charts...
+   Creating accuracy comparison chart...
+   - Accuracy comparison chart saved: accuracy_comparison_unlearned_dog (active classes only).png
+   Creating classification metrics comparison chart...
+   Warning: Class 'dog' not in unlearning report, skipping
+   - Classification metrics comparison chart saved: classification_metrics_comparison_unlearned_dog (active classes only).png
+
+==================== Verification on Forgotten Samples (dog) ====================
+Total forgotten samples: 16
+  - dog: 16 samples
+
+Overall Accuracy on forgotten samples: 0/16 = 0.00%
+  - dog: 0/16 = 0.00%
+Unlearning completed: Model performs near random chance on forgotten samples
+
+Creating individual verification plots for 1 forgotten class(es)...
+
+   Creating verification plot for class 'dog':
+     - Samples: 16
+     - Accuracy: 0.00% (0/16)
+     - Saved: SISA_Unlearning_Verification_dog.png
+
+================================================================================
+COMPREHENSIVE DELETED CLASS EVALUATION: 'DOG'
+================================================================================
+Pre-unlearning accuracy on 'dog': 0.6500
+Test samples for 'dog': 1200
+Test samples for remaining classes: 10800
+
+EVALUATION RESULTS:
+Pre-unlearning 'dog' accuracy: 0.6500
+Post-unlearning 'dog' accuracy: 0.0000
+Post-unlearning remaining classes accuracy: 0.7462
+   - Deleted class evaluation chart saved: deleted_class_accuracy_evaluation_dog.png
+
+GDPR Exact Unlearning Evaluation (Target: Random Chance ~0.10):
+⚠️  WARNING: Deleted class 'dog' accuracy too LOW at 0.0000
+   Below-random performance may indicate systematic bias (expected: ≥0.05)
+   This could be evidence of training influence (GDPR concern)
+✓ Remaining classes maintain 0.7462 accuracy
+================================================================================
+
+============================================================
+SISA Unlearning Completed
+============================================================
+Unlearned Class: 'dog'
+
+TIMING BREAKDOWN:
+  - Data Removal Time: 0.08 seconds
+  - Retraining Time Only: 20.98 seconds
+  - Pure Unlearning Time: 21.05 seconds (removal + retraining)
+  - Evaluation & Overhead: 92.95 seconds
+  - Total Process Time: 114.00 seconds
+
+ACCURACY RESULTS:
+  - Final Accuracy on Classified Samples: 0.7014
+  - Overall Model Accuracy on All Test Samples: 0.7014
+
+Output saved to: ../projects/cifar10_sisa_pytorch
+============================================================
+   - Test set preserved: Original test samples maintained for evaluation purposes.
+
+✅ Unlearning completed successfully!

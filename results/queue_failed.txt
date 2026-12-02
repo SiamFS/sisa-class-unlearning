@@ -1,0 +1,2 @@
+2026-11-28 04:23 rc=-15 .venv/bin/python -m src.sisa_random --seed 2 --shards 5
+2026-11-28 04:23 NOTE: the rc!=0 above was a manual kill to reorder the queue (s0_budget seeds first), not a failure

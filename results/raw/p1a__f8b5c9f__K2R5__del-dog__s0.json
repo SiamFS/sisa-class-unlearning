@@ -1,0 +1,60 @@
+{
+  "exp_id": "p1a__f8b5c9f__K2R5__del-dog__s0",
+  "git_commit": "328ef6ab2868f074b350bcd88ec5ab0bb64e7642",
+  "environment": {
+    "chip": "Apple M5 Pro",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.15",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "mps"
+  },
+  "written_at": "2026-11-25T00:17:13+0600",
+  "source": "original code, commit f8b5c9f (work/repro_f8b5c9f); patched device->mps, torch seed 0, K/R in config.py",
+  "config": {
+    "num_shards": 2,
+    "num_slices": 5,
+    "deleted": "dog",
+    "split": "paper 42k/6k/12k (original code)"
+  },
+  "before": {
+    "system_acc": 0.7037,
+    "gate_train_s_pure": 38.09,
+    "base_train_s_pure": 90.91,
+    "base_train_s_with_eval": 106.47,
+    "total_train_s": 167.75,
+    "deleted_class_acc": 0.645
+  },
+  "after": {
+    "acc_all_test_incl_deleted": 0.6888,
+    "n_classified_all": 10750,
+    "retain_acc": 0.7345,
+    "deleted_class_acc": 0.0,
+    "deleted_pred_distribution": {
+      "automobile": 5,
+      "cat": 806,
+      "horse": 123,
+      "truck": 10,
+      "airplane": 7,
+      "bird": 61,
+      "deer": 130,
+      "frog": 42,
+      "ship": 16
+    },
+    "retrain_s_pure": 27.82,
+    "retrain_s_with_eval": 30.46,
+    "pure_unlearning_s": 30.56,
+    "total_process_s": 129.24,
+    "retrained_slice_models_saved": [
+      "shard_2/slice_3",
+      "shard_2/slice_4"
+    ],
+    "gate_retrained": false
+  },
+  "logs": [
+    "results/logs/p1a_2x5.data.log",
+    "results/logs/p1a_2x5.train.log",
+    "results/logs/p1a_2x5.unlearn.log"
+  ]
+}
